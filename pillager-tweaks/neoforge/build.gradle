@@ -1,0 +1,36 @@
+import org.gradle.jvm.tasks.Jar
+
+plugins {
+    id 'com.gradleup.shadow'
+}
+
+architectury {
+    neoForge()
+}
+
+loom {
+    accessWidenerPath = project(":pillager-tweaks:common").loom.accessWidenerPath
+
+    neoForge {
+        convertAccessWideners(tasks.named("shadowJar", Jar), "pillagertweaks.accesswidener")
+    }
+}
+
+configurations {
+    developmentNeoForge.extendsFrom common
+}
+
+def opusProps = new Properties()
+rootProject.file('opus/gradle.properties').withReader { opusProps.load(it) }
+def opusVersion = "${rootProject.minecraft_compatibility}-${opusProps.getProperty('mod_version')}"
+
+dependencies {
+    common(project(path: ':pillager-tweaks:common')) { transitive false }
+
+    // The guide book is Opus data and Opus is an optional dependency, so it is only on the dev runtime classpath. It is
+    // wired as a built jar rather than project(): referencing :opus:common from here evaluates it too early.
+    runtimeOnly files("${rootDir}/opus/neoforge/build/libs/opus-neoforge-${opusVersion}.jar") {
+        builtBy ':opus:neoforge:shadowJar'
+    }
+    shadowBundle project(path: ':pillager-tweaks:common', configuration: 'transformProductionNeoForge')
+}

@@ -1,0 +1,30 @@
+# Pillager Tweaks (Fabric/NeoForge)
+
+![Version: 1.0.0-beta.0](https://img.shields.io/badge/version-1.0.0--beta.0-blueviolet?style=flat-square) ![Modloader: Fabric](https://img.shields.io/badge/modloader-Fabric-1976d2?style=flat-square) ![Modloader: NeoForge](https://img.shields.io/badge/modloader-NeoForge-1976d2?style=flat-square) ![Client: required](https://img.shields.io/badge/client-required-4caf50?style=flat-square) ![Server: required](https://img.shields.io/badge/server-required-4caf50?style=flat-square)
+
+_Small, configurable tweaks for pillagers, illagers, and raids._
+
+## Introduction
+
+### Minecraft Versions
+
+* 26.2: supported
+
+### Current Features
+
+* **Settings**: each feature has its own switch in the config screen. Open the screen with Mod Menu on Fabric. The mod has no features yet.
+* **In-game guide**: craft a book and a crossbow to get a guide to each feature and setting. You can also use `/opus give pillagertweaks:guide`. The guide is optional and needs the [Opus](../opus) mod, version 1.2.0 or newer.
+
+## Notes for Documentation
+
+## Issues & Suggestions
+
+Please use the [GitHub issue tracker](https://github.com/chimericdream/minecraft-mods/issues) to report any bugs you find or suggest new features.
+
+## Credits
+
+Obviously this mod would not be possible if not for the people at Mojang making an awesome game. Thanks also go to the developers of the Fabric and NeoForge mod loaders and the Architectury API.
+
+## License
+
+This mod is released under the MIT license. [The full text of the license can be found here.](./LICENSE)
