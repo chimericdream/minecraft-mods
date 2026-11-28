@@ -26,6 +26,8 @@ import net.minecraft.network.chat.Component;
 public class PillagerTweaksConfig {
     @SerialEntry
     public boolean enablePacifiedPillagers = Defaults.ENABLE_PACIFIED_PILLAGERS;
+    @SerialEntry
+    public boolean enablePillagerTemptation = Defaults.ENABLE_PILLAGER_TEMPTATION;
 
     public static final YaclConfig<PillagerTweaksConfig> CONFIG = YaclConfig.builder(PillagerTweaksConfig.class, ModInfo.MOD_ID)
         .screen((defaults, config, builder) -> builder
@@ -38,11 +40,18 @@ public class PillagerTweaksConfig {
                     .binding(Defaults.ENABLE_PACIFIED_PILLAGERS, () -> config.enablePacifiedPillagers, newVal -> config.enablePacifiedPillagers = newVal)
                     .controller(TickBoxControllerBuilder::create)
                     .build())
+                .option(Option.<Boolean>createBuilder()
+                    .name(Component.translatable("text.config.option.enablePillagerTemptation"))
+                    .description(OptionDescription.of(Component.translatable("text.config.option.enablePillagerTemptation.desc")))
+                    .binding(Defaults.ENABLE_PILLAGER_TEMPTATION, () -> config.enablePillagerTemptation, newVal -> config.enablePillagerTemptation = newVal)
+                    .controller(TickBoxControllerBuilder::create)
+                    .build())
                 .build())
         )
         .build();
 
     public static class Defaults {
         public static final boolean ENABLE_PACIFIED_PILLAGERS = false;
+        public static final boolean ENABLE_PILLAGER_TEMPTATION = false;
     }
 }

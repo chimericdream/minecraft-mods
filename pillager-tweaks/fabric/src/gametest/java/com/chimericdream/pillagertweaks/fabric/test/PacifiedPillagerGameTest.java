@@ -1,18 +1,26 @@
 package com.chimericdream.pillagertweaks.fabric.test;
 
+import com.chimericdream.lib.ai.TemptByItemsGoal;
 import com.chimericdream.pillagertweaks.config.PillagerTweaksConfig;
+import com.chimericdream.pillagertweaks.pillager.PacifiedPillagers;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.monster.illager.Pillager;
 import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.raid.Raid;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Coverage for the Pacified pillagers setting.
@@ -25,6 +33,8 @@ public class PacifiedPillagerGameTest {
     private static final BlockPos MOB_POS = new BlockPos(1, 2, 1);
     private static final BlockPos PILLAGER_POS = new BlockPos(5, 2, 5);
     private static final int WAIT_TICKS = 100;
+    // Tests share one world. The padding keeps a player in one test from luring a mob in the next test.
+    private static final int LURE_TEST_PADDING = 40;
 
     private static void buildFloor(GameTestHelper context) {
         for (int x = 0; x < 8; x++) {
@@ -60,22 +70,60 @@ public class PacifiedPillagerGameTest {
     }
 
     /**
-     * Runs {@code check} after the wait, with the setting on for the whole time. Tests that use this one always
+     * Runs {@code check} after the wait, with Pacified pillagers on for the whole time. Tests that use this one always
      * turn the setting on, so tests that run side by side do not undo each other.
      */
     private static void checkAfterWait(GameTestHelper context, Runnable check) {
+        checkAfterWait(context, false, check);
+    }
+
+    /**
+     * Same as {@link #checkAfterWait(GameTestHelper, Runnable)}, and it can also turn Lure pacified pillagers on. Tests
+     * run side by side, so no test that uses this method may need the lure to be off. Tests of the "off" case call
+     * {@link PacifiedPillagers#canBeTempted} in one step instead.
+     */
+    private static void checkAfterWait(GameTestHelper context, boolean lure, Runnable check) {
         PillagerTweaksConfig config = PillagerTweaksConfig.CONFIG.instance();
-        boolean previous = config.enablePacifiedPillagers;
+        boolean previousPacified = config.enablePacifiedPillagers;
+        boolean previousLure = config.enablePillagerTemptation;
 
         config.enablePacifiedPillagers = true;
+        config.enablePillagerTemptation = lure || previousLure;
 
         context.runAfterDelay(WAIT_TICKS, () -> {
             try {
                 check.run();
             } finally {
-                config.enablePacifiedPillagers = previous;
+                config.enablePacifiedPillagers = previousPacified;
+                config.enablePillagerTemptation = previousLure;
             }
         });
+    }
+
+    /**
+     * Spawns a pillager with its normal goals, then removes every goal except the lure goal. The pillager then moves
+     * only when the lure moves it.
+     */
+    private static Pillager spawnLureOnlyPillager(GameTestHelper context, boolean armed) {
+        Pillager pillager = context.spawn(EntityTypes.PILLAGER, MOB_POS);
+        pillager.setItemSlot(EquipmentSlot.MAINHAND, armed ? new ItemStack(Items.CROSSBOW) : ItemStack.EMPTY);
+        pillager.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+        pillager.getGoalSelector().removeAllGoals(goal -> !(goal instanceof TemptByItemsGoal));
+
+        return pillager;
+    }
+
+    private static ServerPlayer spawnPlayerHolding(GameTestHelper context, ItemStack held) {
+        ServerPlayer player = context.makeMockServerPlayerInLevel();
+        Vec3 pos = Vec3.atBottomCenterOf(context.absolutePos(PILLAGER_POS));
+        player.setPos(pos.x, pos.y, pos.z);
+        player.setItemInHand(InteractionHand.MAIN_HAND, held);
+
+        return player;
+    }
+
+    private static ItemStack ominousBanner(GameTestHelper context) {
+        return Raid.getOminousBannerInstance(context.getLevel().registryAccess().lookupOrThrow(Registries.BANNER_PATTERN));
     }
 
     @GameTest
@@ -149,7 +197,7 @@ public class PacifiedPillagerGameTest {
         context.succeed();
     }
 
-    @GameTest(maxTicks = 300)
+    @GameTest(maxTicks = 300, padding = LURE_TEST_PADDING)
     public void ironGolemIgnoresUnarmedPillager(GameTestHelper context) {
         buildFloor(context);
 
@@ -169,7 +217,7 @@ public class PacifiedPillagerGameTest {
         });
     }
 
-    @GameTest(maxTicks = 300)
+    @GameTest(maxTicks = 300, padding = LURE_TEST_PADDING)
     public void ironGolemStillAttacksArmedPillager(GameTestHelper context) {
         buildFloor(context);
 
@@ -188,7 +236,7 @@ public class PacifiedPillagerGameTest {
         });
     }
 
-    @GameTest(maxTicks = 300)
+    @GameTest(maxTicks = 300, padding = LURE_TEST_PADDING)
     public void villagerIsNotScaredOfUnarmedPillager(GameTestHelper context) {
         buildFloor(context);
 
@@ -204,7 +252,7 @@ public class PacifiedPillagerGameTest {
         });
     }
 
-    @GameTest(maxTicks = 300)
+    @GameTest(maxTicks = 300, padding = LURE_TEST_PADDING)
     public void villagerIsStillScaredOfArmedPillager(GameTestHelper context) {
         buildFloor(context);
 
@@ -214,6 +262,152 @@ public class PacifiedPillagerGameTest {
         checkAfterWait(context, () -> {
             if (!villager.getBrain().hasMemoryValue(MemoryModuleType.NEAREST_HOSTILE)) {
                 context.fail("the villager should see a pillager that has a crossbow as hostile");
+            }
+
+            context.succeed();
+        });
+    }
+
+    @GameTest
+    public void lureItemsAreEmeraldsEmeraldBlocksAndOminousBanners(GameTestHelper context) {
+        Pillager pillager = spawnPillager(context, false);
+
+        if (!PacifiedPillagers.isTemptingItem(pillager, new ItemStack(Items.EMERALD))) {
+            context.fail("an emerald should lure a pillager");
+        }
+
+        if (!PacifiedPillagers.isTemptingItem(pillager, new ItemStack(Items.EMERALD_BLOCK))) {
+            context.fail("an emerald block should lure a pillager");
+        }
+
+        if (!PacifiedPillagers.isTemptingItem(pillager, ominousBanner(context))) {
+            context.fail("an ominous banner should lure a pillager");
+        }
+
+        ItemStack stackOfBanners = ominousBanner(context);
+        stackOfBanners.setCount(5);
+
+        if (!PacifiedPillagers.isTemptingItem(pillager, stackOfBanners)) {
+            context.fail("a stack of ominous banners should lure a pillager");
+        }
+
+        if (PacifiedPillagers.isTemptingItem(pillager, new ItemStack(Items.BANNER.white()))) {
+            context.fail("a plain white banner should not lure a pillager");
+        }
+
+        if (PacifiedPillagers.isTemptingItem(pillager, new ItemStack(Items.DIAMOND))) {
+            context.fail("a diamond should not lure a pillager");
+        }
+
+        context.succeed();
+    }
+
+    @GameTest
+    public void pillagerCanBeLuredOnlyWhenPacifiedAndTheLureSettingIsOn(GameTestHelper context) {
+        Pillager unarmed = spawnPillager(context, false);
+        Pillager armed = spawnPillager(context, true);
+        PillagerTweaksConfig config = PillagerTweaksConfig.CONFIG.instance();
+        boolean previousPacified = config.enablePacifiedPillagers;
+        boolean previousLure = config.enablePillagerTemptation;
+
+        try {
+            config.enablePacifiedPillagers = true;
+            config.enablePillagerTemptation = true;
+
+            if (!PacifiedPillagers.canBeTempted(unarmed)) {
+                context.fail("an unarmed pillager should be lured when both settings are on");
+            }
+
+            if (PacifiedPillagers.canBeTempted(armed)) {
+                context.fail("an armed pillager should not be lured");
+            }
+
+            config.enablePillagerTemptation = false;
+
+            if (PacifiedPillagers.canBeTempted(unarmed)) {
+                context.fail("an unarmed pillager should not be lured when the lure setting is off");
+            }
+
+            config.enablePillagerTemptation = true;
+            config.enablePacifiedPillagers = false;
+
+            if (PacifiedPillagers.canBeTempted(unarmed)) {
+                context.fail("an unarmed pillager should not be lured when Pacified pillagers is off");
+            }
+        } finally {
+            config.enablePacifiedPillagers = previousPacified;
+            config.enablePillagerTemptation = previousLure;
+        }
+
+        context.succeed();
+    }
+
+    @GameTest(maxTicks = 300, padding = LURE_TEST_PADDING)
+    public void pacifiedPillagerFollowsPlayerWhoHoldsAnEmerald(GameTestHelper context) {
+        buildFloor(context);
+
+        Pillager pillager = spawnLureOnlyPillager(context, false);
+        Player player = spawnPlayerHolding(context, new ItemStack(Items.EMERALD));
+        double startDistance = pillager.distanceTo(player);
+
+        checkAfterWait(context, true, () -> {
+            double distance = pillager.distanceTo(player);
+
+            if (distance > startDistance - 3.0) {
+                context.fail("the pillager should walk toward the player, but the distance went from " + startDistance + " to " + distance);
+            }
+
+            context.succeed();
+        });
+    }
+
+    @GameTest(maxTicks = 300, padding = LURE_TEST_PADDING)
+    public void pacifiedPillagerFollowsPlayerWhoHoldsAnOminousBanner(GameTestHelper context) {
+        buildFloor(context);
+
+        Pillager pillager = spawnLureOnlyPillager(context, false);
+        Player player = spawnPlayerHolding(context, ominousBanner(context));
+        double startDistance = pillager.distanceTo(player);
+
+        checkAfterWait(context, true, () -> {
+            double distance = pillager.distanceTo(player);
+
+            if (distance > startDistance - 3.0) {
+                context.fail("the pillager should walk toward the player, but the distance went from " + startDistance + " to " + distance);
+            }
+
+            context.succeed();
+        });
+    }
+
+    @GameTest(maxTicks = 300, padding = LURE_TEST_PADDING)
+    public void pacifiedPillagerIgnoresPlayerWhoHoldsAnotherItem(GameTestHelper context) {
+        buildFloor(context);
+
+        Pillager pillager = spawnLureOnlyPillager(context, false);
+        spawnPlayerHolding(context, new ItemStack(Items.DIAMOND));
+        Vec3 start = pillager.position();
+
+        checkAfterWait(context, true, () -> {
+            if (pillager.position().distanceTo(start) > 0.5) {
+                context.fail("the pillager should not follow a player who holds a diamond");
+            }
+
+            context.succeed();
+        });
+    }
+
+    @GameTest(maxTicks = 300, padding = LURE_TEST_PADDING)
+    public void armedPillagerIgnoresPlayerWhoHoldsAnEmerald(GameTestHelper context) {
+        buildFloor(context);
+
+        Pillager pillager = spawnLureOnlyPillager(context, true);
+        spawnPlayerHolding(context, new ItemStack(Items.EMERALD));
+        Vec3 start = pillager.position();
+
+        checkAfterWait(context, true, () -> {
+            if (pillager.position().distanceTo(start) > 0.5) {
+                context.fail("an armed pillager should not follow a player who holds an emerald");
             }
 
             context.succeed();

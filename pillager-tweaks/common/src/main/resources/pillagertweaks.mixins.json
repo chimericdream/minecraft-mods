@@ -8,6 +8,7 @@
     "mixins": [
         "PTLivingEntityMixin",
         "PTMonsterMixin",
+        "PTPillagerMixin",
         "PTVillagerHostilesSensorMixin"
     ],
     "injectors": {

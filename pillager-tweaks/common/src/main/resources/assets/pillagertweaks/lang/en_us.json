@@ -3,5 +3,7 @@
     "text.config.section.pillagers": "Pillagers",
 
     "text.config.option.enablePacifiedPillagers": "Pacified pillagers",
-    "text.config.option.enablePacifiedPillagers.desc": "When enabled, a pillager that holds no crossbow counts as a passive mob. Iron golems do not attack it, villagers do not run from it, and it does not stop you from sleeping. (Default: false)"
+    "text.config.option.enablePacifiedPillagers.desc": "When enabled, a pillager that holds no crossbow counts as a passive mob. Iron golems do not attack it, villagers do not run from it, and it does not stop you from sleeping. (Default: false)",
+    "text.config.option.enablePillagerTemptation": "Lure pacified pillagers",
+    "text.config.option.enablePillagerTemptation.desc": "When enabled, pacified pillagers follow you if you hold an emerald, an emerald block, or an ominous banner. This needs Pacified pillagers to be on. (Default: false)"
 }

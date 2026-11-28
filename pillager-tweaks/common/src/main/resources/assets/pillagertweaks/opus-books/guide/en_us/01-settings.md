@@ -11,6 +11,7 @@ Pillager Tweaks has a settings screen. Each tweak has its own switch.
 | Section | Setting | Page |
 |:--------|:--------|:-----|
 | Pillagers | Pacified pillagers | [Pacified pillagers](02-pacified-pillagers.md) |
+| Pillagers | Lure pacified pillagers | [Pacified pillagers](02-pacified-pillagers.md#luring) |
 
 > [!TIP]
 > All tweaks are off by default. A new install plays like vanilla. Turn on the tweaks you want.
