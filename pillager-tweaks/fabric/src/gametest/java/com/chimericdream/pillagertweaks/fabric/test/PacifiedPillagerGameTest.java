@@ -1,0 +1,222 @@
+package com.chimericdream.pillagertweaks.fabric.test;
+
+import com.chimericdream.pillagertweaks.config.PillagerTweaksConfig;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.animal.golem.IronGolem;
+import net.minecraft.world.entity.monster.illager.Pillager;
+import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+
+/**
+ * Coverage for the Pacified pillagers setting.
+ *
+ * <p>Each behaviour has a control test with an armed pillager. A control test makes sure the mob under test really
+ * reacts to a pillager in this setup. Without it, a pass could mean only that the mob never noticed the pillager.
+ */
+@SuppressWarnings("unused")
+public class PacifiedPillagerGameTest {
+    private static final BlockPos MOB_POS = new BlockPos(1, 2, 1);
+    private static final BlockPos PILLAGER_POS = new BlockPos(5, 2, 5);
+    private static final int WAIT_TICKS = 100;
+
+    private static void buildFloor(GameTestHelper context) {
+        for (int x = 0; x < 8; x++) {
+            for (int z = 0; z < 8; z++) {
+                context.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+            }
+        }
+    }
+
+    private static Pillager spawnPillager(GameTestHelper context, boolean armed) {
+        Pillager pillager = context.spawnWithNoFreeWill(EntityTypes.PILLAGER, PILLAGER_POS);
+        pillager.setItemSlot(EquipmentSlot.MAINHAND, armed ? new ItemStack(Items.CROSSBOW) : ItemStack.EMPTY);
+        pillager.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+
+        return pillager;
+    }
+
+    /**
+     * Runs {@code body} with the setting forced on or off. The setting is restored when the body ends, so one test
+     * does not change another.
+     */
+    private static void withSetting(boolean enabled, Runnable body) {
+        PillagerTweaksConfig config = PillagerTweaksConfig.CONFIG.instance();
+        boolean previous = config.enablePacifiedPillagers;
+
+        config.enablePacifiedPillagers = enabled;
+
+        try {
+            body.run();
+        } finally {
+            config.enablePacifiedPillagers = previous;
+        }
+    }
+
+    /**
+     * Runs {@code check} after the wait, with the setting on for the whole time. Tests that use this one always
+     * turn the setting on, so tests that run side by side do not undo each other.
+     */
+    private static void checkAfterWait(GameTestHelper context, Runnable check) {
+        PillagerTweaksConfig config = PillagerTweaksConfig.CONFIG.instance();
+        boolean previous = config.enablePacifiedPillagers;
+
+        config.enablePacifiedPillagers = true;
+
+        context.runAfterDelay(WAIT_TICKS, () -> {
+            try {
+                check.run();
+            } finally {
+                config.enablePacifiedPillagers = previous;
+            }
+        });
+    }
+
+    @GameTest
+    public void unarmedPillagerIsNotSeenAsEnemy(GameTestHelper context) {
+        Pillager unarmed = spawnPillager(context, false);
+
+        withSetting(true, () -> {
+            if (unarmed.canBeSeenAsEnemy()) {
+                context.fail("a pillager without a crossbow should not count as an enemy when the setting is on");
+            }
+
+            if (unarmed.isPreventingPlayerRest(context.getLevel(), context.makeMockServerPlayerInLevel())) {
+                context.fail("a pillager without a crossbow should not stop a player from sleeping when the setting is on");
+            }
+        });
+
+        withSetting(false, () -> {
+            if (!unarmed.canBeSeenAsEnemy()) {
+                context.fail("with the setting off, an unarmed pillager should still count as an enemy");
+            }
+
+            if (!unarmed.isPreventingPlayerRest(context.getLevel(), context.makeMockServerPlayerInLevel())) {
+                context.fail("with the setting off, an unarmed pillager should still stop a player from sleeping");
+            }
+        });
+
+        context.succeed();
+    }
+
+    @GameTest
+    public void armedPillagerIsStillAnEnemy(GameTestHelper context) {
+        Pillager armed = spawnPillager(context, true);
+
+        withSetting(true, () -> {
+            if (!armed.canBeSeenAsEnemy()) {
+                context.fail("a pillager with a crossbow should count as an enemy");
+            }
+
+            if (!armed.isPreventingPlayerRest(context.getLevel(), context.makeMockServerPlayerInLevel())) {
+                context.fail("a pillager with a crossbow should stop a player from sleeping");
+            }
+
+            // The crossbow can be in either hand. Vanilla's attack goal accepts both.
+            armed.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            armed.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.CROSSBOW));
+
+            if (!armed.canBeSeenAsEnemy()) {
+                context.fail("a pillager with a crossbow in its off hand should count as an enemy");
+            }
+        });
+
+        context.succeed();
+    }
+
+    @GameTest
+    public void pillagerIsArmedAgainWhenItPicksUpACrossbow(GameTestHelper context) {
+        Pillager pillager = spawnPillager(context, false);
+
+        withSetting(true, () -> {
+            if (pillager.canBeSeenAsEnemy()) {
+                context.fail("the unarmed pillager should not count as an enemy");
+            }
+
+            pillager.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.CROSSBOW));
+
+            if (!pillager.canBeSeenAsEnemy()) {
+                context.fail("the pillager should count as an enemy again after it gets a crossbow");
+            }
+        });
+
+        context.succeed();
+    }
+
+    @GameTest(maxTicks = 300)
+    public void ironGolemIgnoresUnarmedPillager(GameTestHelper context) {
+        buildFloor(context);
+
+        IronGolem golem = context.spawn(EntityTypes.IRON_GOLEM, MOB_POS);
+        Pillager pillager = spawnPillager(context, false);
+
+        checkAfterWait(context, () -> {
+            if (golem.getTarget() != null) {
+                context.fail("the iron golem should not target a pillager without a crossbow, but it targets " + golem.getTarget());
+            }
+
+            if (pillager.getHealth() < pillager.getMaxHealth()) {
+                context.fail("the iron golem should not hurt a pillager without a crossbow");
+            }
+
+            context.succeed();
+        });
+    }
+
+    @GameTest(maxTicks = 300)
+    public void ironGolemStillAttacksArmedPillager(GameTestHelper context) {
+        buildFloor(context);
+
+        IronGolem golem = context.spawn(EntityTypes.IRON_GOLEM, MOB_POS);
+        Pillager pillager = spawnPillager(context, true);
+
+        checkAfterWait(context, () -> {
+            // The golem can kill the pillager before the wait ends, so a hurt pillager counts too.
+            boolean attacked = golem.getTarget() == pillager || pillager.getHealth() < pillager.getMaxHealth();
+
+            if (!attacked) {
+                context.fail("the iron golem should attack a pillager that has a crossbow");
+            }
+
+            context.succeed();
+        });
+    }
+
+    @GameTest(maxTicks = 300)
+    public void villagerIsNotScaredOfUnarmedPillager(GameTestHelper context) {
+        buildFloor(context);
+
+        Villager villager = context.spawn(EntityTypes.VILLAGER, MOB_POS);
+        spawnPillager(context, false);
+
+        checkAfterWait(context, () -> {
+            if (villager.getBrain().hasMemoryValue(MemoryModuleType.NEAREST_HOSTILE)) {
+                context.fail("the villager should not see a pillager without a crossbow as hostile");
+            }
+
+            context.succeed();
+        });
+    }
+
+    @GameTest(maxTicks = 300)
+    public void villagerIsStillScaredOfArmedPillager(GameTestHelper context) {
+        buildFloor(context);
+
+        Villager villager = context.spawn(EntityTypes.VILLAGER, MOB_POS);
+        spawnPillager(context, true);
+
+        checkAfterWait(context, () -> {
+            if (!villager.getBrain().hasMemoryValue(MemoryModuleType.NEAREST_HOSTILE)) {
+                context.fail("the villager should see a pillager that has a crossbow as hostile");
+            }
+
+            context.succeed();
+        });
+    }
+}

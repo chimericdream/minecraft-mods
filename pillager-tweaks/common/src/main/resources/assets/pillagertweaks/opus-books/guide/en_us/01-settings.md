@@ -8,4 +8,9 @@ Pillager Tweaks has a settings screen. Each tweak has its own switch.
 * On Fabric, open the screen from the mod list with Mod Menu.
 * The settings are saved in `pillagertweaks.json5` in your game's `config` folder.
 
-The mod has no tweaks yet. Each tweak will be listed here with its default.
+| Section | Setting | Page |
+|:--------|:--------|:-----|
+| Pillagers | Pacified pillagers | [Pacified pillagers](02-pacified-pillagers.md) |
+
+> [!TIP]
+> All tweaks are off by default. A new install plays like vanilla. Turn on the tweaks you want.

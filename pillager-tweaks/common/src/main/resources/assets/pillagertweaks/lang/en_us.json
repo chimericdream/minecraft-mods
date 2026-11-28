@@ -1,4 +1,7 @@
 {
     "text.config.title": "Pillager Tweaks Configuration",
-    "text.config.section.general": "General"
+    "text.config.section.pillagers": "Pillagers",
+
+    "text.config.option.enablePacifiedPillagers": "Pacified pillagers",
+    "text.config.option.enablePacifiedPillagers.desc": "When enabled, a pillager that holds no crossbow counts as a passive mob. Iron golems do not attack it, villagers do not run from it, and it does not stop you from sleeping. (Default: false)"
 }

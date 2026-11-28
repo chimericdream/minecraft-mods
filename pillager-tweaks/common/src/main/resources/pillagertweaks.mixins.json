@@ -6,6 +6,9 @@
     "client": [
     ],
     "mixins": [
+        "PTLivingEntityMixin",
+        "PTMonsterMixin",
+        "PTVillagerHostilesSensorMixin"
     ],
     "injectors": {
         "defaultRequire": 1

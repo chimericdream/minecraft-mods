@@ -12,7 +12,8 @@ _Small, configurable tweaks for pillagers, illagers, and raids._
 
 ### Current Features
 
-* **Settings**: each feature has its own switch in the config screen. Open the screen with Mod Menu on Fabric. The mod has no features yet.
+* **Pacified pillagers**: a pillager that holds no crossbow counts as a passive mob. Iron golems do not attack it, villagers do not run from it, and it does not stop you from sleeping. Off by default.
+* **Settings**: each feature has its own switch in the config screen. On Fabric, open the screen with Mod Menu.
 * **In-game guide**: craft a book and a crossbow to get a guide to each feature and setting. You can also use `/opus give pillagertweaks:guide`. The guide is optional and needs the [Opus](../opus) mod, version 1.2.0 or newer.
 
 ## Notes for Documentation

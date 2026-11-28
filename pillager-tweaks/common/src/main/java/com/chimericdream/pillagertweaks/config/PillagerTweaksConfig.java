@@ -3,6 +3,10 @@ package com.chimericdream.pillagertweaks.config;
 import com.chimericdream.lib.config.YaclConfig;
 import com.chimericdream.pillagertweaks.ModInfo;
 import dev.isxander.yacl3.api.ConfigCategory;
+import dev.isxander.yacl3.api.Option;
+import dev.isxander.yacl3.api.OptionDescription;
+import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
+import dev.isxander.yacl3.config.v2.api.SerialEntry;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -20,15 +24,25 @@ import net.minecraft.network.chat.Component;
  * See {@code VillagerTweaksConfig} for a full example.
  */
 public class PillagerTweaksConfig {
+    @SerialEntry
+    public boolean enablePacifiedPillagers = Defaults.ENABLE_PACIFIED_PILLAGERS;
+
     public static final YaclConfig<PillagerTweaksConfig> CONFIG = YaclConfig.builder(PillagerTweaksConfig.class, ModInfo.MOD_ID)
         .screen((defaults, config, builder) -> builder
             .title(Component.translatable("text.config.title"))
             .category(ConfigCategory.createBuilder()
-                .name(Component.translatable("text.config.section.general"))
+                .name(Component.translatable("text.config.section.pillagers"))
+                .option(Option.<Boolean>createBuilder()
+                    .name(Component.translatable("text.config.option.enablePacifiedPillagers"))
+                    .description(OptionDescription.of(Component.translatable("text.config.option.enablePacifiedPillagers.desc")))
+                    .binding(Defaults.ENABLE_PACIFIED_PILLAGERS, () -> config.enablePacifiedPillagers, newVal -> config.enablePacifiedPillagers = newVal)
+                    .controller(TickBoxControllerBuilder::create)
+                    .build())
                 .build())
         )
         .build();
 
     public static class Defaults {
+        public static final boolean ENABLE_PACIFIED_PILLAGERS = false;
     }
 }
