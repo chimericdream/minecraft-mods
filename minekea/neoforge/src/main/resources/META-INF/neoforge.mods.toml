@@ -63,6 +63,14 @@ versionRange = "[1.0.0,)"
 ordering = "AFTER"
 side = "BOTH"
 
+# Minekea groups its items in the REI item list. Only the client reads REI.
+[[dependencies.${mod_id}]]
+modId = "roughlyenoughitems"
+type = "optional"
+versionRange = "[26.2,)"
+ordering = "NONE"
+side = "CLIENT"
+
 [[mixins]]
 config = "minekea.mixins.json"
 

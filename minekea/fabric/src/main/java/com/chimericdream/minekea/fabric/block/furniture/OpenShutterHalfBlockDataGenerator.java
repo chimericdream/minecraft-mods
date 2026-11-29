@@ -6,6 +6,7 @@ import com.chimericdream.minekea.ModInfo;
 import com.chimericdream.minekea.block.furniture.shutters.OpenShutterHalfBlock;
 import com.chimericdream.minekea.fabric.data.ChimericLibBlockDataGenerator;
 import com.chimericdream.minekea.resource.MinekeaTextures;
+import com.chimericdream.minekea.tag.MinekeaItemTags;
 import com.mojang.math.Quadrant;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
@@ -21,6 +22,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.tags.TagAppender;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 import java.util.Optional;
@@ -48,6 +50,14 @@ public class OpenShutterHalfBlockDataGenerator extends ChimericLibBlockDataGener
     @Override
     public void configureBlockTags(HolderLookup.Provider registryLookup, Function<TagKey<Block>, TagAppender<Block>> getBuilder) {
         TagUtils.applyMineableTag(getBuilder, BLOCK.config.getTool(), Tool.AXE, BLOCK);
+    }
+
+    @Override
+    public void configureItemTags(HolderLookup.Provider registryLookup, Function<TagKey<Item>, TagAppender<Item>> getBuilder) {
+        // The player cannot get an open shutter half. The closed shutter places it.
+        getBuilder.apply(MinekeaItemTags.HIDDEN_FROM_RECIPE_VIEWERS)
+            .setReplace(false)
+            .add(BLOCK.asItem().builtInRegistryHolder().key());
     }
 
     @Override

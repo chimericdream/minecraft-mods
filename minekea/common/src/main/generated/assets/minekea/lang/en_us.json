@@ -3052,5 +3052,16 @@
   "minekea.screens/container/crate": "Crate",
   "minekea.screens/container/crate/trapped": "Trapped Crate",
   "minekea.screens/container/double_crate": "Large Crate",
-  "minekea.screens/container/double_crate/trapped": "Trapped Large Crate"
+  "minekea.screens/container/double_crate/trapped": "Trapped Large Crate",
+  "rei.minekea.group.beams": "Minekea Beams",
+  "rei.minekea.group.bookshelf_slabs": "Minekea Bookshelf Slabs",
+  "rei.minekea.group.bookshelf_stairs": "Minekea Bookshelf Stairs",
+  "rei.minekea.group.compressed_blocks": "Minekea Compressed Blocks",
+  "rei.minekea.group.covers": "Minekea Covers",
+  "rei.minekea.group.slabs": "Minekea Slabs",
+  "rei.minekea.group.stairs": "Minekea Stairs",
+  "rei.minekea.group.vertical_bookshelf_slabs": "Minekea Vertical Bookshelf Slabs",
+  "rei.minekea.group.vertical_bookshelf_stairs": "Minekea Vertical Bookshelf Stairs",
+  "rei.minekea.group.vertical_slabs": "Minekea Vertical Slabs",
+  "rei.minekea.group.vertical_stairs": "Minekea Vertical Stairs"
 }

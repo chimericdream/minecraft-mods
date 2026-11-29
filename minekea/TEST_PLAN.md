@@ -67,6 +67,11 @@ Too large for a full per-block pass; do a **per-family** pass on Fabric plus a N
     `cobblicious:` warped nether bricks, craft a beam from `cobblicious:` basalt bricks, and decompress a compressed
     basalt brick block: it gives `cobblicious:basalt_bricks`. Hold `cobblicious:warped_wart` in a glass jar. Without
     Cobblicious, all of the `minekea:` blocks and recipes work as before.
+17. **With Roughly Enough Items (REI) loaded** (Fabric and NeoForge) — the REI log shows `MinekeaReiPlugin [minekea]`
+    as a registered plugin. Search `@minekea beams`: REI shows one collapsed group, not each beam. Click the group to
+    expand it. Do the same for compressed blocks, covers, and each of the eight stair and slab groups (plain, vertical, bookshelf, and vertical bookshelf).
+    Search `@minekea shutters`: REI shows only the closed shutters (24), not the open shutter halves. Without REI, the
+    game starts with no error. A dedicated server with Minekea and no REI starts with no error.
 
 ## Recommended automated tests
 
