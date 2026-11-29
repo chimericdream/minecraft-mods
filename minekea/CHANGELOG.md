@@ -8,6 +8,20 @@
   * Slabs, vertical slabs, bookshelf slabs, and vertical bookshelf slabs (one group for each)
   * Covers
   * Beams
+  * Framed planks
+  * Dyed blocks
+  * Wax and wax blocks (one group for each)
+  * Compressed dyes
+  * Barrels
+  * Crates (with the trapped crates)
+  * Bookshelves, bookshelf doors, and bookshelf trapdoors (one group for each)
+  * Armoires
+  * Display cases (with the stripped display cases)
+  * Shelves (floating and supported)
+  * Tables, chairs, and stools (one group for each)
+  * Pillows
+  * Shutters
+  * Votive candles
 * REI hides the open shutter halves. A player cannot get these items. The closed shutter places them.
 
 ### 26.2 - 10.4.0

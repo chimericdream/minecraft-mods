@@ -13,8 +13,13 @@ import static com.chimericdream.minekea.ModInfo.MOD_ID;
  * group.
  * <p>
  * This class does not use REI, so it is safe to load when REI is not installed.
+ * <p>
+ * The order of the constants does not change the order of the groups in REI. REI puts each group
+ * where its first item is in the item list. That order comes from the item registry, or from the
+ * names when the player sorts by name.
  */
 public enum MinekeaEntryGroup {
+    // Building blocks
     COMPRESSED_BLOCKS("compressed_blocks", "building/compressed/", "Minekea Compressed Blocks"),
     STAIRS("stairs", "building/stairs/", "Minekea Stairs"),
     VERTICAL_STAIRS("vertical_stairs", "building/stairs/vertical/", "Minekea Vertical Stairs"),
@@ -25,7 +30,42 @@ public enum MinekeaEntryGroup {
     BOOKSHELF_SLABS("bookshelf_slabs", "building/slabs/bookshelves/", "Minekea Bookshelf Slabs"),
     VERTICAL_BOOKSHELF_SLABS("vertical_bookshelf_slabs", "building/slabs/bookshelves/vertical/", "Minekea Vertical Bookshelf Slabs"),
     COVERS("covers", "building/covers/", "Minekea Covers"),
-    BEAMS("beams", "building/beams/", "Minekea Beams");
+    BEAMS("beams", "building/beams/", "Minekea Beams"),
+    FRAMED_PLANKS("framed_planks", "building/general/framed_planks/", "Minekea Framed Planks"),
+    DYED_BLOCKS("dyed_blocks", "building/dyed/", "Minekea Dyed Blocks"),
+
+    // Wax and dyes
+    WAX("wax", "ingredients/wax/", "Minekea Wax"),
+    WAX_BLOCKS("wax_blocks", "building/general/wax/", "Minekea Wax Blocks"),
+    COMPRESSED_DYES("compressed_dyes", "storage/dyes/", "Minekea Compressed Dyes"),
+
+    // Containers
+    BARRELS("barrels", "containers/barrels/", "Minekea Barrels"),
+    // The trapped crates are in a folder inside this one, so they are in this group too.
+    CRATES("crates", "containers/crates/", "Minekea Crates"),
+
+    // Bookshelf furniture
+    BOOKSHELVES("bookshelves", "furniture/bookshelves/", "Minekea Bookshelves"),
+    BOOKSHELF_DOORS("bookshelf_doors", "furniture/doors/bookshelves/", "Minekea Bookshelf Doors"),
+    BOOKSHELF_TRAPDOORS("bookshelf_trapdoors", "furniture/trapdoors/bookshelves/", "Minekea Bookshelf Trapdoors"),
+
+    // Storage and display furniture
+    ARMOIRES("armoires", "furniture/armoires/", "Minekea Armoires"),
+    // The plain and stripped display cases.
+    DISPLAY_CASES("display_cases", "furniture/display_cases/", "Minekea Display Cases"),
+    // The floating and supported shelves.
+    SHELVES("shelves", "furniture/shelves/", "Minekea Shelves"),
+
+    // Tables and seating
+    TABLES("tables", "furniture/tables/", "Minekea Tables"),
+    CHAIRS("chairs", "furniture/seating/chairs/", "Minekea Chairs"),
+    STOOLS("stools", "furniture/seating/stools/", "Minekea Stools"),
+    PILLOWS("pillows", "furniture/pillows/", "Minekea Pillows"),
+
+    // Windows and decorations
+    // The open shutter halves match too, but REI hides them (c:hidden_from_recipe_viewers).
+    SHUTTERS("shutters", "furniture/shutters/", "Minekea Shutters"),
+    VOTIVE_CANDLES("votive_candles", "decorations/candles/", "Minekea Votive Candles");
 
     private final String name;
     private final String pathPrefix;

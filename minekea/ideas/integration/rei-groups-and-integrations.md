@@ -12,7 +12,7 @@ ones to build.
 
 - REI hides the open shutter halves. Minekea adds each open shutter item to the
   `c:hidden_from_recipe_viewers` item tag. REI reads that tag by itself. No Java code is involved.
-- REI collapses eleven groups of items into one entry each. The code is `MinekeaReiPlugin`, and the
+- REI collapses 30 groups of items into one entry each. The code is `MinekeaReiPlugin`, and the
   groups are in `MinekeaEntryGroup`. A group owns a folder of item ids, so a new block in the folder
   joins the group with no code change.
 
@@ -29,9 +29,34 @@ ones to build.
 | Vertical bookshelf slabs | `building/slabs/bookshelves/vertical/` | 43 |
 | Covers | `building/covers/` | 155 |
 | Beams | `building/beams/` | 155 |
+| Framed planks | `building/general/framed_planks/` | 24 |
+| Dyed blocks | `building/dyed/` | 192 |
+| Wax | `ingredients/wax/` | 17 |
+| Wax blocks | `building/general/wax/` | 17 |
+| Compressed dyes | `storage/dyes/` | 16 |
+| Barrels | `containers/barrels/` | 11 |
+| Crates | `containers/crates/` | 24 (with the trapped crates) |
+| Bookshelves | `furniture/bookshelves/` | 43 |
+| Bookshelf doors | `furniture/doors/bookshelves/` | 12 |
+| Bookshelf trapdoors | `furniture/trapdoors/bookshelves/` | 12 |
+| Armoires | `furniture/armoires/` | 12 |
+| Display cases | `furniture/display_cases/` | 24 (with the stripped display cases) |
+| Shelves | `furniture/shelves/` | 24 (floating and supported) |
+| Tables | `furniture/tables/` | 24 |
+| Chairs | `furniture/seating/chairs/` | 24 |
+| Stools | `furniture/seating/stools/` | 24 |
+| Pillows | `furniture/pillows/` | 16 |
+| Shutters | `furniture/shutters/` | 24 (REI hides the 24 open halves) |
+| Votive candles | `decorations/candles/` | 17 |
 
 Some folders are inside other folders. An item belongs to the group of the innermost folder. For
 example, `building/stairs/bookshelves/vertical/oak` is a vertical bookshelf stair, not a stair.
+
+Minekea cannot set the order of the groups in the REI item list. REI puts each group where its first
+item is in the list (see `EntryListSearchManager.collapse` in the REI runtime). The list order comes
+from the item registry, or from the item names when the player sorts by name. The order of the
+constants in `MinekeaEntryGroup` has no effect. To change the order, change the order in which
+Minekea registers its items.
 
 ### Where REI loads the plugin
 
@@ -63,28 +88,14 @@ Each row names one more group. The counts come from the generated item models.
 
 | Candidate | Item id folder | Items | Notes |
 |---|---|---|---|
-| Bookshelves | `furniture/bookshelves/` | 43 | The bookshelf stairs and slabs have their own groups. |
-| Dyed blocks, one group for each base block | `building/dyed/<block>/` | 192 (12 groups of 16) | A group for each base block, not for each color. A player looks for a base block first. |
-| Chairs | `furniture/seating/chairs/` | 24 | One item for each wood type. |
-| Stools | `furniture/seating/stools/` | 24 | One item for each wood type. |
-| Tables | `furniture/tables/` | 24 | |
-| Wall shelves | `furniture/shelves/` | 24 | |
-| Display cases | `furniture/display_cases/` | 24 | |
-| Shutters | `furniture/shutters/` | 24 | Count the closed shutters only. The open halves are hidden. |
-| Crates | `containers/crates/` | 24 | |
-| Secret doors and trapdoors | `furniture/doors/bookshelves/`, `furniture/trapdoors/bookshelves/` | 12 each | These are the bookshelf doors and trapdoors. |
-| Armoires | `furniture/armoires/` | 12 | |
-| Pillows | `furniture/pillows/` | 16 | One item for each color. |
-| Votive candles | `decorations/candles/` | 17 | The `minekea:votive_candles` tag already lists them. |
-| Framed planks | `building/general/framed_planks/` | 24 | |
-| Wax items | `ingredients/wax/` | 17 | |
-| Bagged item storage | `storage/compressed/`, `storage/dyes/` | 50 | The `minekea:bagged_items` tag already lists some of them. |
+| Bagged item storage | `storage/compressed/` | 34 | The `minekea:bagged_items` tag already lists some of them. The compressed dyes in `storage/dyes/` have their own group. |
 
 ### Ways to split an existing group
 
 | Change | Result |
 |---|---|
 | Compressed blocks, one group for each base block | 160 groups of 9 items. Each group holds the 1x to 9x levels. |
+| Dyed blocks, one group for each base block | 12 groups of 16. A player looks for a base block first. |
 | Compressed blocks, one group for each kind of block | For example wood, stone, metal, dye, and organic. The kinds need a hand-made list. |
 | Beams and covers, split the log variants | The log variants have a `_log` suffix. They look different from the plain ones. |
 
@@ -119,6 +130,10 @@ replace it.
 - 2026-11-29 — Give the vertical blocks their own groups. Do the same for the bookshelf versions.
   Stairs and slabs now have four groups each: plain, vertical, bookshelf, and vertical bookshelf.
 - 2026-11-28 — The target recipe viewer is REI, not JEI.
+- 2026-11-29 — Add 19 more groups: framed planks, dyed blocks (one group), wax, wax blocks,
+  compressed dyes, barrels, crates, bookshelves, bookshelf doors, bookshelf trapdoors, armoires,
+  display cases, shelves, tables, chairs, stools, pillows, shutters, and votive candles. The trapped
+  crates, the stripped display cases, and both kinds of shelves join the group of their parent folder.
 
 ## Related
 

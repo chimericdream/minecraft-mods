@@ -55,8 +55,39 @@ public class MinekeaEntryGroupTest {
     }
 
     @Test
+    void buildingAndStorageFoldersHaveTheirOwnGroups() {
+        assertEquals(Optional.of(MinekeaEntryGroup.DYED_BLOCKS), groupOf("minekea", "building/dyed/stone_bricks/red"));
+        assertEquals(Optional.of(MinekeaEntryGroup.FRAMED_PLANKS), groupOf("minekea", "building/general/framed_planks/oak"));
+        assertEquals(Optional.of(MinekeaEntryGroup.WAX_BLOCKS), groupOf("minekea", "building/general/wax/red"));
+        assertEquals(Optional.of(MinekeaEntryGroup.WAX), groupOf("minekea", "ingredients/wax/red"));
+        assertEquals(Optional.of(MinekeaEntryGroup.COMPRESSED_DYES), groupOf("minekea", "storage/dyes/red"));
+        assertEquals(Optional.of(MinekeaEntryGroup.VOTIVE_CANDLES), groupOf("minekea", "decorations/candles/red_votive_candle"));
+    }
+
+    @Test
+    void containerAndFurnitureFoldersHaveTheirOwnGroups() {
+        assertEquals(Optional.of(MinekeaEntryGroup.BARRELS), groupOf("minekea", "containers/barrels/oak"));
+        assertEquals(Optional.of(MinekeaEntryGroup.CRATES), groupOf("minekea", "containers/crates/oak"));
+        assertEquals(Optional.of(MinekeaEntryGroup.CRATES), groupOf("minekea", "containers/crates/trapped/oak"));
+        assertEquals(Optional.of(MinekeaEntryGroup.ARMOIRES), groupOf("minekea", "furniture/armoires/oak"));
+        assertEquals(Optional.of(MinekeaEntryGroup.BOOKSHELVES), groupOf("minekea", "furniture/bookshelves/oak"));
+        assertEquals(Optional.of(MinekeaEntryGroup.BOOKSHELF_DOORS), groupOf("minekea", "furniture/doors/bookshelves/oak"));
+        assertEquals(Optional.of(MinekeaEntryGroup.BOOKSHELF_TRAPDOORS), groupOf("minekea", "furniture/trapdoors/bookshelves/oak"));
+        assertEquals(Optional.of(MinekeaEntryGroup.DISPLAY_CASES), groupOf("minekea", "furniture/display_cases/oak"));
+        assertEquals(Optional.of(MinekeaEntryGroup.DISPLAY_CASES), groupOf("minekea", "furniture/display_cases/stripped/oak"));
+        assertEquals(Optional.of(MinekeaEntryGroup.CHAIRS), groupOf("minekea", "furniture/seating/chairs/oak"));
+        assertEquals(Optional.of(MinekeaEntryGroup.STOOLS), groupOf("minekea", "furniture/seating/stools/oak"));
+        assertEquals(Optional.of(MinekeaEntryGroup.PILLOWS), groupOf("minekea", "furniture/pillows/red"));
+        assertEquals(Optional.of(MinekeaEntryGroup.SHELVES), groupOf("minekea", "furniture/shelves/floating/oak"));
+        assertEquals(Optional.of(MinekeaEntryGroup.SHELVES), groupOf("minekea", "furniture/shelves/supported/oak"));
+        assertEquals(Optional.of(MinekeaEntryGroup.SHUTTERS), groupOf("minekea", "furniture/shutters/oak"));
+        assertEquals(Optional.of(MinekeaEntryGroup.TABLES), groupOf("minekea", "furniture/tables/oak"));
+    }
+
+    @Test
     void itemsOutsideTheGroupFoldersAreNotGrouped() {
-        assertEquals(Optional.empty(), groupOf("minekea", "furniture/shutters/oak"));
+        assertEquals(Optional.empty(), groupOf("minekea", "building/general/basalt_bricks"));
+        assertEquals(Optional.empty(), groupOf("minekea", "storage/compressed/apple"));
         assertEquals(Optional.empty(), groupOf("minekea", "building/walls/stone_bricks"));
         assertEquals(Optional.empty(), groupOf("minekea", "building/stairs"));
     }

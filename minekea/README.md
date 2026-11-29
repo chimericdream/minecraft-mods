@@ -32,7 +32,7 @@ This mod contains a wide variety of functional and decorative furniture blocks f
 * Wrench item
 * Storage blocks (i.e. compressed) for all dyes and a number of other items, including rotten flesh, leads, and feathers
 * Vertical stairs and slabs
-* Roughly Enough Items support: the item list collapses compressed blocks, stairs, slabs, covers, and beams into groups, and hides the open shutter halves
+* Roughly Enough Items support: the item list groups similar items, for example compressed blocks, stairs, slabs, crates, and chairs. It hides the open shutter halves
 * Endless end rod
 * More lamp variants
 * Warped wart item and crop (from Cobblicious when it is installed)
