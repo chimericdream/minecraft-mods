@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Pillager.class)
 public abstract class PTPillagerMixin extends AbstractIllager {
-    private static final double TEMPT_SPEED = 1.0;
+    private static final double TEMPT_SPEED = 0.75;
     private static final double TEMPT_RANGE = 12.0;
     private static final double TEMPT_STOP_DISTANCE = 2.5;
 
