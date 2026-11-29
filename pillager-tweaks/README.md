@@ -14,6 +14,7 @@ _Small, configurable tweaks for pillagers, illagers, and raids._
 
 * **Pacified pillagers**: a pillager that holds no crossbow counts as a passive mob. Iron golems do not attack it, villagers do not run from it, and it does not stop you from sleeping. Off by default.
 * **Lure pacified pillagers**: a pacified pillager follows you while you hold an emerald, an emerald block, or an ominous banner. Needs Pacified pillagers. Off by default.
+* **Banners on pacified pillagers**: use a banner on a pacified pillager to put it on the pillager's head. Use shears on the pillager to remove the banner. Needs Pacified pillagers.
 * **Settings**: each feature has its own switch in the config screen. On Fabric, open the screen with Mod Menu.
 * **In-game guide**: craft a book and a crossbow to get a guide to each feature and setting. You can also use `/opus give pillagertweaks:guide`. The guide is optional and needs the [Opus](../opus) mod, version 1.2.0 or newer.
 

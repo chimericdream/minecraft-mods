@@ -11,7 +11,8 @@
     "environment": "*",
     "entrypoints": {
         "fabric-gametest": [
-            "com.chimericdream.pillagertweaks.fabric.test.PacifiedPillagerGameTest"
+            "com.chimericdream.pillagertweaks.fabric.test.PacifiedPillagerGameTest",
+            "com.chimericdream.pillagertweaks.fabric.test.PillagerBannerGameTest"
         ]
     },
     "depends": {

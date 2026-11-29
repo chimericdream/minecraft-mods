@@ -45,6 +45,13 @@ An armed pillager ignores the lure. When you put the item away, the pillagers st
 > A data pack can change the lure items with the item tag `pillagertweaks:pillager_temptation_items`. The ominous banner
 > is always a lure item, because a tag cannot tell it from a plain white banner.
 
+## Banners
+
+To put a banner on the head of a pacified pillager, use the banner on the pillager. The pillager must not have an
+item on its head.
+
+To remove the banner, use shears on the pillager. The banner drops on the ground.
+
 ## What stays the same
 
 * You can still hit and kill the pillager.
