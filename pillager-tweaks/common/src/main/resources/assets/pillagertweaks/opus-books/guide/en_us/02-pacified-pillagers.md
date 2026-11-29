@@ -18,6 +18,7 @@ A pacified pillager counts as a passive mob:
 * Iron golems and snow golems do not attack it. A golem that is already fighting it stops.
 * Villagers do not run from it, and they do not panic when it comes near.
 * It does not stop you from sleeping in a bed.
+* It does not pick up banners from the ground.
 
 ## Luring
 
@@ -50,7 +51,10 @@ An armed pillager ignores the lure. When you put the item away, the pillagers st
 To put a banner on the head of a pacified pillager, use the banner on the pillager. The pillager must not have an
 item on its head.
 
-To remove the banner, use shears on the pillager. The banner drops on the ground.
+To remove the banner, use shears on the pillager. The banner drops on the ground. When the pillager dies, it always
+drops the banner.
+
+After you put a banner on a pillager or remove one, that pillager does not despawn.
 
 ## What stays the same
 

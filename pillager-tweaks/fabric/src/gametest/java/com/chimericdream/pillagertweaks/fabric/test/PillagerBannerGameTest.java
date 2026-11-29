@@ -53,6 +53,20 @@ public class PillagerBannerGameTest {
         return Raid.getOminousBannerInstance(context.getLevel().registryAccess().lookupOrThrow(Registries.BANNER_PATTERN));
     }
 
+    /**
+     * Puts a banner on the ground at the pillager's feet, then runs one step of the pillager's item pickup. Pickup
+     * happens in {@code aiStep}, so this test does not wait for ticks, and the setting does not change while it waits.
+     */
+    private static ItemEntity offerBanner(GameTestHelper context, Pillager pillager, ItemStack banner) {
+        pillager.setCanPickUpLoot(true);
+        ItemEntity item = new ItemEntity(context.getLevel(), pillager.getX(), pillager.getY(), pillager.getZ(), banner);
+        item.setNoPickUpDelay();
+        context.getLevel().addFreshEntity(item);
+        pillager.aiStep();
+
+        return item;
+    }
+
     private static List<ItemEntity> droppedItemsNear(GameTestHelper context, Pillager pillager) {
         return context.getLevel().getEntitiesOfClass(ItemEntity.class, pillager.getBoundingBox().inflate(2.0));
     }
@@ -93,6 +107,10 @@ public class PillagerBannerGameTest {
             if (left != 2) {
                 context.fail("the player should have 2 banners left, but has " + left);
             }
+
+            if (!pillager.isPersistenceRequired()) {
+                context.fail("a pillager that a player gives a banner should not despawn");
+            }
         });
 
         context.succeed();
@@ -109,6 +127,62 @@ public class PillagerBannerGameTest {
 
             if (!ItemStack.isSameItemSameComponents(pillager.getItemBySlot(EquipmentSlot.HEAD), banner)) {
                 context.fail("the pillager should wear the ominous banner, but it wears " + pillager.getItemBySlot(EquipmentSlot.HEAD));
+            }
+        });
+
+        context.succeed();
+    }
+
+    @GameTest
+    public void pillagerAlwaysDropsItsBannerWhenItDies(GameTestHelper context) {
+        Pillager pillager = spawnPillager(context, false);
+        Player player = survivalPlayerHolding(context, new ItemStack(Items.BANNER.red()));
+
+        withPacifiedPillagers(true, () -> useOn(player, pillager));
+
+        // A normal head item drops only by chance. A guaranteed drop makes this result the same on every run.
+        pillager.kill(context.getLevel());
+
+        boolean dropped = droppedItemsNear(context, pillager).stream()
+            .anyMatch(item -> item.getItem().is(Items.BANNER.red()));
+        if (!dropped) {
+            context.fail("the pillager should drop the banner that a player put on its head when it dies");
+        }
+
+        context.succeed();
+    }
+
+    @GameTest
+    public void pacifiedPillagerDoesNotPickUpBanner(GameTestHelper context) {
+        Pillager pillager = spawnPillager(context, false);
+
+        withPacifiedPillagers(true, () -> {
+            ItemEntity item = offerBanner(context, pillager, new ItemStack(Items.BANNER.red()));
+
+            if (item.isRemoved() || !pillager.getMainHandItem().isEmpty() || !pillager.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) {
+                context.fail("a pacified pillager should not pick up a banner, but it holds " + pillager.getMainHandItem()
+                    + " and wears " + pillager.getItemBySlot(EquipmentSlot.HEAD));
+            }
+        });
+
+        context.succeed();
+    }
+
+    /**
+     * Control for {@link #pacifiedPillagerDoesNotPickUpBanner}. It makes sure that a pillager picks up a banner in this
+     * setup, so the other test does not pass only because no pickup happened. A banner has no equipment slot, so
+     * vanilla puts it in the main hand. An armed pillager does not swap its crossbow for a banner, so this test uses an
+     * unarmed pillager with the setting off.
+     */
+    @GameTest
+    public void pillagerPicksUpBannerWhenSettingIsOff(GameTestHelper context) {
+        Pillager pillager = spawnPillager(context, false);
+
+        withPacifiedPillagers(false, () -> {
+            offerBanner(context, pillager, new ItemStack(Items.BANNER.red()));
+
+            if (!pillager.getMainHandItem().is(Items.BANNER.red())) {
+                context.fail("with the setting off, an unarmed pillager should pick up a banner, but it holds " + pillager.getMainHandItem());
             }
         });
 
@@ -197,6 +271,10 @@ public class PillagerBannerGameTest {
             int damage = player.getItemInHand(InteractionHand.MAIN_HAND).getDamageValue();
             if (damage != 1) {
                 context.fail("the shears should take 1 damage, but took " + damage);
+            }
+
+            if (!pillager.isPersistenceRequired()) {
+                context.fail("a pillager that a player shears should not despawn");
             }
         });
 

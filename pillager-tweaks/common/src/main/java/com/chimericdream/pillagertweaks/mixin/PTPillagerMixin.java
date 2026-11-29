@@ -2,9 +2,12 @@ package com.chimericdream.pillagertweaks.mixin;
 
 import com.chimericdream.lib.ai.TemptByItemsGoal;
 import com.chimericdream.pillagertweaks.pillager.PacifiedPillagers;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.illager.AbstractIllager;
 import net.minecraft.world.entity.monster.illager.Pillager;
+import net.minecraft.world.item.BannerItem;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -39,5 +42,16 @@ public abstract class PTPillagerMixin extends AbstractIllager {
                 stack -> PacifiedPillagers.isTemptingItem(this, stack)
             )
         );
+    }
+
+    /**
+     * Vanilla makes a pillager pick up any banner on the ground. A pacified pillager does not, so a banner that a
+     * player shears off stays on the ground.
+     */
+    @Inject(method = "pickUpItem", at = @At("HEAD"), cancellable = true)
+    private void pillagertweaks$pacifiedPillagersIgnoreBanners(ServerLevel level, ItemEntity entity, CallbackInfo ci) {
+        if (entity.getItem().getItem() instanceof BannerItem && PacifiedPillagers.isPacified(this)) {
+            ci.cancel();
+        }
     }
 }

@@ -54,7 +54,11 @@ abstract public class PTMobMixin {
             ItemStack singleBanner = itemStack.copy();
             singleBanner.setCount(1);
 
+            // The banner belongs to the player, so it always drops when the pillager dies, as a picked-up item does.
             target.setItemSlot(EquipmentSlot.HEAD, singleBanner);
+            target.setGuaranteedDrop(EquipmentSlot.HEAD);
+            // A pillager that a player has changed does not despawn.
+            target.setPersistenceRequired();
             if (!player.isCreative()) {
                 itemStack.shrink(1);
             }
@@ -77,6 +81,7 @@ abstract public class PTMobMixin {
         }
 
         target.gameEvent(GameEvent.SHEAR, player);
+        target.setPersistenceRequired();
         if (!level.isClientSide()) {
             itemStack.hurtAndBreak(1, player, hand.asEquipmentSlot());
         }
