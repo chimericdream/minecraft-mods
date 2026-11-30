@@ -1,0 +1,17 @@
+---
+title: Settings
+icon: item:minecraft:comparator
+tags: [config]
+---
+Pillager Tweaks has a settings screen. Each tweak has its own switch.
+
+* On Fabric, open the screen from the mod list with Mod Menu.
+* The settings are saved in `pillagertweaks.json5` in your game's `config` folder.
+
+| Section | Setting | Page |
+|:--------|:--------|:-----|
+| Pillagers | Pacified pillagers | [Pacified pillagers](02-pacified-pillagers.md) |
+| Pillagers | Lure pacified pillagers | [Pacified pillagers](02-pacified-pillagers.md#luring) |
+
+> [!TIP]
+> All tweaks are off by default. A new install plays like vanilla. Turn on the tweaks you want.

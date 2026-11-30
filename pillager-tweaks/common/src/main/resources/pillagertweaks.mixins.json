@@ -1,0 +1,18 @@
+{
+    "required": true,
+    "package": "com.chimericdream.pillagertweaks.mixin",
+    "compatibilityLevel": "JAVA_25",
+    "minVersion": "0.8",
+    "client": [
+    ],
+    "mixins": [
+        "PTMobMixin",
+        "PTLivingEntityMixin",
+        "PTMonsterMixin",
+        "PTPillagerMixin",
+        "PTVillagerHostilesSensorMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}
