@@ -63,6 +63,10 @@ dependency on the destination mod to Minekea.
 - [Vertical stairs and slabs for new blocks](block-families/vertical-stairs-and-slabs.md) — Cover the new 1.21.x and 26.x blocks.
 - [Port missing legacy block sets](block-families/port-legacy-block-sets.md) — Bring back blocks from older versions.
 
+### Integration
+
+- [REI groups and integrations](integration/rei-groups-and-integrations.md) — What is built, and more groups and integrations to consider.
+
 ### Documentation
 
 - [Furniture catalog](documentation/furniture-catalog.md) — An in-game catalog of every block.

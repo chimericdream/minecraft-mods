@@ -92,6 +92,20 @@ subprojects {
 
         maven { url = 'https://maven.blamejared.com' }
 
+        // Roughly Enough Items. The mods compile against its API only. It is an optional mod at run time.
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'Shedaniel'
+                    url = 'https://maven.shedaniel.me'
+                }
+            }
+            filter {
+                includeGroup("me.shedaniel")
+                includeGroup("me.shedaniel.cloth")
+            }
+        }
+
         maven {
             name = 'NeoForged'
             url = 'https://maven.neoforged.net/releases'

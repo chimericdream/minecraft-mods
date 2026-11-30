@@ -1,5 +1,6 @@
 package com.chimericdream.minekea.fabric.registry;
 
+import com.chimericdream.minekea.compat.rei.MinekeaEntryGroup;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
 
@@ -12,6 +13,10 @@ public class ModRegistryDataGenerator {
         translationBuilder.add("item_group.minekea.blocks.building.covers", "Minekea: Covers");
         translationBuilder.add("item_group.minekea.blocks.building.dyed", "Minekea: Dyed Blocks");
         translationBuilder.add("item_group.minekea.blocks.furniture", "Minekea: Furniture");
+
+        for (MinekeaEntryGroup group : MinekeaEntryGroup.values()) {
+            translationBuilder.add(group.translationKey(), group.englishName());
+        }
 
         translationBuilder.add("key.category.minekea.keybinds", "Minekea");
         translationBuilder.add("key.minekea.items.painter.cycle_color", "Cycle Painter Color");

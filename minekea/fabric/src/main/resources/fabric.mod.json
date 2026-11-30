@@ -23,6 +23,9 @@
         ],
         "client": [
             "com.chimericdream.minekea.fabric.client.MinekeaFabricClient"
+        ],
+        "rei_client": [
+            "com.chimericdream.minekea.compat.rei.MinekeaReiPlugin"
         ]
     },
     "mixins": [
@@ -41,5 +44,8 @@
         "modmenu": ">=${modmenu_compat}",
         "opus": ">=${opus_compat}",
         "cobblicious": ">=1.0.0"
+    },
+    "suggests": {
+        "roughlyenoughitems": "*"
     }
 }

@@ -2,6 +2,11 @@ architectury {
     common project(':minekea').enabled_platforms.split(',')
 }
 
+dependencies {
+    // The REI plugin class is the only code that uses this. REI is optional at run time.
+    compileOnly("me.shedaniel:RoughlyEnoughItems-api:${rootProject.rei_version}") { transitive = false }
+}
+
 loom {
     accessWidenerPath = file("src/main/resources/minekea.accesswidener")
 }
