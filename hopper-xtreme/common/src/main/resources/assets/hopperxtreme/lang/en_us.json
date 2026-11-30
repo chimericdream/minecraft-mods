@@ -122,7 +122,9 @@
     "item_group.hopperxtreme.multi_hoppers": "Hopper X-Treme: Multi-Hoppers",
     "item_group.hopperxtreme.huppers": "Hopper X-Treme: Huppers",
     "item_group.hopperxtreme.multi_huppers": "Hopper X-Treme: Multi-Huppers",
-    "item.hopperxtreme.hopper_item_filter.tooltip.exclude": "Mode: Exclude",
-    "item.hopperxtreme.hopper_item_filter.tooltip.include": "Mode: Include",
+    "item.hopperxtreme.hopper_item_filter.tooltip.exclude": "Mode: Exclude (ignore NBT)",
+    "item.hopperxtreme.hopper_item_filter.tooltip.exclude_nbt": "Mode: Exclude (match NBT)",
+    "item.hopperxtreme.hopper_item_filter.tooltip.include": "Mode: Include (ignore NBT)",
+    "item.hopperxtreme.hopper_item_filter.tooltip.include_nbt": "Mode: Include (match NBT)",
     "item.hopperxtreme.deprecated.tooltip": "Deprecated: will convert to its filter-capable equivalent when placed."
 }

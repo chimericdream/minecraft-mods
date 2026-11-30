@@ -1,5 +1,12 @@
 ### Unreleased changes
 
+#### New Features
+
+* Hopper Item Filters have two new modes: **Include (match NBT)** and **Exclude (match NBT)**. These modes also
+  compare the item's data, for example enchantments, custom names, and damage. Use them to filter for "only Mending
+  books" or to keep damaged tools out. The old modes are now **Include (ignore NBT)** and **Exclude (ignore NBT)**.
+  Existing filters keep their mode. Sneak-use the filter to go through the four modes.
+
 ### 26.2 - 4.2.2
 
 #### Bug Fixes

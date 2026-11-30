@@ -35,7 +35,9 @@ public class HopperItemFilterItem extends Item {
 
     public static final Map<FilterMode, String> TOOLTIP_KEYS = Map.of(
         FilterMode.INCLUDE, "item.hopperxtreme.hopper_item_filter.tooltip.include",
-        FilterMode.EXCLUDE, "item.hopperxtreme.hopper_item_filter.tooltip.exclude"
+        FilterMode.INCLUDE_NBT, "item.hopperxtreme.hopper_item_filter.tooltip.include_nbt",
+        FilterMode.EXCLUDE, "item.hopperxtreme.hopper_item_filter.tooltip.exclude",
+        FilterMode.EXCLUDE_NBT, "item.hopperxtreme.hopper_item_filter.tooltip.exclude_nbt"
     );
 
     private final int filterSlotCount;
@@ -85,7 +87,7 @@ public class HopperItemFilterItem extends Item {
                     HopperXtremeFilterModeComponent component = itemStack.getOrDefault(HopperXtremeComponentTypes.HOPPER_XTREME_FILTER_MODE_COMPONENT.get(), new HopperXtremeFilterModeComponent("include"));
 
                     FilterMode currentMode = FilterMode.fromString(component.mode());
-                    FilterMode newMode = currentMode.equals(FilterMode.EXCLUDE) ? FilterMode.INCLUDE : FilterMode.EXCLUDE;
+                    FilterMode newMode = currentMode.next();
 
                     HopperXtremeFilterModeComponent newComponent = new HopperXtremeFilterModeComponent(newMode.toString());
                     itemStack.set(HopperXtremeComponentTypes.HOPPER_XTREME_FILTER_MODE_COMPONENT.get(), newComponent);
@@ -180,31 +182,67 @@ public class HopperItemFilterItem extends Item {
         FilterMode mode = filterComponent == null ? FilterMode.INCLUDE : FilterMode.fromString(filterComponent.mode());
 
         for (ItemStack filterItem : component.nonEmptyItemCopyStream().toList()) {
-            if (ItemStack.isSameItem(filterItem, stack)) {
-                return mode.equals(FilterMode.INCLUDE);
+            boolean matches = mode.matchesNbt()
+                ? ItemStack.isSameItemSameComponents(filterItem, stack)
+                : ItemStack.isSameItem(filterItem, stack);
+
+            if (matches) {
+                return mode.isInclude();
             }
         }
 
-        return mode.equals(FilterMode.EXCLUDE);
+        return !mode.isInclude();
     }
 
+    /**
+     * The filter's mode. The "ignore NBT" modes match on item type only. The "match NBT" modes also need the
+     * item's data components (enchantments, custom name, damage, and so on) to be the same as the filter entry.
+     * The declaration order is the order that sneak-use cycles through.
+     */
     public enum FilterMode {
-        INCLUDE,
-        EXCLUDE;
+        INCLUDE("include", true, false),
+        INCLUDE_NBT("include_nbt", true, true),
+        EXCLUDE("exclude", false, false),
+        EXCLUDE_NBT("exclude_nbt", false, true);
 
+        private final String id;
+        private final boolean include;
+        private final boolean matchesNbt;
+
+        FilterMode(String id, boolean include, boolean matchesNbt) {
+            this.id = id;
+            this.include = include;
+            this.matchesNbt = matchesNbt;
+        }
+
+        public boolean isInclude() {
+            return include;
+        }
+
+        public boolean matchesNbt() {
+            return matchesNbt;
+        }
+
+        public FilterMode next() {
+            FilterMode[] modes = values();
+
+            return modes[(ordinal() + 1) % modes.length];
+        }
+
+        /** Parses a stored mode id. An unknown or missing id falls back to {@link #INCLUDE}. */
         public static FilterMode fromString(String mode) {
-            if (mode != null && mode.equalsIgnoreCase("exclude")) {
-                return EXCLUDE;
+            for (FilterMode value : values()) {
+                if (value.id.equalsIgnoreCase(mode)) {
+                    return value;
+                }
             }
 
             return INCLUDE;
         }
 
+        @Override
         public String toString() {
-            return switch (this) {
-                case INCLUDE -> "include";
-                case EXCLUDE -> "exclude";
-            };
+            return id;
         }
     }
 }

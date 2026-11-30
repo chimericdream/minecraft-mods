@@ -26,6 +26,7 @@
             "com.chimericdream.hopperxtreme.fabric.test.ExtractGuardTest",
             "com.chimericdream.hopperxtreme.fabric.test.FilterCopyTest",
             "com.chimericdream.hopperxtreme.fabric.test.FilterDropOnBreakTest",
+            "com.chimericdream.hopperxtreme.fabric.test.FilterModeTest",
             "com.chimericdream.hopperxtreme.fabric.test.FilterSlotGeometryTest",
             "com.chimericdream.hopperxtreme.fabric.test.MultiHopperPersistenceTest",
             "com.chimericdream.hopperxtreme.fabric.test.PreventFilterExtractionTest",

@@ -24,16 +24,26 @@ only hold a "ghost" copy of each item, so nothing is used up.
 
 The filter's look changes slightly once it has items defined, so you can tell at a glance.
 
-## Include and exclude
+## Filter modes
 
-A new filter is in **include** mode: only the items in the filter are accepted. In **exclude** mode it is the other
-way around, and everything *except* the items in the filter is accepted. Sneak and right-click (in the air) while
-holding the filter to switch modes. A message shows the new mode, and the item's tooltip lists the current one.
+A filter has four modes:
+
+* **Include (ignore NBT)**: the filter accepts only the items in the filter. A new filter starts in this mode.
+* **Include (match NBT)**: the filter accepts only the items in the filter that have the same NBT.
+* **Exclude (ignore NBT)**: the filter accepts all items *except* the items in the filter.
+* **Exclude (match NBT)**: the filter accepts all items *except* the items in the filter that have the same NBT.
+
+Hold the filter, then sneak and right-click (in the air) to go to the next mode. The modes change in the order above.
+A message shows the new mode. The item's tooltip shows the current mode.
 
 ## What counts as a match
 
-Filters match by item type, so extra data like custom names, enchantments, or damage is ignored. As long as the item
-is the same kind as one in the filter, it matches.
+In the "ignore NBT" modes, a filter matches by item type only. It ignores extra data, for example custom names,
+enchantments, and damage.
+
+In the "match NBT" modes, the item must also have the same extra data as the item in the filter. For example, a
+filter that holds an enchanted book with only Mending matches only books with only Mending. A filter that holds an undamaged
+sword does not match a damaged sword. The filter always ignores the stack size.
 
 ## Copying a filter
 
