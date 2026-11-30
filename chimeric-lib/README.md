@@ -1,6 +1,6 @@
 # ChimericLib (Fabric/NeoForge)
 
-![Version: 6.7.0](https://img.shields.io/badge/version-6.7.0-blueviolet?style=flat-square) ![Modloader: Fabric](https://img.shields.io/badge/modloader-Fabric-1976d2?style=flat-square) ![Modloader: NeoForge](https://img.shields.io/badge/modloader-NeoForge-1976d2?style=flat-square) ![Client: required](https://img.shields.io/badge/client-required-4caf50?style=flat-square) ![Server: required](https://img.shields.io/badge/server-required-4caf50?style=flat-square)
+![Version: 6.8.0-beta.0](https://img.shields.io/badge/version-6.8.0--beta.0-blueviolet?style=flat-square) ![Modloader: Fabric](https://img.shields.io/badge/modloader-Fabric-1976d2?style=flat-square) ![Modloader: NeoForge](https://img.shields.io/badge/modloader-NeoForge-1976d2?style=flat-square) ![Client: required](https://img.shields.io/badge/client-required-4caf50?style=flat-square) ![Server: required](https://img.shields.io/badge/server-required-4caf50?style=flat-square)
 
 _Shared library with common code for chimericdream's mods._
 
@@ -36,6 +36,9 @@ For developers, ChimericLib provides shared code across the Architectury `common
   custom player-head game profiles.
 * **Entities** — a `SimpleSeatEntity` for sittable blocks (e.g. chairs and stools), plus
   `FallingUpwardBlock`/`FallingUpwardBlockEntity` for blocks that rise instead of fall.
+* **Temptation** — `TemptByItemsGoal` and `TemptHelper` make any mob follow a player who holds a matching item.
+  Unlike vanilla's `TemptGoal`, they do not need the `TEMPT_RANGE` attribute. The goal has an `active`
+  switch for config options.
 * **Commands** — a small framework (`ChimericCommand`/`ChimericCommands`) for registering commands
   across both loaders without touching Architectury's command event directly. Ships its own first
   command, `/chimericlib blockstate get|set|modify`.

@@ -7,6 +7,16 @@ Feature ideas for this mod, from first thought to ready to build. The process is
 
 > **Small, configurable fixes for real villager headaches** — trading halls, breeders, curing, and moving villagers around. Every idea below should stay a toggle, not a system.
 
+### Relationship to Pillager Tweaks
+
+Villager Tweaks is a sibling of [Pillager Tweaks](../../pillager-tweaks/ideas/README.md). The two share a design: small
+settings that each turn on or off.
+
+* **This mod owns:** villager behavior in general: trading, curing, breeding, and moving villagers.
+* **Pillager Tweaks owns:** raids, illager mobs, patrols, outposts, mansions, and their loot.
+* **A villager tweak that matters only during a raid** can live in Pillager Tweaks. Both mods can change villagers, so a
+  tweak must not depend on the other mod.
+
 ## Active ideas
 
 ### Trading hall

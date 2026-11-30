@@ -18,7 +18,8 @@
             "com.chimericdream.lib.fabric.test.ImplementedInventoryGameTest",
             "com.chimericdream.lib.fabric.test.ScreenHandlerGameTest",
             "com.chimericdream.lib.fabric.test.SimpleSeatEntityGameTest",
-            "com.chimericdream.lib.fabric.test.LootTableModifierGameTest"
+            "com.chimericdream.lib.fabric.test.LootTableModifierGameTest",
+            "com.chimericdream.lib.fabric.test.TemptByItemsGoalGameTest"
         ]
     },
     "depends": {

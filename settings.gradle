@@ -38,6 +38,7 @@ def projectList = [
     'next-update-now',
     'opus',
     'pannotia-companion',
+    'pillager-tweaks',
     'playgrounds',
     'polycraft',
     'rules-for-thee',

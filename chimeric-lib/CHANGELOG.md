@@ -1,5 +1,14 @@
 ### Unreleased changes
 
+#### New Features
+
+* Added `ai/TemptByItemsGoal` and `ai/TemptHelper`. These helpers make a mob follow a player who holds a
+  matching item. Vanilla's `TemptGoal` throws on a mob that has no `TEMPT_RANGE` attribute, and only
+  animals have it. `TemptByItemsGoal` works for any `Mob`. It takes its range as an argument. It also takes
+  an `active` switch, so a mod can turn it on and off with a config option or a mob state. For mobs that
+  use a brain instead of goals, `TemptHelper` has `isHolding` (main hand or off hand, by predicate or by
+  item tag) and `findTemptingPlayer` (the nearest player in range who holds a matching item).
+
 ### 26.2 - 6.7.0
 
 #### New Features
