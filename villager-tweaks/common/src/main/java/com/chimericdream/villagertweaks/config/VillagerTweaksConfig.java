@@ -17,6 +17,10 @@ public class VillagerTweaksConfig {
     @SerialEntry
     public int maxTradesOverrideAmount = Defaults.MAX_TRADES_OVERRIDE_AMOUNT;
     @SerialEntry
+    public boolean enableWanderingTraderMaxTradeOverride = Defaults.ENABLE_WANDERING_TRADER_MAX_TRADE_OVERRIDE;
+    @SerialEntry
+    public int wanderingTraderMaxTradesOverrideAmount = Defaults.WANDERING_TRADER_MAX_TRADES_OVERRIDE_AMOUNT;
+    @SerialEntry
     public boolean enableDemandBonus = Defaults.ENABLE_DEMAND_BONUS;
     @SerialEntry
     public boolean enableGlobalReputation = Defaults.ENABLE_GLOBAL_REPUTATION;
@@ -67,6 +71,18 @@ public class VillagerTweaksConfig {
                     .name(Component.translatable("text.config.option.maxTradesOverrideAmount"))
                     .description(OptionDescription.of(Component.translatable("text.config.option.maxTradesOverrideAmount.desc")))
                     .binding(Defaults.MAX_TRADES_OVERRIDE_AMOUNT, () -> config.maxTradesOverrideAmount, newVal -> config.maxTradesOverrideAmount = newVal)
+                    .controller(IntegerFieldControllerBuilder::create)
+                    .build())
+                .option(Option.<Boolean>createBuilder()
+                    .name(Component.translatable("text.config.option.enableWanderingTraderMaxTradeOverride"))
+                    .description(OptionDescription.of(Component.translatable("text.config.option.enableWanderingTraderMaxTradeOverride.desc")))
+                    .binding(Defaults.ENABLE_WANDERING_TRADER_MAX_TRADE_OVERRIDE, () -> config.enableWanderingTraderMaxTradeOverride, newVal -> config.enableWanderingTraderMaxTradeOverride = newVal)
+                    .controller(TickBoxControllerBuilder::create)
+                    .build())
+                .option(Option.<Integer>createBuilder()
+                    .name(Component.translatable("text.config.option.wanderingTraderMaxTradesOverrideAmount"))
+                    .description(OptionDescription.of(Component.translatable("text.config.option.wanderingTraderMaxTradesOverrideAmount.desc")))
+                    .binding(Defaults.WANDERING_TRADER_MAX_TRADES_OVERRIDE_AMOUNT, () -> config.wanderingTraderMaxTradesOverrideAmount, newVal -> config.wanderingTraderMaxTradesOverrideAmount = newVal)
                     .controller(IntegerFieldControllerBuilder::create)
                     .build())
                 .option(Option.<Boolean>createBuilder()
@@ -181,6 +197,8 @@ public class VillagerTweaksConfig {
     public static class Defaults {
         public static boolean ENABLE_MAX_TRADE_OVERRIDE = false;
         public static int MAX_TRADES_OVERRIDE_AMOUNT = -1;
+        public static boolean ENABLE_WANDERING_TRADER_MAX_TRADE_OVERRIDE = false;
+        public static int WANDERING_TRADER_MAX_TRADES_OVERRIDE_AMOUNT = -1;
         public static boolean ENABLE_DEMAND_BONUS = true;
         public static boolean ENABLE_GLOBAL_REPUTATION = false;
         public static boolean ENABLE_BAD_REPUTATION = true;

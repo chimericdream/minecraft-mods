@@ -115,6 +115,9 @@ potions + golden apples. Fabric full pass, NeoForge smoke pass.
   `offer.increaseUses()` via the trade path (or simulate trades through the merchant menu) twice;
   assert `isOutOfStock`; third attempt refused.
 * **`maxTradesMinusOneNeverLocks`** — override = −1; 50 uses; assert never out of stock.
+* **`maxTradesSplitByMerchantKind`** — villager override = 2, wandering trader override off; assert a
+  villager's offers have max uses 2 and a wandering trader's offers keep vanilla max uses. Repeat with the
+  settings swapped.
 * **`demandModifierOff`** — trade repeatedly, then restock; assert `demand` stays 0 / price
   unchanged (compare `offer.getCostA()` before/after).
 * **`maxDiscountCapClampsPrice`** — set a low cap (e.g. 20%); drive an offer's `specialPriceDiff`

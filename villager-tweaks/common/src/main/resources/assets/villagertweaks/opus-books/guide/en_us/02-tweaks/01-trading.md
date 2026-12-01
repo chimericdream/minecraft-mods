@@ -7,8 +7,10 @@ These settings are in the **Trading** section.
 
 | Setting | What it does | Default |
 |:--------|:-------------|:--------|
-| Override max trades | Changes how many times each trade can be used before the villager needs to restock. | Off |
-| Max trade count | The number of uses when the override is on. Set it to -1 for unlimited trades. | -1 |
+| Override villager max trades | Sets how many times each villager trade can be used before the villager restocks. | Off |
+| Villager max trade count | Number of uses when the villager override is on. Set to -1 for unlimited trades. | -1 |
+| Override wandering trader max trades | Sets how many times each wandering trader trade can be used. Wandering traders never restock. | Off |
+| Wandering trader max trade count | Number of uses when the wandering trader override is on. Set to -1 for unlimited trades. | -1 |
 | Demand modifier | Prices rise when you trade a lot with a villager. Turn it off to stop prices from climbing. | On |
 | Cap max discount | Limits how far reputation can lower a trade's price. | Off |
 | Max discount percent | The biggest discount allowed, as a percent of the original price. | 99 |
@@ -30,7 +32,8 @@ had already traded with before installing the mod get their remaining levels the
 
 ## Unlimited trades
 
-With the override on and the count at -1, a trade never runs out. Trades that sell a player head are left alone by
+With an override on and its count at -1, that merchant's trades never run out. Villagers and wandering traders use
+separate settings. Trades that sell a player head are left alone by
 the max trades and demand settings.
 
 ## Capping discounts

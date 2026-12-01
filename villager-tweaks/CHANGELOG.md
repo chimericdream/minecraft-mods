@@ -1,5 +1,15 @@
 ### Unreleased changes
 
+#### Changes
+
+* **Override max trades** has separate settings for villagers and wandering traders. The existing settings apply to
+  villagers only. If you had the override on, turn on **Override wandering trader max trades** to keep the
+  same behavior for wandering traders.
+
+#### Bug Fixes
+
+* Trades that sell a player head no longer become unlimited when the max trade count is -1.
+
 ### 26.2 - 6.4.0
 
 #### New Features

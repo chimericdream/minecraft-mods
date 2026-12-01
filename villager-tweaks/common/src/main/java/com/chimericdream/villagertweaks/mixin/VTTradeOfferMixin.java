@@ -3,9 +3,12 @@ package com.chimericdream.villagertweaks.mixin;
 import com.chimericdream.villagertweaks.config.VillagerTweaksConfig;
 import com.chimericdream.villagertweaks.tag.ModTags;
 import com.chimericdream.villagertweaks.trade.LockableOffer;
+import com.chimericdream.villagertweaks.trade.MerchantKind;
+import com.chimericdream.villagertweaks.trade.OwnedOffer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
@@ -17,9 +20,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(MerchantOffer.class)
-public class VTTradeOfferMixin implements LockableOffer {
+public class VTTradeOfferMixin implements LockableOffer, OwnedOffer {
     @Unique
     private int vt$unlockLevel = 0;
+
+    @Unique
+    private @Nullable MerchantKind vt$merchantKind = null;
 
     @Shadow
     private @Final
@@ -31,19 +37,15 @@ public class VTTradeOfferMixin implements LockableOffer {
     @Shadow
     private @Final ItemStack result;
 
+    // The max uses override is not applied here: an offer does not know its merchant, and the override is
+    // different for villagers and wandering traders. See vt$applyMaxUsesOverride.
     @Inject(method = "<init>*", at = @At("RETURN"))
-    public void forceHighMaxUseCount(CallbackInfo ci) {
+    public void resetDemandOnCreate(CallbackInfo ci) {
         if (this.result.is(ModTags.IGNORED_ITEMS)) {
             return;
         }
 
         VillagerTweaksConfig config = VillagerTweaksConfig.CONFIG.instance();
-
-        if (config.enableMaxTradeOverride) {
-            if (config.maxTradesOverrideAmount > -1) {
-                this.maxUses = config.maxTradesOverrideAmount;
-            }
-        }
 
         if (!config.enableDemandBonus) {
             this.demand = 0;
@@ -65,9 +67,11 @@ public class VTTradeOfferMixin implements LockableOffer {
 
     @Inject(method = "increaseUses", at = @At("TAIL"))
     public void checkInfiniteUses(CallbackInfo ci) {
-        VillagerTweaksConfig config = VillagerTweaksConfig.CONFIG.instance();
+        if (this.vt$merchantKind == null || this.result.is(ModTags.IGNORED_ITEMS)) {
+            return;
+        }
 
-        if (config.enableMaxTradeOverride && config.maxTradesOverrideAmount == -1) {
+        if (this.vt$merchantKind.hasInfiniteTrades(VillagerTweaksConfig.CONFIG.instance())) {
             --this.uses;
         }
     }
@@ -100,6 +104,30 @@ public class VTTradeOfferMixin implements LockableOffer {
     @Override
     public void vt$setUnlockLevel(int level) {
         this.vt$unlockLevel = level;
+    }
+
+    @Override
+    public @Nullable MerchantKind vt$getMerchantKind() {
+        return this.vt$merchantKind;
+    }
+
+    @Override
+    public void vt$setMerchantKind(MerchantKind kind) {
+        this.vt$merchantKind = kind;
+    }
+
+    @Override
+    public void vt$applyMaxUsesOverride() {
+        if (this.vt$merchantKind == null || this.result.is(ModTags.IGNORED_ITEMS)) {
+            return;
+        }
+
+        VillagerTweaksConfig config = VillagerTweaksConfig.CONFIG.instance();
+        int amount = this.vt$merchantKind.getOverrideAmount(config);
+
+        if (this.vt$merchantKind.isOverrideEnabled(config) && amount > -1) {
+            this.maxUses = amount;
+        }
     }
 
     // A locked offer is only a preview. Without this, the client would fill the result slot for a locked

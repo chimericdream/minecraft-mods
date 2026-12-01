@@ -6,6 +6,7 @@
     "mixins": [
         "VTAbstractVillagerMixin",
         "VTAgeableMobMixin",
+        "VTClientSideMerchantMixin",
         "VTTradeOfferMixin",
         "VTVillagerEntityMixin",
         "VTVillagerMakeLoveMixin",

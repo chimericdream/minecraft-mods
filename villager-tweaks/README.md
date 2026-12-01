@@ -1,6 +1,6 @@
 # Villager Tweaks (Fabric/NeoForge)
 
-![Version: 6.4.0](https://img.shields.io/badge/version-6.4.0-blueviolet?style=flat-square) ![Modloader: Fabric](https://img.shields.io/badge/modloader-Fabric-1976d2?style=flat-square) ![Modloader: NeoForge](https://img.shields.io/badge/modloader-NeoForge-1976d2?style=flat-square) ![Client: required](https://img.shields.io/badge/client-required-4caf50?style=flat-square) ![Server: required](https://img.shields.io/badge/server-required-4caf50?style=flat-square)
+![Version: 6.5.0-beta.0](https://img.shields.io/badge/version-6.5.0--beta.0-blueviolet?style=flat-square) ![Modloader: Fabric](https://img.shields.io/badge/modloader-Fabric-1976d2?style=flat-square) ![Modloader: NeoForge](https://img.shields.io/badge/modloader-NeoForge-1976d2?style=flat-square) ![Client: required](https://img.shields.io/badge/client-required-4caf50?style=flat-square) ![Server: required](https://img.shields.io/badge/server-required-4caf50?style=flat-square)
 
 _Some minor adjustments to villager interactions to ease a few headaches._
 
@@ -27,7 +27,8 @@ minecarts.
 ### Trading tweaks
 
 * **Override max trades** — optionally change how many times a villager will trade a given offer before it needs to
-  restock. Set to `-1` for effectively infinite trades. *(Default: off, unlimited when enabled.)*
+  restock. Set to `-1` for unlimited trades. Villagers and wandering traders have separate settings.
+  *(Default: off, unlimited when enabled.)*
 * **Demand modifier** — toggle vanilla's price-increase-on-heavy-trading behavior. *(Default: on.)*
 * **Cap max discount** — limit how far reputation (mainly from curing zombie villagers) can discount a trade's
   price, as a percentage of the original price. *(Default: off; default cap 99% when enabled.)*
