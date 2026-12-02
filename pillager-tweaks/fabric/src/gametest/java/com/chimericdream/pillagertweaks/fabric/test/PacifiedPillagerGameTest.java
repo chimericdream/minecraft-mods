@@ -13,6 +13,7 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.animal.golem.IronGolem;
+import net.minecraft.world.entity.monster.illager.AbstractIllager.IllagerArmPose;
 import net.minecraft.world.entity.monster.illager.Pillager;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
@@ -147,6 +148,35 @@ public class PacifiedPillagerGameTest {
 
             if (!unarmed.isPreventingPlayerRest(context.getLevel(), context.makeMockServerPlayerInLevel())) {
                 context.fail("with the setting off, an unarmed pillager should still stop a player from sleeping");
+            }
+        });
+
+        context.succeed();
+    }
+
+    @GameTest
+    public void pacifiedPillagerLowersItsArmsEvenWhenAggressive(GameTestHelper context) {
+        Pillager unarmed = spawnPillager(context, false);
+        unarmed.setAggressive(true);
+
+        withSetting(true, () -> {
+            if (unarmed.getArmPose() != IllagerArmPose.NEUTRAL) {
+                context.fail("a pacified pillager should use the neutral arm pose, but it used " + unarmed.getArmPose());
+            }
+        });
+
+        withSetting(false, () -> {
+            if (unarmed.getArmPose() != IllagerArmPose.ATTACKING) {
+                context.fail("with the setting off, an aggressive unarmed pillager should keep the vanilla pose, but it used " + unarmed.getArmPose());
+            }
+        });
+
+        Pillager armed = spawnPillager(context, true);
+        armed.setAggressive(true);
+
+        withSetting(true, () -> {
+            if (armed.getArmPose() != IllagerArmPose.CROSSBOW_HOLD) {
+                context.fail("a pillager with a crossbow should keep the crossbow pose, but it used " + armed.getArmPose());
             }
         });
 
