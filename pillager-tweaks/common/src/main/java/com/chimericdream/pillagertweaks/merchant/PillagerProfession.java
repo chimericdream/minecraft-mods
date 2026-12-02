@@ -19,7 +19,8 @@ import org.jspecify.annotations.Nullable;
  * <ul>
  *   <li>a trade set, {@code data/pillagertweaks/trade_set/<id>.json};</li>
  *   <li>an item tag with the conversion items, {@code data/pillagertweaks/tags/item/conversion_items/<id>.json};</li>
- *   <li>a skin, {@code assets/pillagertweaks/textures/entity/pillager/<id>.png}.</li>
+ *   <li>a skin, {@code assets/pillagertweaks/textures/entity/pillager/<id>.png};</li>
+ *   <li>an outer layer for the skin, {@code assets/pillagertweaks/textures/entity/pillager/<id>_overlay.png}.</li>
  * </ul>
  */
 public enum PillagerProfession {
@@ -31,6 +32,7 @@ public enum PillagerProfession {
     private final ResourceKey<TradeSet> tradeSet;
     private final TagKey<Item> conversionItems;
     private final Identifier texture;
+    private final Identifier overlayTexture;
     private final Component title;
 
     PillagerProfession(String id) {
@@ -41,6 +43,7 @@ public enum PillagerProfession {
             Identifier.fromNamespaceAndPath(ModInfo.MOD_ID, "conversion_items/" + id)
         );
         this.texture = Identifier.fromNamespaceAndPath(ModInfo.MOD_ID, "textures/entity/pillager/" + id + ".png");
+        this.overlayTexture = Identifier.fromNamespaceAndPath(ModInfo.MOD_ID, "textures/entity/pillager/" + id + "_overlay.png");
         this.title = Component.translatable("text.pillagertweaks.profession." + id);
     }
 
@@ -60,6 +63,13 @@ public enum PillagerProfession {
      */
     public Identifier texture() {
         return this.texture;
+    }
+
+    /**
+     * @return the texture of the outer layer (hat, sleeves, trousers, jacket, and extra parts) of this profession
+     */
+    public Identifier overlayTexture() {
+        return this.overlayTexture;
     }
 
     /**
