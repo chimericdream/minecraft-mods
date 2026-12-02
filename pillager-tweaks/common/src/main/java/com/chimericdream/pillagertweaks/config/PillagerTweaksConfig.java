@@ -28,6 +28,8 @@ public class PillagerTweaksConfig {
     public boolean enablePacifiedPillagers = Defaults.ENABLE_PACIFIED_PILLAGERS;
     @SerialEntry
     public boolean enablePillagerTemptation = Defaults.ENABLE_PILLAGER_TEMPTATION;
+    @SerialEntry
+    public boolean enablePillagerMerchants = Defaults.ENABLE_PILLAGER_MERCHANTS;
 
     public static final YaclConfig<PillagerTweaksConfig> CONFIG = YaclConfig.builder(PillagerTweaksConfig.class, ModInfo.MOD_ID)
         .screen((defaults, config, builder) -> builder
@@ -46,6 +48,12 @@ public class PillagerTweaksConfig {
                     .binding(Defaults.ENABLE_PILLAGER_TEMPTATION, () -> config.enablePillagerTemptation, newVal -> config.enablePillagerTemptation = newVal)
                     .controller(TickBoxControllerBuilder::create)
                     .build())
+                .option(Option.<Boolean>createBuilder()
+                    .name(Component.translatable("text.config.option.enablePillagerMerchants"))
+                    .description(OptionDescription.of(Component.translatable("text.config.option.enablePillagerMerchants.desc")))
+                    .binding(Defaults.ENABLE_PILLAGER_MERCHANTS, () -> config.enablePillagerMerchants, newVal -> config.enablePillagerMerchants = newVal)
+                    .controller(TickBoxControllerBuilder::create)
+                    .build())
                 .build())
         )
         .build();
@@ -53,5 +61,6 @@ public class PillagerTweaksConfig {
     public static class Defaults {
         public static final boolean ENABLE_PACIFIED_PILLAGERS = false;
         public static final boolean ENABLE_PILLAGER_TEMPTATION = false;
+        public static final boolean ENABLE_PILLAGER_MERCHANTS = false;
     }
 }

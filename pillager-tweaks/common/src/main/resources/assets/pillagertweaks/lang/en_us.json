@@ -5,5 +5,13 @@
     "text.config.option.enablePacifiedPillagers": "Pacified pillagers",
     "text.config.option.enablePacifiedPillagers.desc": "When enabled, a pillager that holds no crossbow counts as a passive mob. Iron golems do not attack it, villagers do not run from it, and it does not stop you from sleeping. (Default: false)",
     "text.config.option.enablePillagerTemptation": "Lure pacified pillagers",
-    "text.config.option.enablePillagerTemptation.desc": "When enabled, pacified pillagers follow you if you hold an emerald, an emerald block, or an ominous banner. This needs Pacified pillagers to be on. (Default: false)"
+    "text.config.option.enablePillagerTemptation.desc": "When enabled, pacified pillagers follow you if you hold an emerald, an emerald block, or an ominous banner. This needs Pacified pillagers to be on. (Default: false)",
+    "text.config.option.enablePillagerMerchants": "Pillager merchants",
+    "text.config.option.enablePillagerMerchants.desc": "When enabled, you can use a conversion item on a pacified pillager to make it a merchant: a tripwire hook for a Quarrelwright, a poisonous potato for a Venommonger, or a goat horn for a Fence. Use the merchant to trade. This needs Pacified pillagers to be on. (Default: false)",
+
+    "text.pillagertweaks.profession.quarrelwright": "Quarrelwright",
+    "text.pillagertweaks.profession.venommonger": "Venommonger",
+    "text.pillagertweaks.profession.fence": "Fence",
+
+    "text.pillagertweaks.item.arrow_of_decay": "Arrow of Decay"
 }

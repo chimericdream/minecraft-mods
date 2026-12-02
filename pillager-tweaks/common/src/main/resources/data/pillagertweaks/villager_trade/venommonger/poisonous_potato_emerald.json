@@ -1,0 +1,11 @@
+{
+  "wants": {
+    "id": "minecraft:poisonous_potato",
+    "count": 12.0
+  },
+  "gives": {
+    "id": "minecraft:emerald"
+  },
+  "max_uses": 16.0,
+  "xp": 0.0
+}

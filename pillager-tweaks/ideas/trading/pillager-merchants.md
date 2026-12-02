@@ -1,6 +1,6 @@
 # Pillager merchants
 
-> Source: requested directly by the user, 2026-12-01 · Effort **L** · Value ★★★ · Status: **Ready**
+> Source: requested directly by the user, 2026-12-01 · Effort **L** · Value ★★★ · Status: **Building** on branch `pillager-merchants`
 
 ## Description
 
@@ -118,6 +118,7 @@ Pillager Tweaks already changes the vanilla pillager with mixins, so this does t
 - 2026-12-01 — Trades restock once per day.
 - 2026-12-01 — Every merchant offers the full, fixed list of trades for its profession.
 - 2026-12-01 — Marked Ready. Build starts the same night.
+- 2026-12-01 — The skin is a synced property of the pillager, not a new mob. Conversion is a separate item for each profession, handled in the `Mob#mobInteract` hook.
 
 ## Brainstorm variants
 

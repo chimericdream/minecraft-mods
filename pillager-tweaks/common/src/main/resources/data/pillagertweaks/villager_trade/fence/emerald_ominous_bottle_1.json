@@ -1,0 +1,17 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 8.0
+  },
+  "gives": {
+    "id": "minecraft:ominous_bottle"
+  },
+  "max_uses": 4.0,
+  "xp": 0.0,
+  "given_item_modifiers": [
+    {
+      "function": "minecraft:set_ominous_bottle_amplifier",
+      "amplifier": 0
+    }
+  ]
+}

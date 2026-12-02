@@ -1,0 +1,22 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 14.0
+  },
+  "gives": {
+    "id": "minecraft:crossbow"
+  },
+  "max_uses": 3.0,
+  "xp": 0.0,
+  "given_item_modifiers": [
+    {
+      "function": "minecraft:enchant_randomly",
+      "only_compatible": false,
+      "options": [
+        "minecraft:quick_charge",
+        "minecraft:multishot",
+        "minecraft:piercing"
+      ]
+    }
+  ]
+}

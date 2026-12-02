@@ -4,11 +4,15 @@
     "compatibilityLevel": "JAVA_25",
     "minVersion": "0.8",
     "client": [
+        "client.PTIllagerRenderStateMixin",
+        "client.PTIllagerRendererMixin",
+        "client.PTPillagerRendererMixin"
     ],
     "mixins": [
         "PTMobMixin",
         "PTLivingEntityMixin",
         "PTMonsterMixin",
+        "PTPillagerMerchantMixin",
         "PTPillagerMixin",
         "PTVillagerHostilesSensorMixin"
     ],
