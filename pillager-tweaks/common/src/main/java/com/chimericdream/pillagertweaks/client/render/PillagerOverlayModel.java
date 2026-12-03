@@ -9,6 +9,7 @@ import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.MeshTransformer;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.model.monster.illager.IllagerModel;
 import net.minecraft.client.renderer.entity.state.IllagerRenderState;
@@ -40,10 +41,16 @@ import net.minecraft.resources.Identifier;
 public class PillagerOverlayModel extends IllagerModel<IllagerRenderState> {
     public static final int TEXTURE_SIZE = 64;
 
-    // Inflate values. The jacket must stay below 0.5, the inflate of the long coat in the base model, so the two
-    // do not fight for the same pixels.
-    private static final CubeDeformation HAT_GROW = new CubeDeformation(0.5F);
-    private static final CubeDeformation LIMB_GROW = new CubeDeformation(0.25F);
+    // Vanilla bakes the pillager model at this scale (see LayerDefinitions). The overlay must use the same scale, or
+    // it is too large and too high.
+    private static final MeshTransformer PILLAGER_SCALE = MeshTransformer.scaling(0.9375F);
+
+    // Inflate values, in model pixels. They set the space between the skin and the overlay. A large value shows a
+    // gap at the edges of the paint. The long coat of the base model covers the body with an inflate of 0.5, so the
+    // jacket must be larger than that to show.
+    private static final CubeDeformation HAT_GROW = new CubeDeformation(0.3F);
+    private static final CubeDeformation LIMB_GROW = new CubeDeformation(0.1F);
+    private static final CubeDeformation JACKET_GROW = new CubeDeformation(0.6F);
 
     public PillagerOverlayModel(ModelPart root) {
         super(root);
@@ -77,7 +84,7 @@ public class PillagerOverlayModel extends IllagerModel<IllagerRenderState> {
         // The jacket and the extra parts. Extra parts go into this part, so they stay on the body.
         PartDefinition body = root.addOrReplaceChild(
             "body",
-            CubeListBuilder.create().texOffs(32, 0).addBox(-4.0F, 0.0F, -3.0F, 8.0F, 12.0F, 6.0F, LIMB_GROW),
+            CubeListBuilder.create().texOffs(32, 0).addBox(-4.0F, 0.0F, -3.0F, 8.0F, 12.0F, 6.0F, JACKET_GROW),
             PartPose.ZERO
         );
         addExtraParts(body, profession);
@@ -106,7 +113,7 @@ public class PillagerOverlayModel extends IllagerModel<IllagerRenderState> {
             PartPose.offset(5.0F, 2.0F, 0.0F)
         );
 
-        return LayerDefinition.create(mesh, TEXTURE_SIZE, TEXTURE_SIZE);
+        return LayerDefinition.create(mesh, TEXTURE_SIZE, TEXTURE_SIZE).apply(PILLAGER_SCALE);
     }
 
     /**
@@ -130,7 +137,7 @@ public class PillagerOverlayModel extends IllagerModel<IllagerRenderState> {
         PartDefinition quiver = body.addOrReplaceChild(
             "quiver",
             CubeListBuilder.create().texOffs(0, 34).addBox(-2.0F, 0.0F, 0.0F, 4.0F, 10.0F, 3.0F),
-            PartPose.offsetAndRotation(-1.0F, 2.0F, 3.25F, 0.0F, 0.0F, -0.35F)
+            PartPose.offsetAndRotation(-1.0F, 2.0F, 3.5F, 0.0F, 0.0F, -0.35F)
         );
 
         quiver.addOrReplaceChild(

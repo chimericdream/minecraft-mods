@@ -114,8 +114,12 @@ layout. The vanilla `IllagerModel` draws it. The overlay (`<id>_overlay.png`) is
 - The overlay has its own UV layout. The hat, jacket, two sleeves, and two trousers use separate pixels. They do not
   share pixels as the vanilla left limbs do. `pillager-tweaks/design/MakeUvTemplates.java` draws labeled templates of
   the overlay layout and the vanilla layout into the same folder. Change that file with the model.
-- The jacket and the limb layers grow by 0.25 px. The hat grows by 0.5 px. The long coat of the base model grows by
-  0.5 px. Keep every other overlay box below that value. Two boxes with the same size fight for the same pixels.
+- Vanilla bakes the pillager model with `MeshTransformer.scaling(0.9375F)` (see `LayerDefinitions`). The overlay
+  layer definition must apply the same transform. Without it, the overlay is too large, and the head paint sits
+  about 2 px above its place on the face.
+- The hat grows by 0.3 px and the limb layers grow by 0.1 px. Small values prevent a visible gap at the edges of the
+  paint. The long coat of the base model grows by 0.5 px and covers the body, so the jacket grows by 0.6 px. Do not
+  give two boxes the same size. They fight for the same pixels.
 - Each profession has its own model layer. A profession can add parts that the others lack, such as the Quarrelwright
   quiver. To add a part, add a case to `PillagerOverlayModel#addExtraParts`. Paint it in the free texture space
   (x 0 to 64, y 34 to 64). Register the layers in `PillagerTweaksClient#registerModelLayers`.

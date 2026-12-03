@@ -56,12 +56,12 @@ public class MakeUvTemplates {
     );
 
     private static final List<Box> OVERLAY = List.of(
-        new Box(1, "hat", "grows 0.5 px", 0, 0, 8, 10, 8),
-        new Box(2, "jacket", "grows 0.25 px", 32, 0, 8, 12, 6),
-        new Box(3, "right sleeve", "grows 0.25 px", 0, 18, 4, 12, 4),
-        new Box(4, "left sleeve", "grows 0.25 px", 16, 18, 4, 12, 4),
-        new Box(5, "right trousers", "grows 0.25 px", 32, 18, 4, 12, 4),
-        new Box(6, "left trousers", "grows 0.25 px", 48, 18, 4, 12, 4),
+        new Box(1, "hat", "grows 0.3 px", 0, 0, 8, 10, 8),
+        new Box(2, "jacket", "grows 0.6 px, over the long coat", 32, 0, 8, 12, 6),
+        new Box(3, "right sleeve", "grows 0.1 px", 0, 18, 4, 12, 4),
+        new Box(4, "left sleeve", "grows 0.1 px", 16, 18, 4, 12, 4),
+        new Box(5, "right trousers", "grows 0.1 px", 32, 18, 4, 12, 4),
+        new Box(6, "left trousers", "grows 0.1 px", 48, 18, 4, 12, 4),
         new Box(7, "quiver", "quarrelwright only", 0, 34, 4, 10, 3),
         new Box(8, "arrows", "quarrelwright only", 16, 34, 3, 6, 1)
     );
