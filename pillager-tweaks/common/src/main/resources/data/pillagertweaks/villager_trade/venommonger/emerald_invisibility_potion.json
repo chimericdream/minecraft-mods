@@ -1,0 +1,17 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 6.0
+  },
+  "gives": {
+    "id": "minecraft:potion"
+  },
+  "max_uses": 6.0,
+  "xp": 0.0,
+  "given_item_modifiers": [
+    {
+      "function": "minecraft:set_potion",
+      "id": "minecraft:invisibility"
+    }
+  ]
+}

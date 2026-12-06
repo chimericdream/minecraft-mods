@@ -21,7 +21,11 @@ settings that each turn on or off.
 
 ## Active ideas
 
-No active ideas yet.
+### Trading
+
+- [Pillager merchants](trading/pillager-merchants.md) — A pacified pillager takes a conversion item and
+  becomes a merchant with its own skin: Quarrelwright (crossbows), Venommonger (poisons), or Fence (raid
+  regalia).
 
 ## Inbox
 

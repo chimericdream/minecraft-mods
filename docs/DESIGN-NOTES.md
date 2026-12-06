@@ -102,3 +102,25 @@ looping the material list; the `"fabric-datagen"` entrypoint in `fabric.mod.json
 (fabric) / `runs { data {...} }` (neoforge) blocks in the platform `build.gradle`s; and
 `sourceSets { main { resources.srcDir 'src/main/generated' } }` in `common/build.gradle`. `artificial-heart`
 has the template datagen wiring. Generated output is committed under `<mod>/common/src/main/generated/`.
+
+## Pillager Tweaks: merchant overlay model
+
+A pillager merchant has two textures. The skin (`textures/entity/pillager/<id>.png`) uses the vanilla pillager
+layout. The vanilla `IllagerModel` draws it. The overlay (`<id>_overlay.png`) is a separate 64 x 64 texture.
+`PillagerOverlayLayer` draws it with `PillagerOverlayModel`.
+
+- `PillagerOverlayModel` extends `IllagerModel` and keeps its part names. `IllagerModel#setupAnim` moves the
+  overlay parts the same way as the pillager parts. Walking and crossbow poses always match.
+- The overlay has its own UV layout. The hat, jacket, two sleeves, and two trousers use separate pixels. They do not
+  share pixels as the vanilla left limbs do. `pillager-tweaks/design/MakeUvTemplates.java` draws labeled templates of
+  the overlay layout and the vanilla layout into the same folder. Change that file with the model.
+- Vanilla bakes the pillager model with `MeshTransformer.scaling(0.9375F)` (see `LayerDefinitions`). The overlay
+  layer definition must apply the same transform. Without it, the overlay is too large, and the head paint sits
+  about 2 px above its place on the face.
+- The hat grows by 0.3 px and the limb layers grow by 0.1 px. Small values prevent a visible gap at the edges of the
+  paint. The long coat of the base model grows by 0.5 px and covers the body, so the jacket grows by 0.6 px. Do not
+  give two boxes the same size. They fight for the same pixels.
+- Each profession has its own model layer. A profession can add parts that the others lack, such as the Quarrelwright
+  quiver. To add a part, add a case to `PillagerOverlayModel#addExtraParts`. Paint it in the free texture space
+  (x 0 to 64, y 34 to 64). Register the layers in `PillagerTweaksClient#registerModelLayers`.
+  NeoForge must call it in the mod constructor, because a lifecycle event is too late.

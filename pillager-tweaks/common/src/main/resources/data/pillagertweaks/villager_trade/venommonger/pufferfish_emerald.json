@@ -1,0 +1,10 @@
+{
+  "wants": {
+    "id": "minecraft:pufferfish"
+  },
+  "gives": {
+    "id": "minecraft:emerald"
+  },
+  "max_uses": 16.0,
+  "xp": 0.0
+}

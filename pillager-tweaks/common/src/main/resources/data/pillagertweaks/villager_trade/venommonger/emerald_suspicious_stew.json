@@ -1,0 +1,26 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 4.0
+  },
+  "gives": {
+    "id": "minecraft:suspicious_stew"
+  },
+  "max_uses": 8.0,
+  "xp": 0.0,
+  "given_item_modifiers": [
+    {
+      "function": "minecraft:set_stew_effect",
+      "effects": [
+        {
+          "type": "minecraft:blindness",
+          "duration": 8.0
+        },
+        {
+          "type": "minecraft:nausea",
+          "duration": 8.0
+        }
+      ]
+    }
+  ]
+}

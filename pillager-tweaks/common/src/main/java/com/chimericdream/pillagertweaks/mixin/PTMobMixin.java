@@ -1,11 +1,13 @@
 package com.chimericdream.pillagertweaks.mixin;
 
+import com.chimericdream.pillagertweaks.merchant.PillagerMerchants;
 import com.chimericdream.pillagertweaks.pillager.PacifiedPillagers;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.illager.Pillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -66,6 +68,12 @@ abstract public class PTMobMixin {
         } else if (itemStack.is(Items.SHEARS) && hasHeadItem) {
             pt$shearBanner(itemStack, player, target, hand);
             cir.setReturnValue(InteractionResult.SUCCESS);
+        } else if (target instanceof Pillager pillager) {
+            // The banner and shears uses come first. A conversion item or an empty hand is a merchant use.
+            InteractionResult merchantResult = PillagerMerchants.interact(pillager, player, hand);
+            if (merchantResult != null) {
+                cir.setReturnValue(merchantResult);
+            }
         }
     }
 
