@@ -1,5 +1,15 @@
 ### Unreleased changes
 
+#### Bug Fixes
+
+* Fix the Refill enchantment deleting items from stacked shulker boxes. Refill skips
+  stacked shulker boxes and shows a notice above the hotbar.
+* Fix the Void enchantment duplicating items in stacked shulker boxes. Void skips stacked shulker boxes, so
+  it does not destroy or store the items you pick up. A notice shows above the hotbar.
+* Fix item loss when you use stacked shulker boxes to drop their first stack. Stacked shulker boxes no
+  longer drop items, and a notice shows above the hotbar.
+* Fix a shulker box dropping its first stack when you use it in the air without sneaking. You must now sneak
+  to drop the stack.
 
 ### 26.2 - 4.1.1
 

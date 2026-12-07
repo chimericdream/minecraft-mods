@@ -1,8 +1,11 @@
 package com.chimericdream.shulkerstuff.mixin;
 
+import com.chimericdream.shulkerstuff.ModInfo;
 import com.chimericdream.shulkerstuff.ShulkerStuffMod;
 import com.chimericdream.shulkerstuff.component.type.ContainerComponentBuilder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
@@ -30,7 +33,20 @@ public class ShulkerStuff$ItemMixin {
     private void use(Level world, Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         ItemStack stack = player.getItemInHand(hand);
 
-        if (!player.shouldShowName() || !(stack.getItem() instanceof BlockItem bi) || !(bi.getBlock() instanceof ShulkerBoxBlock)) {
+        if (!player.isShiftKeyDown() ||!(stack.getItem() instanceof BlockItem bi) || !(bi.getBlock() instanceof ShulkerBoxBlock)) {
+            return;
+        }
+
+        // All boxes in a stack share one container component, so a drop would remove the items from each box.
+        if (stack.getCount() > 1) {
+            if (player instanceof ServerPlayer serverPlayer && stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyItemCopyStream().findAny().isPresent()) {
+                serverPlayer.sendSystemMessage(
+                    Component.translatable(Identifier.fromNamespaceAndPath(ModInfo.MOD_ID, "message.drop_stacked").toLanguageKey()),
+                    true
+                );
+            }
+
+            cir.setReturnValue(InteractionResult.FAIL);
             return;
         }
 

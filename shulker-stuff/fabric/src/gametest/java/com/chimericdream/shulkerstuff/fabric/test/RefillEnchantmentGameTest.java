@@ -42,6 +42,13 @@ public class RefillEnchantmentGameTest {
         return box;
     }
 
+    private static int itemsInBox(ItemStack box) {
+        return box.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY)
+            .nonEmptyItemCopyStream()
+            .mapToInt(ItemStack::getCount)
+            .sum();
+    }
+
     /**
      * Refill ignores creative players, and {@code makeMockServerPlayerInLevel} always builds one, so
      * this is the same helper with survival mode.
@@ -104,6 +111,59 @@ public class RefillEnchantmentGameTest {
         ItemStack held = player.getInventory().getItem(0);
         if (!held.is(Items.GRASS_BLOCK) || held.getCount() != 63) {
             context.fail("Expected 63 grass blocks refilled after a menu was closed, got " + held);
+        }
+
+        context.succeed();
+    }
+
+    /** All boxes in a stack share one container, so a refill from a stack would delete items. */
+    @GameTest
+    public void doesNotRefillFromStackedBoxes(GameTestHelper context) {
+        ServerPlayer player = survivalPlayer(context);
+        ItemStack boxes = refillBox(context, 63);
+        boxes.setCount(2);
+        player.getInventory().setItem(8, boxes);
+        player.getInventory().setItem(0, new ItemStack(Items.GRASS_BLOCK, 1));
+        player.getInventory().setSelectedSlot(0);
+
+        player.doTick();
+        player.getInventory().setItem(0, ItemStack.EMPTY);
+        player.doTick();
+
+        ItemStack held = player.getInventory().getItem(0);
+        if (!held.isEmpty()) {
+            context.fail("A stacked Refill box should be skipped, but the held slot got " + held);
+        }
+
+        if (itemsInBox(boxes) != 63) {
+            context.fail("The stacked box should be untouched, but it holds " + itemsInBox(boxes) + " item(s)");
+        }
+
+        context.succeed();
+    }
+
+    /** A skipped stack must not block a later, unstacked Refill box. */
+    @GameTest
+    public void refillsFromAnUnstackedBoxAfterAStackedOne(GameTestHelper context) {
+        ServerPlayer player = survivalPlayer(context);
+        ItemStack stacked = refillBox(context, 63);
+        stacked.setCount(2);
+        player.getInventory().setItem(7, stacked);
+        player.getInventory().setItem(8, refillBox(context, 32));
+        player.getInventory().setItem(0, new ItemStack(Items.GRASS_BLOCK, 1));
+        player.getInventory().setSelectedSlot(0);
+
+        player.doTick();
+        player.getInventory().setItem(0, ItemStack.EMPTY);
+        player.doTick();
+
+        ItemStack held = player.getInventory().getItem(0);
+        if (!held.is(Items.GRASS_BLOCK) || held.getCount() != 32) {
+            context.fail("Expected 32 grass blocks from the unstacked box, got " + held);
+        }
+
+        if (itemsInBox(stacked) != 63) {
+            context.fail("The stacked box should be untouched, but it holds " + itemsInBox(stacked) + " item(s)");
         }
 
         context.succeed();

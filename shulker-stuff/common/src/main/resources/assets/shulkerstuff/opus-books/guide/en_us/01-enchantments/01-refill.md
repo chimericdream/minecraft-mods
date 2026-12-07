@@ -18,6 +18,7 @@ Refill takes the first matching stack it finds in the box, and checks every Refi
 * In creative mode.
 * While a menu is open, such as your inventory or a chest.
 * Right after you change hotbar slots or swap hands.
+* On stacked shulker boxes, which some other mods make possible.
 
 > [!TIP]
 > Pack a box with building blocks and carry it for long building sessions, so you never have to stop and restock.

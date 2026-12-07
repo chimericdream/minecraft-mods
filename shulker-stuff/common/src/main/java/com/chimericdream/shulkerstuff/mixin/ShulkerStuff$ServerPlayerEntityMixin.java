@@ -1,10 +1,13 @@
 package com.chimericdream.shulkerstuff.mixin;
 
+import com.chimericdream.shulkerstuff.ModInfo;
 import com.chimericdream.shulkerstuff.component.type.ContainerComponentBuilder;
 import com.chimericdream.shulkerstuff.enchantment.ModEnchantments;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.BlockItem;
@@ -100,6 +103,15 @@ public class ShulkerStuff$ServerPlayerEntityMixin {
             ItemStack refillingStack = builder.getFirstMatchingStack(usedStack);
 
             if (!refillingStack.isEmpty()) {
+                // All boxes in a stack share one container component, so this would remove the items from each box.
+                if (stack.getCount() > 1) {
+                    player.sendSystemMessage(
+                        Component.translatable(Identifier.fromNamespaceAndPath(ModInfo.MOD_ID, "message.refill_stacked").toLanguageKey()),
+                        true
+                    );
+                    continue;
+                }
+
                 inventory.setItem(slot, refillingStack);
                 stack.set(DataComponents.CONTAINER, builder.build());
 
