@@ -18,8 +18,8 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import static net.minecraft.commands.Commands.literal;
 
 /**
- * {@code /enchfix fixbooks}. Removes the repair cost from the enchanted books in the inventory of the player, so that
- * they stack again. See {@link EnchantedBooks#fixRepairCost}.
+ * {@code /enchfix fixbooks}. Removes the repair cost from the single-enchantment books in the inventory of the player,
+ * so that they stack again. See {@link EnchantedBooks#fixRepairCost}.
  */
 public class FixBooksCommand implements ChimericCommand {
     @Override

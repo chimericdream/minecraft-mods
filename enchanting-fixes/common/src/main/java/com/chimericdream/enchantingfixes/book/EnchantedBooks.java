@@ -27,10 +27,11 @@ public final class EnchantedBooks {
 
     /**
      * Removes the repair cost from a plain enchanted book. An anvil or a grindstone can add a repair cost to a book. Two
-     * books with the same enchantments but different repair costs do not stack. A book is fixed only if:
+     * books with the same enchantment but different repair costs do not stack. A book with more than one enchantment
+     * keeps its repair cost. A book is fixed only if:
      * <ul>
      * <li>it has a repair cost,</li>
-     * <li>it stores one or more enchantments, and each enchantment is in the enchantment registry, and</li>
+     * <li>it stores exactly one enchantment, and that enchantment is in the enchantment registry, and</li>
      * <li>it has no other changed components (see {@link #PLAIN_BOOK_COMPONENTS}).</li>
      * </ul>
      *
@@ -54,14 +55,13 @@ public final class EnchantedBooks {
         }
 
         ItemEnchantments stored = stack.get(DataComponents.STORED_ENCHANTMENTS);
-        if (stored == null || stored.isEmpty()) {
+        if (stored == null || stored.size() != 1) {
             return false;
         }
 
-        for (Holder<Enchantment> enchantment : stored.keySet()) {
-            if (enchantment.unwrapKey().flatMap(enchantments::get).isEmpty()) {
-                return false;
-            }
+        Holder<Enchantment> enchantment = stored.keySet().iterator().next();
+        if (enchantment.unwrapKey().flatMap(enchantments::get).isEmpty()) {
+            return false;
         }
 
         // The default value removes the component from the patch, so the book becomes equal to a new book.
