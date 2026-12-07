@@ -2,7 +2,7 @@
 
 #### New Features
 
-* Added `/enchfix fixbooks`. It removes the repair cost from the enchanted books in your inventory, so books with the same enchantments stack again.
+* Added `/enchfix fixbooks`. It removes the repair cost from the enchanted books in your inventory that have one enchantment. Then books with the same enchantment and level stack again. Books with more than one enchantment do not change.
 * Added a config for the maximum level of each enchantment, and an optional default maximum for the others. By default, each vanilla enchantment with more than one level has a maximum of X, or its hard cap if that is lower. Enchantments that stop giving a benefit at a level, such as Lure V, have a hard cap.
 * Added the Random Enchantment Levels setting. It sets the maximum level of random enchantments from loot, villager trades, piglin bartering, the enchanting table, and mob equipment. Off uses the vanilla maximum. Balanced (the default) allows 2 levels above the vanilla maximum. Insane uses the maximum level from the config.
 * Removed the anvil limit of 40 levels ("Too Expensive!"). You must still have the levels to pay the cost. A setting restores the limit.

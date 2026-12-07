@@ -88,11 +88,11 @@ public class EnchantedBooksTest extends BootstrapMinecraft {
     }
 
     @Test
-    void fixesBooksWithMoreThanOneEnchantment() {
+    void ignoresBooksWithMoreThanOneEnchantment() {
         ItemStack stack = book(3, Enchantments.EFFICIENCY, 3, Enchantments.UNBREAKING, 2);
 
-        assertTrue(EnchantedBooks.fixRepairCost(stack, enchantments));
-        assertTrue(ItemStack.isSameItemSameComponents(stack, book(0, Enchantments.EFFICIENCY, 3, Enchantments.UNBREAKING, 2)));
+        assertFalse(EnchantedBooks.fixRepairCost(stack, enchantments));
+        assertEquals(3, stack.get(DataComponents.REPAIR_COST));
     }
 
     @Test
