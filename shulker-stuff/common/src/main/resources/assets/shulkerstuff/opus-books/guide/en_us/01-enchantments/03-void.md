@@ -14,3 +14,4 @@ then on every one you pick up disappears.
 * The destroyed items are gone for good. Think before you put anything valuable in.
 * If a box has both [Vacuum](02-vacuum.md) and Void, Vacuum wins and Void does nothing.
 * Items that can't be stored in a shulker box are never destroyed.
+* Void does not work on stacked shulker boxes. Some other mods make stacking possible.

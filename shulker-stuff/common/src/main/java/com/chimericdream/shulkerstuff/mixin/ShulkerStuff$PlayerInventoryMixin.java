@@ -44,7 +44,7 @@ abstract public class ShulkerStuff$PlayerInventoryMixin {
     private static final long SS$NOTICE_COOLDOWN_TICKS = 100L;
 
     @Unique
-    private long ss$lastStackedVacuumNotice = Long.MIN_VALUE / 2;
+    private long ss$lastStackedNotice = Long.MIN_VALUE / 2;
 
     @Unique
     private Registry<Enchantment> ss$getEnchantmentRegistry(ServerPlayer player) {
@@ -54,15 +54,15 @@ abstract public class ShulkerStuff$PlayerInventoryMixin {
     }
 
     @Unique
-    private void ss$notifyStackedVacuum(ServerPlayer player) {
+    private void ss$notifyStacked(ServerPlayer player, String messageKey) {
         long now = player.level().getGameTime();
-        if (now - this.ss$lastStackedVacuumNotice < SS$NOTICE_COOLDOWN_TICKS && now >= this.ss$lastStackedVacuumNotice) {
+        if (now - this.ss$lastStackedNotice < SS$NOTICE_COOLDOWN_TICKS && now >= this.ss$lastStackedNotice) {
             return;
         }
 
-        this.ss$lastStackedVacuumNotice = now;
+        this.ss$lastStackedNotice = now;
         player.sendSystemMessage(
-            Component.translatable(Identifier.fromNamespaceAndPath(ModInfo.MOD_ID, "message.vacuum_stacked").toLanguageKey()),
+            Component.translatable(Identifier.fromNamespaceAndPath(ModInfo.MOD_ID, messageKey).toLanguageKey()),
             true
         );
     }
@@ -99,13 +99,13 @@ abstract public class ShulkerStuff$PlayerInventoryMixin {
             int vacuumLevel = enchantments.getLevel(registry.getOrThrow(ModEnchantments.VACUUM));
             int voidLevel = enchantments.getLevel(registry.getOrThrow(ModEnchantments.VOID));
 
-            if (vacuumLevel > 0) {
-                // Writing the container component to a stack of boxes would copy the contents to every box in it.
-                if (inventoryStack.getCount() > 1) {
-                    ss$notifyStackedVacuum(serverPlayer);
-                    continue;
-                }
+            // Writing the container component to a stack of boxes would copy the contents to every box in it.
+            if (inventoryStack.getCount() > 1 && (vacuumLevel > 0 || voidLevel > 0)) {
+                ss$notifyStacked(serverPlayer, vacuumLevel > 0 ? "message.vacuum_stacked" : "message.void_stacked");
+                continue;
+            }
 
+            if (vacuumLevel > 0) {
                 builder.addStackForVacuum(stack, vacuumLevel);
             } else if (voidLevel > 0) {
                 builder.addStackForVoid(stack);
