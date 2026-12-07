@@ -2,6 +2,8 @@
 
 #### Bug Fixes
 
+* Fix the Refill enchantment refilling your hand when you move the held stack in the inventory screen.
+  Refill still refills when you drop or use the last item.
 * Fix the Refill enchantment deleting items from stacked shulker boxes. Refill skips
   stacked shulker boxes and shows a notice above the hotbar.
 * Fix the Void enchantment duplicating items in stacked shulker boxes. Void skips stacked shulker boxes, so

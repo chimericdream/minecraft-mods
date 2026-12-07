@@ -3,6 +3,7 @@ package com.chimericdream.shulkerstuff.mixin;
 import com.chimericdream.shulkerstuff.ModInfo;
 import com.chimericdream.shulkerstuff.component.type.ContainerComponentBuilder;
 import com.chimericdream.shulkerstuff.enchantment.ModEnchantments;
+import com.chimericdream.shulkerstuff.enchantment.RefillTracker;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -28,7 +29,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * @link <a href="https://modrinth.com/mod/enchantedshulkers">Modrinth page</a>
  */
 @Mixin(ServerPlayer.class)
-public class ShulkerStuff$ServerPlayerEntityMixin {
+public class ShulkerStuff$ServerPlayerEntityMixin implements RefillTracker {
     @Unique
     private int ss$previousSlot = -1;
 
@@ -72,6 +73,25 @@ public class ShulkerStuff$ServerPlayerEntityMixin {
         this.ss$previousSlot = currentSlot;
         this.ss$previousMainHandStack = currentMainStack.copy();
         this.ss$previousOffHandStack = currentOffStack.copy();
+    }
+
+    @Override
+    public void ss$changeWithoutRefill(Runnable change) {
+        ServerPlayer player = (ServerPlayer) (Object) this;
+
+        boolean hadMainStack = !player.getMainHandItem().isEmpty();
+        boolean hadOffStack = !player.getOffhandItem().isEmpty();
+
+        change.run();
+
+        // Forget the old stack, so the next tick does not see an emptied hand.
+        if (hadMainStack && player.getMainHandItem().isEmpty()) {
+            this.ss$previousMainHandStack = ItemStack.EMPTY;
+        }
+
+        if (hadOffStack && player.getOffhandItem().isEmpty()) {
+            this.ss$previousOffHandStack = ItemStack.EMPTY;
+        }
     }
 
     @Unique
