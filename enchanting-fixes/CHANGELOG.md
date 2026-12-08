@@ -2,14 +2,36 @@
 
 #### New Features
 
-* Added `/enchfix fixbooks`. It removes the repair cost from the enchanted books in your inventory that have one enchantment. Then books with the same enchantment and level stack again. Books with more than one enchantment do not change.
-* Added a config for the maximum level of each enchantment, and an optional default maximum for the others. By default, each vanilla enchantment with more than one level has a maximum of X, or its hard cap if that is lower. Enchantments that stop giving a benefit at a level, such as Lure V, have a hard cap.
-* Added the Random Enchantment Levels setting. It sets the maximum level of random enchantments from loot, villager trades, piglin bartering, the enchanting table, and mob equipment. Off uses the vanilla maximum. Balanced (the default) allows 2 levels above the vanilla maximum. Insane uses the maximum level from the config.
-* Removed the anvil limit of 40 levels ("Too Expensive!"). You must still have the levels to pay the cost. A setting restores the limit.
-* Added the Linear Upgrades setting for the anvil. The repair cost stops at 31 levels. Above the vanilla maximum level, each item adds one level. For example, Sharpness 40 and a Sharpness V book give Sharpness 41. The setting is off by default.
-* Added the Fixed XP Costs setting. A cost of N levels in the anvil or the enchanting table takes the XP from level 0 to level N, not your top N levels. The same cost takes the same XP at each level. The screens still show the cost in levels. The setting is on by default.
-* Added the Remove Incompatibilities setting. When it is on, you can combine enchantments that work correctly together, for example all the protection enchantments on one piece of armor. Silk Touch and Fortune stay incompatible. Riptide stays incompatible with Loyalty and Channeling. The setting is off by default.
-* Added the optional Advanced Silk Touch data pack. It adds the Advanced Silk Touch enchantment, with a maximum level of XXX. Its levels collect dirt paths and farmland (I), suspicious blocks with their loot (III), budding amethyst (V), infested blocks (VII), spawners with their mob (X), reinforced deepslate (XV), and bedrock (XXX). A master librarian has a 5% chance to sell a book at a level from X to XV. The pack is off by default.
-* Added advancements for very high enchantment levels.
-* Added the optional Scaling Enchantments data pack. With it, high levels of Protection, Lure, Quick Charge, Breach, Thorns, and Unbreaking continue to give more benefit, up to a limit.
-* Added the Enchanting Fixes Guide, an in-game book that explains each feature and its settings. Craft one from a book and any enchanted book, or use `/opus give enchantingfixes:guide`. Install the optional Opus mod (1.2.0 or newer) to get it.
+* **Higher max enchantment levels**: configurable max levels (up to 255) on a per-enchantment basis. By default, vanilla
+  enchantments have a max level of 10, or that mod's hard cap, whichever is lower. Refer to the in-game Opus guide for
+  more details.
+* **Enchantments as loot**: configurable max level to apply when an enchantment is acquired as loot from a mob, loot
+  chest, enchanting table, villager trade, or piglin bartering.
+    * **Off**: enchantments acquired this way cannot go beyond their max level
+    * **Balanced (default)**: random enchantments can be up to 2 levels above their vanilla maximum
+    * **Insane**: random enchantments can be any level from 1 to the configured max level
+* **Removed anvil limit**: no more "Too Expensive!" when repairing or enchanting items in an avil.
+* **Linear upgrades**: instead of requiring an exponential number of books to reach high enchantment levels, any book
+  whose level is higher than the vanilla limit can increase the current level by 1. For example, combining a Fortune X
+  book with a Fortune V book results in a Fortune XI book.
+* **Fixed XP costs**: XP costs are calculated in terms of XP "points" instead of levels. So a player with 100 XP levels
+  doesn't pay drastically more than a player with 30 XP levels when something costs "3 levels". The costs are calculated
+  based on how much XP is needed to go from level 0 to level N, where N is the cost.
+* **Remove enchantment incompatibilities**: allow enchantments that normally conflict with each other to stack. For
+  example, Mending and Infinity on a bow, all Protection enchants on armor, etc. Enchantments whose effects are mutually
+  exclusive, such as Fortune and Silk Touch, are still incompatible.
+* **In-game guide**: craft with a book and any enchanted book, or run `/opus give enchantingfixes:guide`.
+  (Requires [Opus](https://www.curseforge.com/minecraft/mc-mods/opus) v1.2.0 or newer)
+* **`/enchfix fixbooks` command**: resets the current repair cost of any enchanted book in your inventory to 0. Only
+  applies to books with a single enchantment.
+* **Scaling enchantments (optional datapack)**: modifies the calculation of some enchants which otherwise have a hard
+  cap. For example, above level 3, Quick Charge reduces the time to load a crossbow, reaching "immediate" at level 30.
+* **Advanced Silk Touch (optional datapack)**: max level 30. It's like silk touch, but advanced! Master librarians have
+  a small chance to sell a high-level (10-15) Advanced Silk Touch book.
+    * Level 1: dirt paths and farmland
+    * Level 3: suspicious blocks
+    * Level 5: budding amethyst
+    * Level 7: infested blocks
+    * Level 10: mob spawners
+    * Level 15: reinforced deepslate
+    * Level 30: bedrock
