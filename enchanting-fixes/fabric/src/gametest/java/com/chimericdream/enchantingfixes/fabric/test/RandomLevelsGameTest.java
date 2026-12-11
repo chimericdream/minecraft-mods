@@ -1,13 +1,19 @@
 package com.chimericdream.enchantingfixes.fabric.test;
 
 import com.chimericdream.enchantingfixes.config.EnchantingFixesConfig;
+import com.chimericdream.enchantingfixes.enchantment.MaxLevels;
 import com.chimericdream.enchantingfixes.enchantment.RandomLevels.Mode;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantable;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
@@ -21,6 +27,8 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 import static com.chimericdream.enchantingfixes.fabric.test.TestStacks.enchantment;
@@ -34,10 +42,14 @@ public class RandomLevelsGameTest {
     private static final int ROLLS = 500;
 
     private static void withMode(Mode mode, Runnable test) {
+        withConfig(mode, Map.of("minecraft:sharpness", 50), test);
+    }
+
+    private static void withConfig(Mode mode, Map<String, Integer> levels, Runnable test) {
         EnchantingFixesConfig config = EnchantingFixesConfig.CONFIG.instance();
         Map<String, Integer> maxLevels = config.maxLevels;
         Mode previous = config.randomLevels;
-        config.maxLevels = Map.of("minecraft:sharpness", 50);
+        config.maxLevels = levels;
         config.randomLevels = mode;
         try {
             test.run();
@@ -72,6 +84,80 @@ public class RandomLevelsGameTest {
         Holder<Enchantment> sharpness = enchantment(context, Enchantments.SHARPNESS);
         List<EnchantmentInstance> results = EnchantmentHelper.getAvailableEnchantmentResults(power, new ItemStack(Items.DIAMOND_SWORD), Stream.of(sharpness));
         return results.isEmpty() ? 0 : results.getFirst().level();
+    }
+
+    /**
+     * The highest enchanting power of the table for an item. {@code getEnchantmentCost} gives at most 30, with 15
+     * bookshelves. {@code selectEnchantment} then adds 1, two rolls of up to a quarter of the enchantability, and a
+     * bonus of just under 15%.
+     */
+    private static int highestTablePower(Enchantable enchantable) {
+        int power = 30 + 1 + 2 * (enchantable.value() / 4);
+        return Math.round(power + power * 0.15F);
+    }
+
+    /** The enchanting table's enchantments that have one level in vanilla, or the ones that have more. */
+    private static List<Holder<Enchantment>> tableEnchantments(GameTestHelper context, boolean singleLevel) {
+        return context.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+            .getOrThrow(EnchantmentTags.IN_ENCHANTING_TABLE)
+            .stream()
+            .filter(enchantment -> (enchantment.value().definition().maxLevel() == 1) == singleLevel)
+            .toList();
+    }
+
+    /** Every level that the table can offer for these enchantments, on every item and at every enchanting power. */
+    private static List<EnchantmentInstance> tableResults(List<Holder<Enchantment>> enchantments) {
+        return BuiltInRegistries.ITEM.stream()
+            .map(ItemStack::new)
+            .filter(stack -> stack.has(DataComponents.ENCHANTABLE))
+            .flatMap(stack -> IntStream.rangeClosed(1, highestTablePower(stack.get(DataComponents.ENCHANTABLE)))
+                .boxed()
+                .flatMap(power -> EnchantmentHelper.getAvailableEnchantmentResults(power, stack, enchantments.stream()).stream()))
+            .toList();
+    }
+
+    private static Map<String, Integer> maxLevels(List<Holder<Enchantment>> enchantments, int level) {
+        return enchantments.stream().collect(Collectors.toMap(Holder::getRegisteredName, enchantment -> level));
+    }
+
+    @GameTest
+    public void theTableGoesAtMostFourLevelsAboveVanilla(GameTestHelper context) {
+        List<Holder<Enchantment>> enchantments = tableEnchantments(context, false);
+        withConfig(Mode.INSANE, maxLevels(enchantments, MaxLevels.MAX_LEVEL), () -> {
+            List<EnchantmentInstance> results = tableResults(enchantments);
+            int most = results.stream()
+                .mapToInt(result -> result.level() - result.enchantment().value().definition().maxLevel())
+                .max()
+                .orElse(0);
+            context.assertValueEqual(most, 4, Component.literal("levels above the vanilla maximum"));
+
+            int projectileProtection = results.stream()
+                .filter(result -> result.enchantment().is(Enchantments.PROJECTILE_PROTECTION))
+                .mapToInt(EnchantmentInstance::level)
+                .max()
+                .orElse(0);
+            context.assertValueEqual(projectileProtection, 8, Component.literal("highest Projectile Protection"));
+        });
+        context.succeed();
+    }
+
+    /** Single-level enchantments have the same cost at every level, so the table starts at the maximum. */
+    @GameTest
+    public void theTableOffersTheFullMaximumOfSingleLevelEnchantments(GameTestHelper context) {
+        List<Holder<Enchantment>> enchantments = tableEnchantments(context, true);
+        context.assertFalse(enchantments.isEmpty(), Component.literal("the table has single-level enchantments"));
+        withConfig(Mode.INSANE, maxLevels(enchantments, 10), () -> {
+            List<EnchantmentInstance> results = tableResults(enchantments);
+            for (Holder<Enchantment> enchantment : enchantments) {
+                int highest = results.stream()
+                    .filter(result -> result.enchantment().equals(enchantment))
+                    .mapToInt(EnchantmentInstance::level)
+                    .max()
+                    .orElse(0);
+                context.assertValueEqual(highest, 10, Component.literal(enchantment.getRegisteredName()));
+            }
+        });
+        context.succeed();
     }
 
     @GameTest
