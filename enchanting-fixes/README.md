@@ -15,13 +15,14 @@ _Fixes for enchanting and enchanted books._
   guide for more details.
 * **Enchantments as loot**: configurable max level to apply when an enchantment is acquired as loot from a mob, loot
   chest, enchanting table, villager trade, or piglin bartering.
-    * **Off**: enchantments acquired this way cannot go beyond their max level
+    * **Off**: enchantments acquired this way cannot go beyond their vanilla max level
     * **Balanced (default)**: random enchantments can be up to 2 levels above their vanilla maximum
-    * **Insane**: random enchantments can be any level from 1 to the configured max level
+    * **Insane**: random enchantments can be any level from 1 to the configured max level, though the
+      enchanting table is more limited
 * **Removed anvil limit**: no more "Too Expensive!" when repairing or enchanting items in an anvil.
 * **Linear upgrades**: instead of requiring an exponential number of books to reach high enchantment levels, any book
-  whose level is higher than the vanilla limit can increase the current level by 1. For example, combining a Fortune X
-  book with a Fortune V book results in a Fortune XI book.
+  whose level is at or above the vanilla limit can increase the current level by 1. For example, combining a Fortune X
+  book with a Fortune III book results in a Fortune XI book.
 * **Fixed XP costs**: XP costs are calculated in terms of XP "points" instead of levels. So a player with 100 XP levels
   doesn't pay drastically more than a player with 30 XP levels when something costs "3 levels". The costs are calculated
   based on how much XP is needed to go from level 0 to level N, where N is the cost.
@@ -32,9 +33,9 @@ _Fixes for enchanting and enchanted books._
   (Requires [Opus](https://www.curseforge.com/minecraft/mc-mods/opus) v1.2.0 or newer)
 * **`/enchfix fixbooks` command**: resets the current repair cost of any enchanted book in your inventory to 0. Only
   applies to books with a single enchantment.
-* **Scaling enchantments (optional datapack)**: modifies the calculation of some enchants which otherwise have a hard
+* **Scaling enchantments (optional data pack)**: modifies the calculation of some enchants which otherwise have a hard
   cap. For example, above level 3, Quick Charge reduces the time to load a crossbow, reaching "immediate" at level 30.
-* **Advanced Silk Touch (optional datapack)**: max level 30. It's like silk touch, but advanced! Master librarians have
+* **Advanced Silk Touch (optional data pack)**: max level 30. It's like silk touch, but advanced! Master librarians have
   a small chance to sell a high-level (10-15) Advanced Silk Touch book.
     * Level 1: dirt paths and farmland
     * Level 3: suspicious blocks
@@ -44,15 +45,15 @@ _Fixes for enchanting and enchanted books._
     * Level 15: reinforced deepslate
     * Level 30: bedrock
 
-### Maximum levels
+## Maximum levels
 
 These settings allow granular control over the maximum level of every enchantment, up to a hard cap of 255. Notably,
 they affect the following gameplay elements:
 
-* The anvil: when combining items or books in an anvil below the vanilla maximum level, everything works as normal. When
-  both items are at or above the vanilla maximum level for a given enchantment, the end result is one higher than the
-  higher of the two. For example, two Fortune II books produce a Fortune III book as normal, but a Fortune V book and a
-  Fortune III book produce a Fortune VI book.
+* The anvil: when combining items or books in an anvil below the vanilla maximum level, everything works as normal.
+  At or above it, two items with the same level for a given enchantment give a result one level higher. For example,
+  two Fortune II books produce a Fortune III book as normal, and two Fortune III books produce a Fortune IV book. The
+  Linear Upgrades setting (see below) lets items with different levels combine the same way.
 * `/enchant`: the command accepts levels up to the new maximum for a given enchantment.
 * Enchanted items as loot: randomly generated enchantments can go beyond their vanilla maximum. Just how far beyond is
   controlled by the setting below.
@@ -69,7 +70,9 @@ The Random Enchantment Levels setting sets their maximum level:
 | Insane             | The maximum level from the config. Each level has the same chance. If Looting has a maximum of L, a chest can have a Looting L book. |
 
 The maximum level from the config applies in all modes. The enchanting table and some loot pick the level from the
-enchanting power. For these, the level does not go much above the vanilla maximum, even in Insane mode.
+enchanting power. At the table, this means at most 4 levels above the vanilla maximum, even in Insane mode, for example
+Projectile Protection VIII. Single-level enchantments are the exception: if you raise the maximum of one, such as Silk
+Touch, the table can offer that full level in Insane mode.
 
 > [!CAUTION]
 > Depending on the maximum level for a given enchantment, the "Insane" mode may result in extremely difficult
@@ -99,10 +102,10 @@ effective maximum being set to the number in the table below.
 | Luck of the Sea                                          | LXXXV | At LXXXV, all catches are treasure.                                                                  |
 | Lure                                                     | V     | At VI and higher, no fish bites.                                                                     |
 
-**Exceptions**: because enchantments are data-driven, a datapack can set a higher maximum level for one of these
-enchantments. In such cases, the datapack takes precedence.
+**Exceptions**: because enchantments are data-driven, a data pack can set a higher maximum level for one of these
+enchantments. In such cases, the data pack takes precedence.
 
-**Removing the caps**: the mod has a built-in datapack that can be enabled on a per-world basis. See "Scaling
+**Removing the caps**: the mod has a built-in data pack that can be enabled on a per-world basis. See "Scaling
 Enchantments" below.
 
 ### Single-level enchantments
@@ -110,7 +113,7 @@ Enchantments" below.
 Most single-level enchantments have the same effect at all levels, but not all of them. At higher levels, Aqua Affinity
 and Multishot get stronger.
 
-### Linear anvil upgrades (default: off)
+## Linear anvil upgrades (default: off)
 
 In vanilla, the mechanics of anvils are complicated and difficult to remember. The Linear Upgrades setting changes this
 in two ways:
@@ -192,8 +195,8 @@ emeralds and a book.
 ## Scaling Enchantments data pack
 
 The mod includes the "Enchanting Fixes: Scaling Enchantments" data pack. You can enable it on a per-world basis via the
-Data Packs screen when you create a world, or with the `/datapack enable` for existing worlds. Because of the way
-vanilla loads enchantments, you need to close the world and re-open it (or restart the server, if applicable)
+Data Packs screen when you create a world, or with `/datapack enable` for existing worlds. Because of the way
+vanilla loads enchantments, you need to close the world and re-open it (or restart the server, if applicable).
 
 From level I to the usual maximum level, each enchantment works as in vanilla. Above that level, the pack changes the
 formula:
