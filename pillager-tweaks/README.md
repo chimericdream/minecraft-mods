@@ -4,34 +4,41 @@
 
 _Small, configurable tweaks for pillagers, illagers, and raids._
 
-## Introduction
-
-### Minecraft Versions
+## Minecraft Versions
 
 * 26.2: supported
 
-### Current Features
+## Current Features
 
-_Note:_ each feature below can be turned on and off in the configuration, but most features depend on the pacified pillagers tweak to be enabled. All tweaks are disabled by default.
+_Note:_ most features below can be turned on and off in the configuration, but many depend on the pacified pillagers
+tweak to be enabled. All tweaks are disabled by default.
 
-* **Pacified pillagers**: a pillager without a crossbow is treated as a passive mob. This means villagers aren't afraid of it, iron golems won't attack it, and it doesn't stop you from sleeping.
-* **Lure pacified pillagers**: pacified pillagers will follow you if you're holding an emerald, emerald block, or ominous banner. (Requires pacified pillagers)
-* **Banners on pacified pillagers**: right-click on a pacified pillager with a banner to put that banner on the pillager's head, and use shears on a pillager to remove their equipped banner. (Requires pacified pillagers)
-* **Pillager merchants**: give pacified pillagers a job by right-clicking one with the relevant conversion item. (Requires pacified pillagers)
+* **Pacified pillagers**: a pillager without a crossbow is treated as a passive mob. This means villagers aren't afraid
+  of it, iron golems won't attack it, and it doesn't stop you from sleeping.
+* **Lure pacified pillagers**: pacified pillagers will follow you if you're holding an emerald, emerald block, or
+  ominous banner. (Requires pacified pillagers)
+* **Banners on pacified pillagers**: right-click on a pacified pillager with a banner to put that banner on the
+  pillager's head, and use shears on a pillager to remove their equipped banner. (Requires pacified pillagers)
+* **Pillager merchants**: give pacified pillagers a job by right-clicking one with the relevant conversion item.
+  (Requires pacified pillagers)
     * **Quarrelwright**: tripwire hook; trades string, iron ingots, arrows, crossbows, and more.
     * **Venommonger**: poisonous potato; trades poisonous potatoes, poison arrows, weakness splash potions, and more.
     * **Fence**: goat horn; trades ominous banners and bottles, goat horns, woodland mansion maps, and more.
-* **In-game guide**: craft with a book and a crossbow, or run `/opus give pillagertweaks:guide`. (Requires [Opus](https://www.curseforge.com/minecraft/mc-mods/opus) v1.2.0 or newer)
+* **In-game guide**: craft with a book and a crossbow, or run `/opus give pillagertweaks:guide`. (Requires
+  [Opus](https://www.curseforge.com/minecraft/mc-mods/opus) v1.2.0 or newer)
 
 ## Issues & Suggestions
 
-Please use the [GitHub issue tracker](https://github.com/chimericdream/minecraft-mods/issues) to report any bugs you find or suggest new features.
+Please use the [GitHub issue tracker](https://github.com/chimericdream/minecraft-mods/issues) to report any bugs you
+find or suggest new features.
 
 ## Credits
 
-Obviously this mod would not be possible if not for the people at Mojang making an awesome game. Thanks also go to the developers of the Fabric and NeoForge mod loaders and the Architectury API.
+Obviously this mod would not be possible if not for the people at Mojang making an awesome game. Thanks also go to the
+developers of the Fabric and NeoForge mod loaders and the Architectury API.
 
-The pillager merchant skins were adapted from skins and texture packs published on planetminecraft.com. Each source is listed [here](./docs/skin-credits.txt).
+The pillager merchant skins were adapted from skins and texture packs published on planetminecraft.com. Each source is
+listed [here](./docs/skin-credits.txt).
 
 ## License
 

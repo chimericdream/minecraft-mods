@@ -3,7 +3,7 @@ title: Settings
 icon: item:minecraft:comparator
 tags: [config]
 ---
-Pillager Tweaks has a settings screen. Each tweak has its own switch.
+Pillager Tweaks has a settings screen, and most features have their own switch.
 
 * On Fabric, open the screen from the mod list with Mod Menu.
 * The settings are saved in `pillagertweaks.json5` in your game's `config` folder.
@@ -15,4 +15,4 @@ Pillager Tweaks has a settings screen. Each tweak has its own switch.
 | Pillagers | Pillager merchants | [Pillager merchants](03-pillager-merchants.md) |
 
 > [!TIP]
-> All tweaks are off by default. A new install plays like vanilla. Turn on the tweaks you want.
+> All tweaks are off by default, so a new install plays like vanilla. Turn on the ones you want.
