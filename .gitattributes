@@ -25,9 +25,12 @@
 *.accesswidener text eol=lf
 *.mixins.json  text eol=lf
 
-# The Gradle wrapper scripts
+# The Gradle wrapper script
 gradlew      text eol=lf
-gradlew.bat  text eol=crlf
+
+# Windows batch files need CRLF. This is the only exception to LF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
 
 # Binary assets — never touch line endings
 *.png  binary

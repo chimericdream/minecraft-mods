@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
  * Cheap, mechanical repo checks that used to live as prose rules in docs/agents/*.md:
  *
  * - text files must be valid UTF-8 (no stray Windows-1252 bytes), with no BOM
- * - text files must use LF line endings (gradlew.bat is the one CRLF exception)
+ * - text files must use LF line endings (`.bat` and `.cmd` files are the CRLF exception)
  * - `.accesswidener` files may only live in `<mod>/common/src/main/resources/`
  * - each mod's `CHANGELOG.md` starts with `### Unreleased changes`
  * - each mod's `mod_version` looks like `x.y.z` or `x.y.z-beta.n`
@@ -13,11 +13,12 @@ import {readFileSync} from 'node:fs';
  * Usage:
  *   bun run lint                  # every tracked + untracked-not-ignored file
  *   bun run lint --staged         # only staged files (used by .githooks/pre-commit)
- *   bun run lint --hook           # read a Claude Code hook payload on stdin, check the edited file
+ *   bun run lint --hook           # read a Claude Code hook payload on stdin: check the edited file, or,
+ *                                 # after a Bash/PowerShell call, every modified and untracked file
  *   bun run lint <path> [<path>]  # specific files
  */
 
-const CRLF_ALLOWED = new Set(['gradlew.bat']);
+const CRLF_ALLOWED_EXT = new Set(['.bat', '.cmd']);
 const SKIP_EXT = new Set(['.pdn']);
 const ACCESS_WIDENER_RE = /^(?:[^/]+\/common\/src\/main\/resources\/[^/]+\.accesswidener|\.bun-create\/.+)$/;
 const MOD_VERSION_RE = /^\d+\.\d+\.\d+(?:-beta\.\d+)?$/;
@@ -66,7 +67,7 @@ const checkFile = (rel: string): string[] => {
         problems.push(`${rel}: has a UTF-8 BOM`);
     }
 
-    if (!CRLF_ALLOWED.has(path.basename(rel)) && buf.includes(Buffer.from('\r\n'))) {
+    if (!CRLF_ALLOWED_EXT.has(path.extname(rel).toLowerCase()) && buf.includes(Buffer.from('\r\n'))) {
         problems.push(`${rel}: contains CRLF line endings (LF required; fix with: dos2unix "${rel}")`);
     }
 
@@ -112,13 +113,18 @@ let files: string[];
 let runModChecks = false;
 
 if (args.includes('--hook')) {
-    // Claude Code PostToolUse payload: {"tool_input": {"file_path": "..."}}
+    // Claude Code PostToolUse payload. Write/Edit: {"tool_input": {"file_path": "..."}}. Bash/PowerShell have no
+    // file path, and a script can rewrite any file (Python on Windows writes CRLF unless told otherwise), so
+    // check everything that is modified or untracked.
     const payload = JSON.parse(await Bun.stdin.text());
     const target = payload?.tool_input?.file_path;
-    if (!target) {
+    if (target) {
+        files = [toRel(target)];
+    } else if (payload?.tool_name === 'Bash' || payload?.tool_name === 'PowerShell') {
+        files = [...git(['ls-files', '-z', '--modified']), ...git(['ls-files', '-z', '--others', '--exclude-standard'])];
+    } else {
         process.exit(0);
     }
-    files = [toRel(target)];
 } else if (args.includes('--staged')) {
     files = git(['diff', '--cached', '--name-only', '--diff-filter=ACMR', '-z']);
     runModChecks = true;
