@@ -4,7 +4,7 @@
   Windows-1252 bytes), access wideners only under `<mod>/common/src/main/resources/`, `mod_version`
   format, and the changelog's leading `### Unreleased changes` are checked by `bun run lint` (git
   pre-commit hook, Claude post-edit hook, CI). The only CRLF files allowed are `.bat` and `.cmd`. The
-  Claude hook also runs after Bash and PowerShell calls and checks every modified or untracked file, so
+  Claude hook also runs after Bash and PowerShell calls and checks every modified, staged, or untracked file, so
   a script that writes CRLF is caught right away. Claude pre-tool hooks (`scripts/hooks/pre-tool-guard.ts`)
   block `python3`, file writes from Windows PowerShell 5.1, and bare multi-mod `git commit`s. Enable the
   git hook once per clone: `git config core.hooksPath .githooks`.

@@ -14,7 +14,7 @@ import {readFileSync} from 'node:fs';
  *   bun run lint                  # every tracked + untracked-not-ignored file
  *   bun run lint --staged         # only staged files (used by .githooks/pre-commit)
  *   bun run lint --hook           # read a Claude Code hook payload on stdin: check the edited file, or,
- *                                 # after a Bash/PowerShell call, every modified and untracked file
+ *                                 # after a Bash/PowerShell call, every modified, staged, and untracked file
  *   bun run lint <path> [<path>]  # specific files
  */
 
@@ -115,13 +115,18 @@ let runModChecks = false;
 if (args.includes('--hook')) {
     // Claude Code PostToolUse payload. Write/Edit: {"tool_input": {"file_path": "..."}}. Bash/PowerShell have no
     // file path, and a script can rewrite any file (Python on Windows writes CRLF unless told otherwise), so
-    // check everything that is modified or untracked.
+    // check everything that is modified, staged, or untracked (a file staged by the call itself is
+    // no longer "modified").
     const payload = JSON.parse(await Bun.stdin.text());
     const target = payload?.tool_input?.file_path;
     if (target) {
         files = [toRel(target)];
     } else if (payload?.tool_name === 'Bash' || payload?.tool_name === 'PowerShell') {
-        files = [...git(['ls-files', '-z', '--modified']), ...git(['ls-files', '-z', '--others', '--exclude-standard'])];
+        files = [
+            ...git(['ls-files', '-z', '--modified']),
+            ...git(['diff', '--cached', '--name-only', '--diff-filter=ACMR', '-z']),
+            ...git(['ls-files', '-z', '--others', '--exclude-standard']),
+        ];
     } else {
         process.exit(0);
     }
