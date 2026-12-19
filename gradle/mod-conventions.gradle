@@ -32,11 +32,20 @@ subprojects {
         // guide mods have patchouli_compat). `version` is the computed project version, not a raw
         // property. Extra keys are harmless; expand only fails on tokens it cannot resolve.
         def tokens = [version: project.version]
-        project.properties.each { k, v ->
+        def addTokens = { k, v ->
             if (k.endsWith('_compat') || k in ['mod_id', 'mod_name', 'mod_description']) {
                 tokens[k] = v
             }
         }
+        project.properties.each(addTokens)
+
+        // The root gradle.properties values beat the mod's own in the subproject's property map, so read the mod's
+        // file again to let a mod override a shared *_compat value.
+        def modProperties = new Properties()
+        project.parent.file('gradle.properties').withReader { modProperties.load(it) }
+        modProperties.each(addTokens)
+
+        inputs.properties(tokens)
 
         filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) {
             expand(tokens)
