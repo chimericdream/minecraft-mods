@@ -1,8 +1,8 @@
 ---
 title: Enchanting Fixes
 ---
-This mod fixes enchanted books that do not stack. It also lets you change the maximum level of each
-enchantment.
+This mod fixes enchanted books that don't stack, and it lets you change the maximum level of every enchantment. It also
+removes the anvil's "Too Expensive!" limit and makes XP costs the same at any level.
 
 ## Where to start
 
@@ -16,7 +16,7 @@ enchantment.
 
 ## Get a new guide
 
-Craft a book and an enchanted book. Any enchanted book works. You can also use `/opus give enchantingfixes:guide`.
+Craft one with a book and any enchanted book, or run `/opus give enchantingfixes:guide`.
 
 ```recipe
 type: crafting_shapeless
@@ -25,4 +25,4 @@ result: opus:book
 ```
 
 > [!WARNING]
-> The recipe uses the enchanted book. Use a book that you do not need.
+> The recipe uses up the enchanted book, so use one you don't need.

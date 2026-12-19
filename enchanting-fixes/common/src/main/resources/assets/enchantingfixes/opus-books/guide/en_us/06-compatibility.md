@@ -16,14 +16,14 @@ but not both. Turn on Remove Incompatibilities in the [settings](04-settings.md)
 | Infinity, Mending | Bows |
 | Multishot, Piercing | Crossbows |
 
-These enchantments stay incompatible, because one stops the other from working:
+A few enchantments stay incompatible, because they have conflicting effects:
 
 * Silk Touch and Fortune: with Silk Touch, the block drops itself, so Fortune has no effect.
-* Riptide with Loyalty or Channeling: you cannot throw a trident that has Riptide.
+* Riptide with Loyalty or Channeling: you can't throw a trident that has Riptide.
 
-The setting changes the anvil, the enchanting table, `/enchant`, and enchanted loot. Incompatibilities from other
-mods and data packs do not change.
+The setting changes the anvil, the enchanting table, `/enchant`, and enchanted loot. Incompatibilities from other mods
+and data packs don't change.
 
 > [!NOTE]
-> All protection enchantments share a limit of 20 points. More protection enchantments on one piece of armor do not
+> All protection enchantments share a limit of 20 points, so more protection enchantments on one piece of armor don't
 > increase that limit. The [Scaling Enchantments](03-scaling-enchantments.md) data pack changes the limit.

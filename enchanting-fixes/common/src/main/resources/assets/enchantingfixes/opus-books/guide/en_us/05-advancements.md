@@ -4,8 +4,8 @@ icon: item:minecraft:experience_bottle
 tags: [advancements]
 summary: Goals for very high enchantment levels.
 ---
-The mod adds advancements in a separate tab. With the default settings, you can earn Overpowered. To earn the others,
-first raise the maximum levels in the [settings](04-settings.md).
+The mod adds a tab of advancements for very high enchantment levels. With the default settings, you can earn
+Overpowered. To earn the others, raise the maximum levels in the [settings](04-settings.md) first.
 
 | Advancement | How to earn it |
 | --- | --- |
@@ -15,4 +15,4 @@ first raise the maximum levels in the [settings](04-settings.md).
 | Scrooge McDuck would be proud. | Get a tool with Fortune L. |
 | Deleted! | Hit a mob with a weapon that has Knockback XXXII or higher. |
 
-Two more are hidden. One is for the highest level there is. The other is for the highest Knockback level.
+Two more are hidden: one for the highest level there is, and one for the highest Knockback level.

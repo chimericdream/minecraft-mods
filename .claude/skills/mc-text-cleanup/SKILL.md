@@ -1,6 +1,6 @@
 ---
 name: mc-text-cleanup
-description: Clean up prose you just wrote or edited, with a small sub-agent, before you finish. Use AUTOMATICALLY after you change a mod's README, add or edit CHANGELOG entries, or add or edit in-game documentation (Opus guide books, for example `<mod>/common/src/main/resources/assets/<mod>/opus-books/**/*.md`). Removes AI filler, repetition, and inflated words, and enforces ASD-STE100. Do not use for code comments, commit messages, or text you did not change.
+description: Clean up prose you just wrote or edited, with a small sub-agent, before you finish. Use AUTOMATICALLY after you change a mod's README, add or edit CHANGELOG entries, or add or edit in-game documentation (Opus guide books, for example `<mod>/common/src/main/resources/assets/<mod>/opus-books/**/*.md`). Removes AI filler, repetition, and inflated words, and keeps the text in the maintainer's voice. Do not use for code comments, commit messages, or text you did not change.
 ---
 
 # Text cleanup for README, CHANGELOG, and in-game docs
@@ -8,7 +8,7 @@ description: Clean up prose you just wrote or edited, with a small sub-agent, be
 Based on the `text-cleanup` skill from `v1truv1us/ai-eng-system`. This version is scoped to this repo:
 it cleans only the lines you wrote or changed, and it delegates the edit to a small sub-agent.
 
-The house style is ASD-STE100. The full rule is in
+The house style is the maintainer's voice. The full rule is in
 [docs/agents/conventions/code-style.md](../../../docs/agents/conventions/code-style.md). The prompt
 below holds the short form, so the sub-agent does not need to read that file.
 
@@ -48,16 +48,20 @@ Use the `Agent` tool with `subagent_type: "general-purpose"`, the `model` from s
 ```
 Edit the prose in <FILE>, lines <RANGES> only. Edit in place. Do not touch other lines.
 
-Rules (ASD-STE100, short form):
+Rules (the maintainer's voice, short form):
 - Cut words that give no fact, limit, decision, or needed context.
 - Remove: openers and closers ("In this guide…", "Enjoy!"), repeated conclusions and transitions,
   restated headings, marketing words ("seamless", "powerful", "robust", "elevate"), vague claims
   with no source, and filler hedges.
-- Write short sentences: 20 words max in an instruction, 25 max in a description. One idea each.
-- Use the active voice and the present tense. Use the imperative for instructions.
-- Use simple, common words ("use", not "utilize"). One word for one meaning. No idioms, slang, or humor.
-- Keep the articles ("the", "a"). Keep contractions to a minimum. No noun string of more than three nouns.
+- Keep the tone friendly and direct, like a modder explaining a feature to a player. Keep "you",
+  contractions, and plain connectors ("Note that", "So"). Passive voice and future tense are fine.
+- Do not stiffen the text. Do not split a long sentence if it reads well. Split it only if you
+  must read it twice. Do not turn a flowing explanation into short, flat sentences.
+- Use simple, common words ("use", not "utilize"). Keep examples with real numbers.
+- Do not add jokes. Do not remove the maintainer's jokes.
 - Do not shorten text if that removes needed precision.
+- Wrap prose at 120 characters. Indent a continuation line of a `*` bullet by 2 spaces and a nested
+  bullet by 4. Do not wrap tables, code blocks, headings, or links.
 
 Keep exactly as written: code, inline code, identifiers, item/block/mod/loader/library names, numbers,
 version numbers, links and link targets, image paths, YAML frontmatter, widget/directive syntax,

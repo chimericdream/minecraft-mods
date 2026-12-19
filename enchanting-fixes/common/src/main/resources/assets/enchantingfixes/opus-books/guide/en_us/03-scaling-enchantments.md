@@ -4,21 +4,21 @@ icon: item:minecraft:experience_bottle
 tags: [features]
 summary: An optional data pack that makes high levels of some enchantments useful.
 ---
-The mod includes the "Enchanting Fixes: Scaling Enchantments" data pack. With it, high levels of some enchantments
-continue to give more benefit. The pack is off by default.
+The mod includes the "Enchanting Fixes: Scaling Enchantments" data pack. With it, high levels of some enchantments keep
+giving more benefit instead of stopping at their hard cap. The data pack is off by default.
 
 ## Turn it on
 
-* **New world:** turn on the pack in the Data Packs screen when you create the world.
-* **Existing world:** use `/datapack enable`, then restart the world. Minecraft loads the enchantment data only when
-  the world starts.
+* **New world:** turn it on in the Data Packs screen when you create the world.
+* **Existing world:** run `/datapack enable`, then close and re-open the world (or restart the server). Vanilla only
+  loads enchantment data when the world starts.
 
 ## What changes
 
-From level I to the usual maximum level, each enchantment works as in vanilla. Above that level, the pack changes
-the formula.
+From level I to the usual maximum level, each enchantment works as in vanilla. Above that level, the data pack changes
+the formula:
 
-| Enchantment | With the pack | Cap |
+| Enchantment | With the data pack | Cap |
 | --- | --- | --- |
 | All protection enchantments, Feather Falling | Above 20 points, each point decreases damage less than the point before it. The decrease gets closer to the Protection Limit % setting (default 95%), but does not reach it. For example, 40 points give 87.5% less damage. | none |
 | Lure | Above V, the wait gets closer to 29 seconds less than normal, but does not reach it. Fish always bite. | none |
