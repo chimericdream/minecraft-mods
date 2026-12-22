@@ -8,6 +8,11 @@
 
 _Simple, functional, decorative blocks for all your building and storage needs (some assembly required)_
 
+> [!WARNING]
+> Basalt bricks, warped nether bricks and warped wart are moving to Cobblicious, and a future version of Minekea will
+> drop them. If you switch to Cobblicious with an existing world, install Forwarding Address too, or you'll lose the
+> blocks you already have.
+
 ## Introduction
 
 This mod contains a wide variety of functional and decorative furniture blocks for use in your Minecraft world.
@@ -19,7 +24,7 @@ This mod contains a wide variety of functional and decorative furniture blocks f
 
 ### Current Features
 
-* An in-game guide, the Minekea Catalogue, powered by the optional Opus mod, 1.2.0 or newer (craft a book and an iron ingot)
+* An in-game guide, the Minekea Catalogue, powered by the optional Opus mod, 1.5.0 or newer (craft a book and an iron ingot)
 * Variant bookshelves in all wood types
 * Secret doors and trapdoors in all bookshelf types
 * Storage crates in all wood types which can store as much as a double chest

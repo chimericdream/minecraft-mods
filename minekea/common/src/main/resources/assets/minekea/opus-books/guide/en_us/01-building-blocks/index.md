@@ -1,6 +1,6 @@
 ---
 title: Building blocks
-icon: item:minekea:building/general/crimson_basalt_bricks
+icon: item:minekea:building/covers/cobblestone
 ---
 You can never have too many options when it comes to a block palette. These are the new shapes and materials
 Minekea adds.

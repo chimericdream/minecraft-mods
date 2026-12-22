@@ -48,10 +48,11 @@ versionRange = "[${yacl_compat},)"
 ordering = "AFTER"
 side = "BOTH"
 
+# "-beta" also lets the Opus betas in, which Maven sorts before the release.
 [[dependencies.${mod_id}]]
 modId = "opus"
 type = "optional"
-versionRange = "[${opus_compat},)"
+versionRange = "[${opus_compat}-beta,)"
 ordering = "AFTER"
 side = "BOTH"
 

@@ -28,8 +28,14 @@
 
 #### Changes
 
+* **Moving to Cobblicious**: basalt bricks, warped nether bricks and warped wart are moving to Cobblicious, and a future
+  version of Minekea will drop them. The in-game guide explains how to switch without losing your blocks.
 * New players no longer get the Minekea Catalogue for free when they first join a world. Craft one from a book and an
   iron ingot.
+
+#### Bug Fixes
+
+* With Cobblicious installed, the in-game guide no longer shows pages for the blocks that moved there.
 
 ### 26.2 - 10.4.0
 

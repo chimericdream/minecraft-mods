@@ -55,7 +55,7 @@ Too large for a full per-block pass; do a **per-family** pass on Fabric plus a N
     Minekea Catalogue (`/opus give minekea:guide` gives the same book). Open it: every chapter's recipes show on crafting
     panels, screenshots show and enlarge on click, and the content matches the game (tools, crates, jars). Joining a
     new world does **not** give you the catalogue. Without Opus installed, the game starts normally, the mod works, and
-    there is no guide recipe (nothing logs a recipe parse error about `opus:book`). With Opus older than 1.2.0
+    there is no guide recipe (nothing logs a recipe parse error about `opus:book`). With Opus older than 1.5.0
     installed, the game refuses to start (the version range is still enforced).
 15. **Network packets** — whatever the two `network` classes carry (likely tool/GUI sync):
     exercise the corresponding feature on a **dedicated server**, not just single-player.
@@ -154,3 +154,14 @@ Minekea is the volume consumer of nearly every helper proposed elsewhere; specif
 * Which blocks are intentionally recipe-less or item-less (for the exclusion lists)?
 * What exactly do the network packets sync (needed to write a wire-format round-trip test like the
   one planned for Banner Tweaks)?
+
+## Guide with and without Cobblicious
+
+Needs Opus. Restart between the two.
+
+1. **Without Cobblicious**: the home page warns that blocks are moving and lists "Moving to Cobblicious". The basalt
+   bricks, warped nether bricks and warped wart pages are there, each with a warning. There is no "Moved to
+   Cobblicious" page.
+2. **With Cobblicious**: those three pages, the warnings and "Moving to Cobblicious" are gone. "Moved to Cobblicious"
+   is listed, and its link opens the Cobblicious guide.
+3. **Either way**: no page, chapter icon or recipe shows a barrier, and no `:::` is visible.

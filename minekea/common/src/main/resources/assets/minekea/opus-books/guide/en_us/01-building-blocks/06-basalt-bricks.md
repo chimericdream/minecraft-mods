@@ -3,7 +3,12 @@ title: Basalt bricks
 icon: item:minekea:building/general/basalt_bricks
 tags: [building]
 summary: A new brick block made from smooth basalt, with mossy, cracked, crimson and warped versions.
+unless_mod: cobblicious
 ---
+> [!WARNING] Moving to Cobblicious
+> This is moving to Cobblicious, and a future version of Minekea will drop it. See
+> [how to switch](../07-moving-to-cobblicious.md).
+
 Too much basalt? Craft it into bricks. Each brick type (except chiseled) also has a slab, vertical slab, stairs,
 vertical stairs and wall.
 
