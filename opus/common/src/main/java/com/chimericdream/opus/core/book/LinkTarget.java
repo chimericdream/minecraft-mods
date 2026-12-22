@@ -18,6 +18,10 @@ public sealed interface LinkTarget {
     record Reference(String kind, String id) implements LinkTarget {
     }
 
+    /** A page of this book that a mod condition left out. */
+    record Excluded(String path) implements LinkTarget {
+    }
+
     record Broken(String reason) implements LinkTarget {
     }
 }

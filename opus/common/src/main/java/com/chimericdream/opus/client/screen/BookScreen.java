@@ -233,6 +233,8 @@ public class BookScreen extends Screen {
             case LinkTarget.Reference ignored -> {
                 // Item/entity references only show a tooltip; nothing to open yet.
             }
+            case LinkTarget.Excluded ignored -> {
+            }
             case LinkTarget.Broken ignored -> {
             }
         }
@@ -608,6 +610,7 @@ public class BookScreen extends Screen {
                 case LinkTarget.External external -> Component.literal(external.url());
                 case LinkTarget.OtherBook other -> Component.literal(other.bookId() + "/" + other.pagePath());
                 case LinkTarget.Reference ref -> ItemLookup.stack(ref.id(), 1).getHoverName();
+                case LinkTarget.Excluded excluded -> Component.literal(excluded.path());
                 case LinkTarget.Broken broken -> Component.literal(broken.reason()).withStyle(net.minecraft.ChatFormatting.RED);
             };
             g.setTooltipForNextFrame(font, tooltip, mouseX, mouseY);

@@ -3,6 +3,11 @@
 #### New Features
 
 * **Guide advancement**: a new advancement for getting the Opus Guide.
+* **Conditional content**: book authors can show or hide content depending on which mods are installed, so a guide
+  doesn't keep describing things that aren't in your game.
+    * Whole pages and chapters, with `if_mod` or `unless_mod`
+    * Parts of a page, with a `:::` fence
+    * Links to hidden pages are tidied up for you
 
 ### 26.2 - 1.4.0
 

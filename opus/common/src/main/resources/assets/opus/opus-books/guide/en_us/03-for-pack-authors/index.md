@@ -63,6 +63,8 @@ find it reads better.
 
 - **Language:** it checks the book's default language. Add `--lang=de_de` to check another one; missing pages fall
   back to the default language, just like in the game.
+- **Conditional content:** a book with `if_mod` or `unless_mod` is loaded several ways (no mods, all of the mods it
+  names, then each one on its own), so every page gets checked. Add `--mods=cobblicious` to check one combination.
 - **Output:** one line per problem, errors and warnings, followed by a summary per book with the chapter, page, tag,
   error and warning counts.
 - **Exit status:** `0` when there are no errors (warnings are fine), `1` when there are errors, and `2` when the

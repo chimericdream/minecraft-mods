@@ -24,6 +24,8 @@ Your Markdown starts here.
 | `summary` | One line shown under the title in listings and in search. |
 | `hidden` | `true` keeps the page out of the contents; it is still linkable and searchable. |
 | `requires` | Advancement ids that must all be completed before the page appears. **Not enforced yet:** the pages currently always show. |
+| `if_mod` | Mod ids that must all be installed for the page to show. See [Conditional content](05-conditional-content.md). |
+| `unless_mod` | Mod ids that hide the page when any of them is installed. |
 | `aliases` | Extra names the page can be linked by. |
 | `since` | The version that introduced the feature. Recorded for future use; not shown yet. |
 
