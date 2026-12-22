@@ -193,6 +193,15 @@ class ModConditionTest {
     }
 
     @Test
+    void aFenceCanRemoveOneItemFromAList() {
+        Book book = load(new BookSource.MapSource().with("index.md", "* one\n:::if_mod cobblicious\n* two\n:::\n* three\n"));
+
+        Block.ListBlock list = assertInstanceOf(Block.ListBlock.class, book.root().document().blocks().get(0));
+        assertEquals(1, book.root().document().blocks().size());
+        assertEquals(2, list.items().size());
+    }
+
+    @Test
     void fencesInCodeBlocksAreLeftAlone() {
         Book book = load(new BookSource.MapSource().with("index.md", """
             ````markdown

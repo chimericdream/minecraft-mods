@@ -43,8 +43,8 @@ This paragraph shows when neither mod is installed.
 :::
 `````
 
-A fence takes away whole blocks. It cannot remove one row from a table, and a fence in the middle of a list splits
-the list up.
+A fence works on whole lines, so you can put one around a single item in a list. It can't go inside a table, a quote
+or a callout. Put it around the whole thing instead.
 
 ## Links to hidden pages
 
