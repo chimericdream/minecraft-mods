@@ -21,11 +21,21 @@ configurations {
     developmentFabric.extendsFrom common
 }
 
+def opusProps = new Properties()
+rootProject.file('opus/gradle.properties').withReader { opusProps.load(it) }
+def opusVersion = "${rootProject.minecraft_compatibility}-${opusProps.getProperty('mod_version')}"
+
 dependencies {
     common(project(path: ':cobblicious:common')) { transitive false }
 
     // Forwarding Address is an optional dependency. Its migrations apply only when it is installed.
     common(project(path: ':forwarding-address:common')) { transitive false }
     implementation(project(path: ':forwarding-address:fabric')) { transitive false }
+
+    // The guide book is Opus data and Opus is an optional dependency, so it is only on the dev runtime classpath. It is
+    // wired as a built jar rather than project(): referencing :opus:common from here evaluates it too early.
+    runtimeOnly files("${rootDir}/opus/fabric/build/libs/opus-fabric-${opusVersion}.jar") {
+        builtBy ':opus:fabric:shadowJar'
+    }
     shadowBundle project(path: ':cobblicious:common', configuration: 'transformProductionFabric')
 }

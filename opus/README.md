@@ -19,6 +19,7 @@ chapter.
 * Table of contents sidebar with search, back history, and previous/next buttons
 * CommonMark with tables, strikethrough, task lists, and callouts
 * YAML frontmatter for titles, icons, ordering, tags, hidden pages, and advancement-gated pages
+* **Conditional content**: show or hide pages, chapters or parts of a page depending on which mods are installed
 * Links between pages that are checked when the book loads
 * Recipe, item, and mob widgets written as fenced blocks
 * Pictures from resource-pack textures, as centred blocks, side-by-side rows, or inline icons, with captions and click-to-enlarge, plus texture chapter icons

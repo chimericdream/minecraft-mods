@@ -12,6 +12,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -30,18 +31,36 @@ public final class Book {
     private final Map<String, BookNode> byAlias = new HashMap<>();
     private final Map<String, List<BookNode>> tags = new TreeMap<>();
     private final SearchIndex search;
+    private final RemovedPages removed;
+    private final Set<String> conditionMods;
 
-    Book(String id, BookMeta meta, BookNode root, Diagnostics diagnostics) {
+    Book(String id, BookMeta meta, BookNode root, RemovedPages removed, Set<String> conditionMods, Diagnostics diagnostics) {
         this.id = id;
         this.meta = meta;
         this.root = root;
+        this.removed = removed;
+        this.conditionMods = Collections.unmodifiableSet(conditionMods);
 
         collect(root);
         for (BookNode node : nodes) {
             index(node, diagnostics);
         }
         tags.values().forEach(list -> list.sort(Comparator.comparing(BookNode::title, String.CASE_INSENSITIVE_ORDER)));
+        // Links can only be tidied once every page is indexed, and search has to see the tidied text.
+        if (!removed.files().isEmpty()) {
+            nodes.forEach(node -> node.setDocument(RemovedLinks.tidy(this, node)));
+        }
         this.search = new SearchIndex(nodes);
+    }
+
+    /** Every mod id that a condition in this book names. */
+    public Set<String> conditionMods() {
+        return conditionMods;
+    }
+
+    /** The files a mod condition left out. */
+    public Set<String> removedFiles() {
+        return removed.files();
     }
 
     private void collect(BookNode node) {
@@ -205,7 +224,9 @@ public final class Book {
             node = byAlias.get(normalized);
         }
         if (node == null) {
-            return new LinkTarget.Broken("no page '" + path + "' in this book");
+            return removed.matches(normalized)
+                ? new LinkTarget.Excluded(path)
+                : new LinkTarget.Broken("no page '" + path + "' in this book");
         }
 
         return new LinkTarget.Page(node, anchor);

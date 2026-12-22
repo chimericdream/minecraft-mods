@@ -17,6 +17,7 @@ No Minecraft bootstrap is needed.
 | `RecipePanelTest` | the vanilla-style recipe panel geometry: slot counts and positions per recipe type, nothing overlapping or outside the panel |
 | `BookLoaderTest` | folder → chapter/page tree, ids, ordering, titles, tags, language fallback, link resolution, broken links, search |
 | `LayoutEngineTest` | wrapping, headings, lists, quotes, callouts, code, tables, widget boxes, link hit-testing, texture images (scaling, captions, rows, alignment, missing textures) |
+| `ModConditionTest` | `if_mod`/`unless_mod` pages and chapters, `:::` fences, tidied links, search, and the validator checking every mod combination |
 | `ValidateBookTest` | the CLI (incl. finding books beneath a pack folder), missing `texture:` warnings, and that the bundled guide stays free of errors and warnings |
 
 When adding syntax or a widget, add the parser test and the layout test with it.
@@ -65,3 +66,13 @@ Setup: survival or creative world with `/give @s opus:book` a few times, plus `/
 - Set `"opsOnly": true` in `config/opus-guides.json` (no restart): a non-op no longer sees or can run the command; an op still can.
 - Tab-completion: type `/opus give ` and press Tab: every installed book id is offered (singleplayer and dedicated server). After `F3+T` with a pack that adds or removes a book, the suggestions update without rejoining. A client without Opus gets no suggestions but the command still works.
 - Set `"defaultGuide"` to another id: `/opus give` uses it. A malformed id logs a warning and falls back to `opus:guide`.
+
+## Conditional content (manual)
+
+Setup: a resource pack book with one page using `unless_mod: <mod>`, one using `if_mod: <mod>`, and a list on the home
+page that links to both.
+
+1. **Without the mod**: the `unless_mod` page is in the contents and the `if_mod` one is not. The home list only names
+   the page that's there, and searching for text on the hidden page finds nothing.
+2. **With the mod** (restart with it installed): the two swap.
+3. **Fence**: text inside `:::if_mod <mod>` shows only with the mod, and no `:::` is ever visible.

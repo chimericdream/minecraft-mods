@@ -1,5 +1,6 @@
 package com.chimericdream.opus.core.tools;
 
+import com.chimericdream.opus.core.Diagnostic;
 import com.chimericdream.opus.core.Diagnostics;
 import com.chimericdream.opus.core.book.Book;
 import com.chimericdream.opus.core.book.BookLoader;
@@ -22,18 +23,22 @@ import java.util.EnumSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.stream.Stream;
 
 /**
  * Command-line book checker: loads a book exactly as the game would and prints every problem.
  *
  * <pre>
- * java -jar opus.jar [--validate] &lt;path&gt; [--lang=en_us]
+ * java -jar opus.jar [--validate] &lt;path&gt; [--lang=en_us] [--mods=id,id]
  * </pre>
  *
  * {@code path} can be a single book folder (the one holding {@code book.yml} and the per-language folders), or any
  * folder above one (a resource pack, a mod's resources, a whole project): every {@code assets/<ns>/opus-books/<name>}
  * book found beneath it is checked. Exits with status 1 when any error (not warning) is found, so it can gate a build.
+ *
+ * <p>A book with mod conditions is loaded several ways (no mods, all the mods it names, then each one alone) so that
+ * every page gets checked. {@code --mods} checks just the one combination instead.
  */
 public final class ValidateBook {
     private static final int MAX_SEARCH_DEPTH = 8;
@@ -49,9 +54,17 @@ public final class ValidateBook {
     public static int run(String[] args, PrintStream out, PrintStream err) {
         Path dir = null;
         String lang = null;
+        Set<String> mods = null;
         for (String arg : args) {
             if (arg.startsWith("--lang=")) {
                 lang = arg.substring("--lang=".length());
+            } else if (arg.startsWith("--mods=")) {
+                mods = new TreeSet<>();
+                for (String mod : arg.substring("--mods=".length()).split(",")) {
+                    if (!mod.isBlank()) {
+                        mods.add(mod.strip());
+                    }
+                }
             } else if (arg.equals("--validate") || (arg.equals("validate") && dir == null)) {
                 continue;
             } else if (dir == null) {
@@ -60,14 +73,14 @@ public final class ValidateBook {
         }
 
         if (dir == null || !Files.isDirectory(dir)) {
-            err.println("usage: java -jar opus.jar [--validate] <path> [--lang=en_us]");
+            err.println("usage: java -jar opus.jar [--validate] <path> [--lang=en_us] [--mods=id,id]");
             return 2;
         }
 
         List<Path> books = findBooks(dir);
         int status = 0;
         for (Path book : books) {
-            status = Math.max(status, validate(book, lang, out, err));
+            status = Math.max(status, validate(book, lang, mods, out, err));
         }
 
         return status;
@@ -107,7 +120,7 @@ public final class ValidateBook {
         return found.isEmpty() ? List.of(dir) : found;
     }
 
-    private static int validate(Path dir, String lang, PrintStream out, PrintStream err) {
+    private static int validate(Path dir, String lang, Set<String> mods, PrintStream out, PrintStream err) {
         Diagnostics diagnostics = new Diagnostics();
         String folder = dir.toAbsolutePath().normalize().getFileName().toString();
         BookMeta meta = BookMeta.empty(folder);
@@ -133,16 +146,50 @@ public final class ValidateBook {
 
         checkItemLook(dir, meta, diagnostics);
 
-        Book book = BookLoader.load(bookId(dir), BookSource.layered(primary, fallback), meta, diagnostics);
-        checkTextures(dir, book, diagnostics);
+        // Each combination repeats most of the same problems, so keep one copy of each.
+        Set<Diagnostic> problems = new LinkedHashSet<>(diagnostics.all());
+        Set<String> chapters = new TreeSet<>();
+        Set<String> pages = new TreeSet<>();
+        Set<String> tags = new TreeSet<>();
 
-        diagnostics.all().forEach(d -> out.println(d));
-        int pages = (int) book.nodes().stream().filter(n -> n.kind() == BookNode.Kind.PAGE).count();
-        int chapters = (int) book.nodes().stream().filter(BookNode::isChapter).count();
+        List<Set<String>> combinations = new ArrayList<>();
+        combinations.add(mods == null ? Set.of() : mods);
+        String bookId = bookId(dir);
+        for (int i = 0; i < combinations.size(); i++) {
+            Diagnostics found = new Diagnostics();
+            Set<String> loaded = combinations.get(i);
+            Book book = BookLoader.load(bookId, BookSource.layered(primary, fallback), meta, found, loaded::contains);
+            checkTextures(dir, book, found);
+            problems.addAll(found.all());
+
+            for (BookNode node : book.nodes()) {
+                (node.isChapter() ? chapters : pages).add(node.id());
+            }
+            tags.addAll(book.tags().keySet());
+
+            if (i == 0 && mods == null) {
+                addCombinations(combinations, book.conditionMods());
+            }
+        }
+
+        problems.forEach(out::println);
+        long errors = problems.stream().filter(d -> d.severity() == Diagnostic.Severity.ERROR).count();
         out.printf("%s: %d chapters, %d pages, %d tags, %d errors, %d warnings%n",
-            book.id(), chapters, pages, book.tags().size(), diagnostics.errorCount(), diagnostics.warningCount());
+            bookId, chapters.size(), pages.size(), tags.size(), errors, problems.size() - errors);
 
-        return diagnostics.hasErrors() ? 1 : 0;
+        return errors > 0 ? 1 : 0;
+    }
+
+    /** All of the mods together, then each on its own. */
+    private static void addCombinations(List<Set<String>> combinations, Set<String> named) {
+        if (named.isEmpty()) {
+            return;
+        }
+
+        combinations.add(named);
+        if (named.size() > 1) {
+            named.forEach(mod -> combinations.add(Set.of(mod)));
+        }
     }
 
     /**

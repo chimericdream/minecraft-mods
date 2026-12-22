@@ -15,26 +15,43 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeSet;
+import java.util.function.Predicate;
 
 /**
  * Builds a {@link Book} from a {@link BookSource}: folders become chapters, Markdown files become pages, and a
  * folder's {@code index.md} is that chapter's own page. Problems never abort the load; they are recorded in the
  * {@link Diagnostics} and the rest of the book still loads.
+ *
+ * <p>Pages, chapters and parts of pages that depend on a mod are left out here, so nothing further along (contents,
+ * search, tags, page arrows) has to know about conditions.
  */
 public final class BookLoader {
     private static final Set<String> KNOWN_KEYS = Set.of(
-        "title", "icon", "order", "tags", "summary", "description", "hidden", "requires", "aliases", "since"
+        "title", "icon", "order", "tags", "summary", "description", "hidden", "requires", "aliases", "since",
+        ModCondition.IF_MOD, ModCondition.UNLESS_MOD
     );
 
     private final Diagnostics diagnostics;
     private final Map<String, BookNode> chapters = new LinkedHashMap<>();
 
-    private BookLoader(Diagnostics diagnostics) {
+    private final Predicate<String> modLoaded;
+    private final Set<String> conditionMods = new TreeSet<>();
+    private final RemovedPages removed = new RemovedPages();
+
+    private BookLoader(Predicate<String> modLoaded, Diagnostics diagnostics) {
+        this.modLoaded = modLoaded;
         this.diagnostics = diagnostics;
     }
 
+    /** Loads the book as it looks with no other mods installed. */
     public static Book load(String bookId, BookSource source, BookMeta meta, Diagnostics diagnostics) {
-        return new BookLoader(diagnostics).run(bookId, source, meta);
+        return load(bookId, source, meta, diagnostics, mod -> false);
+    }
+
+    /** @param modLoaded answers {@code if_mod} and {@code unless_mod} conditions */
+    public static Book load(String bookId, BookSource source, BookMeta meta, Diagnostics diagnostics, Predicate<String> modLoaded) {
+        return new BookLoader(modLoaded, diagnostics).run(bookId, source, meta);
     }
 
     private Book run(String bookId, BookSource source, BookMeta meta) {
@@ -50,17 +67,38 @@ public final class BookLoader {
             .sorted()
             .toList();
 
+        Map<String, Frontmatter> frontmatter = new LinkedHashMap<>();
         for (String file : files) {
-            String text = source.readText(file).orElse("");
-            String[] segments = file.split("/");
-            String name = segments[segments.length - 1];
-            String dir = String.join("/", List.of(segments).subList(0, segments.length - 1));
+            frontmatter.put(file, Frontmatter.parse(source.readText(file).orElse(""), diagnostics, file));
+        }
+
+        // index.md sorts after numbered pages, so chapter conditions have to be read before any page is added.
+        Set<String> removedDirs = removedDirs(frontmatter);
+
+        for (String file : files) {
+            Frontmatter fm = frontmatter.get(file);
+            String dir = dirOf(file);
+            boolean index = isIndex(file);
+
+            // Run the fences even on a page we drop, so their mistakes are reported and their mods are listed.
+            String body = ModFences.apply(fm.body(), file, fm.bodyStartLine(), modLoaded, conditionMods, diagnostics);
+
+            boolean excluded = isWithin(dir, removedDirs);
+            if (!index) {
+                ModCondition condition = ModCondition.of(fm, file, diagnostics);
+                conditionMods.addAll(condition.mods());
+                excluded = excluded || !condition.test(modLoaded);
+            }
+            if (excluded) {
+                removed.add(file, fm.stringList("aliases"));
+                continue;
+            }
 
             BookNode chapter = chapter(dir);
-            Frontmatter fm = Frontmatter.parse(text, diagnostics, file);
+            String name = file.substring(file.lastIndexOf('/') + 1);
 
             BookNode node;
-            if (name.equalsIgnoreCase("index.md")) {
+            if (index) {
                 node = chapter;
             } else {
                 String id = Book.stripDecorations(Book.stripMd(file));
@@ -70,7 +108,7 @@ public final class BookLoader {
                 chapter.addChild(node);
             }
 
-            fill(node, fm, file);
+            fill(node, fm, body, file);
         }
 
         root.sortChildren(
@@ -80,7 +118,7 @@ public final class BookLoader {
 
         chapters.values().forEach(BookLoader::listContentsIfNoPage);
 
-        Book book = new Book(bookId, meta, root, diagnostics);
+        Book book = new Book(bookId, meta, root, removed, conditionMods, diagnostics);
         book.validateLinks(diagnostics);
         return book;
     }
@@ -124,6 +162,43 @@ public final class BookLoader {
         return false;
     }
 
+    /** The folders whose own {@code index.md} condition fails. The home page's condition is ignored. */
+    private Set<String> removedDirs(Map<String, Frontmatter> frontmatter) {
+        Set<String> out = new TreeSet<>();
+        frontmatter.forEach((file, fm) -> {
+            if (!isIndex(file)) {
+                return;
+            }
+
+            ModCondition condition = ModCondition.of(fm, file, diagnostics);
+            conditionMods.addAll(condition.mods());
+
+            String dir = dirOf(file);
+            if (dir.isEmpty()) {
+                if (!condition.isAlways()) {
+                    diagnostics.warn(file, 0, "the home page is always shown; its mod condition is ignored");
+                }
+            } else if (!condition.test(modLoaded)) {
+                out.add(dir);
+            }
+        });
+
+        return out;
+    }
+
+    private static boolean isIndex(String file) {
+        return file.substring(file.lastIndexOf('/') + 1).equalsIgnoreCase("index.md");
+    }
+
+    private static String dirOf(String file) {
+        int slash = file.lastIndexOf('/');
+        return slash < 0 ? "" : file.substring(0, slash);
+    }
+
+    private static boolean isWithin(String dir, Set<String> dirs) {
+        return dirs.stream().anyMatch(d -> dir.equals(d) || dir.startsWith(d + "/"));
+    }
+
     private BookNode chapter(String dir) {
         BookNode existing = chapters.get(dir);
         if (existing != null) {
@@ -143,14 +218,14 @@ public final class BookLoader {
         return node;
     }
 
-    private void fill(BookNode node, Frontmatter fm, String path) {
+    private void fill(BookNode node, Frontmatter fm, String body, String path) {
         for (String key : fm.keys()) {
             if (!KNOWN_KEYS.contains(key) && !key.startsWith("x-")) {
                 diagnostics.warn(path, 0, "unknown frontmatter key '" + key + "'");
             }
         }
 
-        Document parsed = MarkdownParser.parse(fm.body(), path, fm.bodyStartLine(), diagnostics);
+        Document parsed = MarkdownParser.parse(body, path, fm.bodyStartLine(), diagnostics);
         List<Block> blocks = new ArrayList<>(parsed.blocks());
 
         // A leading '# Title' is the page title, so the renderer does not draw it twice.

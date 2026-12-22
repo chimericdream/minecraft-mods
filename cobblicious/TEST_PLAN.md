@@ -32,3 +32,14 @@ complete" GameTest helper should be built there, not here.
 ## Minekea migration (Forwarding Address)
 
 Make a world on the previous Minekea without Cobblicious. Place basalt brick stairs (facing, waterlogged), a basalt brick wall, and Warped Wart on soul sand. Put Minekea basalt bricks and Warped Wart in a chest and in the inventory. Load the world with the new Minekea, Cobblicious, and Forwarding Address (Fabric and NeoForge). Check that all blocks and items convert, with the same facing, waterlogging, and crop age. Check that the log has no migration errors. Load it again without Forwarding Address and check that the game does not crash.
+
+## In-game guide
+
+Needs Opus. Check on Fabric and NeoForge.
+
+1. A book and a vine craft the Cobblicious Guide, and getting it awards "Leave No Stone Unturned".
+2. Every page opens, and no recipe shows a barrier.
+3. Without Minekea there is no "Coming from Minekea" page, and the home page doesn't list it.
+4. With Minekea and Forwarding Address, the page is there without a warning. Without Forwarding Address it warns that
+   old blocks are lost.
+5. Without Opus, the game loads with no recipe or advancement errors.

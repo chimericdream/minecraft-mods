@@ -6,6 +6,7 @@ import com.chimericdream.opus.core.book.Book;
 import com.chimericdream.opus.core.book.BookLoader;
 import com.chimericdream.opus.core.book.BookMeta;
 import com.chimericdream.opus.core.book.BookSource;
+import dev.architectury.platform.Platform;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
@@ -59,8 +60,12 @@ public final class BookRepository {
             BookSource primary = new ResourceBookSource(manager, id.getNamespace(), root + "/" + language);
             BookSource fallback = new ResourceBookSource(manager, id.getNamespace(), root + "/" + meta.defaultLanguage());
 
-            Book book = BookLoader.load(bookId.toString(), BookSource.layered(primary, fallback), meta, diagnostics);
+            Book book = BookLoader.load(bookId.toString(), BookSource.layered(primary, fallback), meta, diagnostics, Platform::isModLoaded);
             BOOKS.put(bookId, book);
+
+            if (!book.removedFiles().isEmpty()) {
+                OpusMod.LOGGER.debug("[{}] Left out by mod conditions: {}", bookId, book.removedFiles());
+            }
 
             diagnostics.all().forEach(d -> {
                 String line = "[" + bookId + "] " + d;

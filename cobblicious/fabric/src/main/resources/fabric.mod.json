@@ -39,6 +39,7 @@
     },
     "recommends": {
         "modmenu": ">=${modmenu_compat}",
-        "forwardingaddress": ">=1.0.0"
+        "forwardingaddress": ">=1.0.0",
+        "opus": ">=${opus_compat}"
     }
 }
