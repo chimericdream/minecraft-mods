@@ -15,5 +15,7 @@
     "advancements.sponj.space_heater.title": "Space Heater",
     "advancements.sponj.space_heater.desc": "Dry a wet lava sponj in the end",
 
-    "stat.sponj.water_absorbed": "Water Blocks Absorbed"
+    "stat.sponj.water_absorbed": "Water Blocks Absorbed",
+    "advancements.sponj.guide_book.title": "Soak Up Some Knowledge",
+    "advancements.sponj.guide_book.desc": "Craft a book and a sponge to get the Sponj Guide"
 }

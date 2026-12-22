@@ -1,5 +1,9 @@
 ### Unreleased changes
 
+#### New Features
+
+* **Guide advancement**: a new advancement for getting the in-game guide. (Requires Opus)
+
 #### Changes
 
 * **Override max trades** has separate settings for villagers and wandering traders. The existing settings apply to

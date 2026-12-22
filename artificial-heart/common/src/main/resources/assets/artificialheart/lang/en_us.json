@@ -13,5 +13,9 @@
     "block.artificialheart.pale_pumpkin_stem": "Pale Pumpkin Stem",
     "block.artificialheart.potted_clipped_eyeblossom": "Potted Clipped Eyeblossom",
     "block.artificialheart.potted_clipped_open_eyeblossom": "Potted Clipped Open Eyeblossom",
-    "item.artificialheart.pale_pumpkin_seeds": "Pale Pumpkin Seeds"
+    "item.artificialheart.pale_pumpkin_seeds": "Pale Pumpkin Seeds",
+    "advancements.artificialheart.root.title": "Artificial Heart",
+    "advancements.artificialheart.root.description": "Decorations with a pulse",
+    "advancements.artificialheart.guide_book.title": "Heart to Heart",
+    "advancements.artificialheart.guide_book.description": "Craft a book and a pale pumpkin to get the Artificial Heart Guide"
 }

@@ -6,6 +6,8 @@
   compare the item's data, for example enchantments, custom names, and damage. Use them to filter for "only Mending
   books" or to keep damaged tools out. The old modes are now **Include (ignore NBT)** and **Exclude (ignore NBT)**.
   Existing filters keep their mode. Sneak-use the filter to go through the four modes.
+* **Guide advancement**: a new Hopper X-Treme advancement tab, with an advancement for getting the in-game guide.
+  (Requires Opus)
 
 ### 26.2 - 4.2.2
 

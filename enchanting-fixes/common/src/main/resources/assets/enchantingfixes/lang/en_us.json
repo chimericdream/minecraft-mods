@@ -48,5 +48,7 @@
   "text.config.enchantingfixes.option.fixedXpCosts.desc": "In vanilla, a cost of N levels removes your top N levels. A high level has more XP than a low level, so the same cost takes more XP when your level is high. On: a cost of N levels in the anvil or the enchanting table takes the XP from level 0 to level N. The screens still show the cost in levels. The server config controls this value.",
   "text.config.enchantingfixes.section.compatibility": "Compatibility",
   "text.config.enchantingfixes.option.removeIncompatibilities": "Remove Incompatibilities",
-  "text.config.enchantingfixes.option.removeIncompatibilities.desc": "On: you can put enchantments that work correctly together on the same item. Examples: all the protection enchantments, Sharpness with Smite, Infinity with Mending, Multishot with Piercing, and Depth Strider with Frost Walker. Silk Touch and Fortune stay incompatible. Riptide stays incompatible with Loyalty and Channeling. Incompatibilities from other mods and data packs do not change. The server config controls this value."
+  "text.config.enchantingfixes.option.removeIncompatibilities.desc": "On: you can put enchantments that work correctly together on the same item. Examples: all the protection enchantments, Sharpness with Smite, Infinity with Mending, Multishot with Piercing, and Depth Strider with Frost Walker. Silk Touch and Fortune stay incompatible. Riptide stays incompatible with Loyalty and Channeling. Incompatibilities from other mods and data packs do not change. The server config controls this value.",
+  "advancements.enchantingfixes.guide_book.title": "By the Book",
+  "advancements.enchantingfixes.guide_book.desc": "Craft a book and any enchanted book to get the Enchanting Fixes Guide"
 }

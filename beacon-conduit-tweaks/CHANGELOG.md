@@ -1,5 +1,9 @@
 ### Unreleased changes
 
+#### New Features
+
+* **Guide advancement**: a new Beacon & Conduit Tweaks advancement tab, with an advancement for getting the in-game
+  guide. (Requires Opus)
 
 ### 26.2 - 4.2.1
 

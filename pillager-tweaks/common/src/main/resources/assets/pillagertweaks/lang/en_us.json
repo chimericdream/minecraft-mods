@@ -13,5 +13,9 @@
     "text.pillagertweaks.profession.venommonger": "Venommonger",
     "text.pillagertweaks.profession.fence": "Fence",
 
-    "text.pillagertweaks.item.arrow_of_decay": "Arrow of Decay"
+    "text.pillagertweaks.item.arrow_of_decay": "Arrow of Decay",
+    "advancements.pillagertweaks.root.title": "Pillager Tweaks",
+    "advancements.pillagertweaks.root.desc": "Not every pillager wants a fight",
+    "advancements.pillagertweaks.guide_book.title": "Know Your Enemy",
+    "advancements.pillagertweaks.guide_book.desc": "Craft a book and a crossbow to get the Pillager Tweaks Guide"
 }

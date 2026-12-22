@@ -1,0 +1,40 @@
+{
+    "parent": "pannotiacompanion:root",
+    "display": {
+        "icon": {
+            "id": "opus:book",
+            "components": {
+                "opus:book_id": {
+                    "book_id": "pannotia:pannotia"
+                }
+            }
+        },
+        "title": {
+            "translate": "advancements.pannotiacompanion.guide_book.title"
+        },
+        "description": {
+            "translate": "advancements.pannotiacompanion.guide_book.desc",
+            "color": "green"
+        },
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "criteria": {
+        "has_guide": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": "opus:book",
+                        "components": {
+                            "opus:book_id": {
+                                "book_id": "pannotia:pannotia"
+                            }
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}

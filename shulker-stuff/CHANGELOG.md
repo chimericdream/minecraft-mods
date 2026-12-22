@@ -1,5 +1,10 @@
 ### Unreleased changes
 
+#### New Features
+
+* **Guide advancement**: a new Shulker Stuff advancement tab, with an advancement for getting the in-game guide.
+  (Requires Opus)
+
 #### Bug Fixes
 
 * Fix the Refill enchantment refilling your hand when you move the held stack in the inventory screen.

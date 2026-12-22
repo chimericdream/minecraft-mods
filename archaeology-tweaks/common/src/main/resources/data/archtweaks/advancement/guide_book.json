@@ -1,0 +1,54 @@
+{
+    "fabric:load_conditions": [
+        {
+            "condition": "fabric:all_mods_loaded",
+            "values": [
+                "opus"
+            ]
+        }
+    ],
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:mod_loaded",
+            "modid": "opus"
+        }
+    ],
+    "parent": "archtweaks:root",
+    "display": {
+        "icon": {
+            "id": "opus:book",
+            "components": {
+                "opus:book_id": {
+                    "book_id": "archtweaks:guide"
+                }
+            }
+        },
+        "title": {
+            "translate": "advancements.archtweaks.guide_book.title"
+        },
+        "description": {
+            "translate": "advancements.archtweaks.guide_book.desc",
+            "color": "green"
+        },
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "criteria": {
+        "has_guide": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": "opus:book",
+                        "components": {
+                            "opus:book_id": {
+                                "book_id": "archtweaks:guide"
+                            }
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}

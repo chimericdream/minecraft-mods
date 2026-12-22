@@ -4,5 +4,9 @@
     "text.config.option.enableAddressLinking": "Enable address linking",
     "text.config.option.enableAddressLinking.desc": "Master switch for portal address linking. When disabled, the mod does nothing and vanilla portal linking applies. (Default: true)",
     "text.config.option.logLinkingDecisions": "Log linking decisions",
-    "text.config.option.logLinkingDecisions.desc": "When enabled, logs the entry portal's address, each candidate portal's address and score, and the winning portal for every linking decision. (Default: false)"
+    "text.config.option.logLinkingDecisions.desc": "When enabled, logs the entry portal's address, each candidate portal's address and score, and the winning portal for every linking decision. (Default: false)",
+    "advancements.betterportallinking.root.title": "Better Portal Linking",
+    "advancements.betterportallinking.root.desc": "End up where you meant to go",
+    "advancements.betterportallinking.guide_book.title": "Know Before You Go",
+    "advancements.betterportallinking.guide_book.desc": "Craft a book and a block of obsidian to get the Better Portal Linking Guide"
 }

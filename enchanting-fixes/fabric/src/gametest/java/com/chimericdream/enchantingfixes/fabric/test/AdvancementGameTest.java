@@ -1,5 +1,7 @@
 package com.chimericdream.enchantingfixes.fabric.test;
 
+import com.google.gson.JsonParser;
+import com.mojang.serialization.JsonOps;
 import com.chimericdream.enchantingfixes.ModInfo;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.advancements.AdvancementHolder;
@@ -58,7 +60,8 @@ public class AdvancementGameTest {
             "lotta_looting", "overpowered",
             "scrooge_mcduck", "overpowered",
             "deleted", "root",
-            "into_orbit", "deleted"
+            "into_orbit", "deleted",
+            "guide_book", "root"
         );
 
         context.assertTrue(advancement(context, "root").value().parent().isEmpty(), Component.literal("root should have no parent"));
@@ -124,6 +127,26 @@ public class AdvancementGameTest {
 
         hitWith(context, player, Enchantments.KNOCKBACK, 50);
         assertDone(context, player, "into_orbit", true);
+        context.succeed();
+    }
+
+    /** Opus is only on the runtime classpath, so we build its book from data instead of its classes. */
+    private static ItemStack guide(GameTestHelper context, String bookId) {
+        var ops = context.getLevel().registryAccess().createSerializationContext(JsonOps.INSTANCE);
+        String json = "{\"id\": \"opus:book\", \"components\": {\"opus:book_id\": {\"book_id\": \"" + bookId + "\"}}}";
+
+        return ItemStack.CODEC.parse(ops, JsonParser.parseString(json)).getOrThrow();
+    }
+
+    @GameTest
+    public void onlyThisModsGuideAwardsGuideBook(GameTestHelper context) {
+        ServerPlayer player = player(context);
+
+        pickUp(player, guide(context, "opus:guide"));
+        assertDone(context, player, "guide_book", false);
+
+        pickUp(player, guide(context, ModInfo.MOD_ID + ":guide"));
+        assertDone(context, player, "guide_book", true);
         context.succeed();
     }
 }

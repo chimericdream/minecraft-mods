@@ -1,4 +1,8 @@
 {
+  "advancements.minekea.guide_book.desc": "Craft a book and an iron ingot to get the Minekea Catalogue",
+  "advancements.minekea.guide_book.title": "Some Assembly Required",
+  "advancements.minekea.root.desc": "Flat-packed blocks and furniture",
+  "advancements.minekea.root.title": "Minekea",
   "block.minekea.building.beams.acacia": "Acacia Beam",
   "block.minekea.building.beams.acacia_log": "Acacia Log Beam",
   "block.minekea.building.beams.amethyst": "Amethyst Beam",

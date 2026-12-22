@@ -1,0 +1,36 @@
+{
+    "fabric:load_conditions": [
+        {
+            "condition": "fabric:all_mods_loaded",
+            "values": [
+                "opus"
+            ]
+        }
+    ],
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:mod_loaded",
+            "modid": "opus"
+        }
+    ],
+    "display": {
+        "icon": {
+            "id": "artificialheart:artificial_creaking_heart"
+        },
+        "title": {
+            "translate": "advancements.artificialheart.root.title"
+        },
+        "description": {
+            "translate": "advancements.artificialheart.root.description"
+        },
+        "background": "minecraft:block/pale_oak_planks",
+        "show_toast": false,
+        "announce_to_chat": false,
+        "hidden": false
+    },
+    "criteria": {
+        "trigger": {
+            "trigger": "minecraft:tick"
+        }
+    }
+}

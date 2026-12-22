@@ -62,6 +62,9 @@ import java.util.function.Consumer;
  *                └─ Season's Drinkings                (hidden challenge, awards experience)
  * </pre>
  * Everything but the three hidden ones is a plain task, and only the two challenges give experience.
+ * <p>
+ * The {@code guide_book} advancement also hangs off the root, but we write it by hand in common resources because it
+ * only loads with Opus. Its translations are still generated here.
  */
 public class AllHallowsSteveAdvancements extends FabricAdvancementProvider {
     /** The experience awarded for collecting every stencil. */
@@ -124,6 +127,9 @@ public class AllHallowsSteveAdvancements extends FabricAdvancementProvider {
             translationBuilder.add(entry.titleKey(), entry.title());
             translationBuilder.add(entry.descriptionKey(), entry.description());
         }
+
+        translationBuilder.add("advancements.allhallowssteve.guide_book.title", "Tales from the Gourd");
+        translationBuilder.add("advancements.allhallowssteve.guide_book.description", "Craft a book and a pumpkin to get the All Hallows Steve Guide");
     }
 
     @Override

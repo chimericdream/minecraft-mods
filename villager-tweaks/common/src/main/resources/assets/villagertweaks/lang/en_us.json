@@ -62,5 +62,7 @@
     "advancements.villagertweaks.bag_and_tag.title": "Bag and Tag",
     "advancements.villagertweaks.bag_and_tag.desc": "Bag a villager who has reached max trading level.",
     "advancements.villagertweaks.pied_piper.title": "Pied Piper",
-    "advancements.villagertweaks.pied_piper.desc": "Lure 8 villagers to you at the same time."
+    "advancements.villagertweaks.pied_piper.desc": "Lure 8 villagers to you at the same time.",
+    "advancements.villagertweaks.guide_book.title": "Trade Secrets",
+    "advancements.villagertweaks.guide_book.desc": "Craft a book and an emerald to get the Villager Tweaks Guide"
 }

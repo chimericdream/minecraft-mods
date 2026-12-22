@@ -4,5 +4,9 @@
     "item.houdiniblock.tooltip.prevent_on_break": "Mode: Prevent on break",
     "item.houdiniblock.tooltip.prevent_on_place": "Mode: Prevent on place",
     "item.houdiniblock.tooltip.prevent_all": "Mode: Prevent all",
-    "item.houdiniblock.tooltip.replace_block": "Mode: Replace block"
+    "item.houdiniblock.tooltip.replace_block": "Mode: Replace block",
+    "advancements.houdiniblock.root.title": "Houdini Block",
+    "advancements.houdiniblock.root.desc": "Now you see it, now you don't",
+    "advancements.houdiniblock.guide_book.title": "The Magician's Secrets",
+    "advancements.houdiniblock.guide_book.desc": "Craft a book and an eye of ender to get the Houdini Block Guide"
 }

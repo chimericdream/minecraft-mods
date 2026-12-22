@@ -1,0 +1,37 @@
+{
+    "fabric:load_conditions": [
+        {
+            "condition": "fabric:all_mods_loaded",
+            "values": [
+                "opus"
+            ]
+        }
+    ],
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:mod_loaded",
+            "modid": "opus"
+        }
+    ],
+    "display": {
+        "icon": {
+            "id": "jdcrafte:feeding_trough"
+        },
+        "title": {
+            "translate": "advancements.jdcrafte.root.title"
+        },
+        "description": {
+            "translate": "advancements.jdcrafte.root.desc",
+            "color": "green"
+        },
+        "background": "minecraft:block/hay_block_side",
+        "show_toast": false,
+        "announce_to_chat": false,
+        "hidden": false
+    },
+    "criteria": {
+        "trigger": {
+            "trigger": "minecraft:tick"
+        }
+    }
+}

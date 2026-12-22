@@ -46,5 +46,9 @@
   "message.pannotiacompanion.back.teleported": "Teleported back.",
 
   "message.pannotiacompanion.fixheads.fixed": "Fixed the names of %s head(s) in your inventory.",
-  "message.pannotiacompanion.fixheads.none": "No heads in your inventory need fixing."
+  "message.pannotiacompanion.fixheads.none": "No heads in your inventory need fixing.",
+  "advancements.pannotiacompanion.root.title": "World of Pannotia",
+  "advancements.pannotiacompanion.root.desc": "Welcome to Pannotia",
+  "advancements.pannotiacompanion.guide_book.title": "You Are Here",
+  "advancements.pannotiacompanion.guide_book.desc": "Craft a book and a compass to get the World of Pannotia guide"
 }

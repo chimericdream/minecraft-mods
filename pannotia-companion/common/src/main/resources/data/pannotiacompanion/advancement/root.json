@@ -1,0 +1,23 @@
+{
+    "display": {
+        "icon": {
+            "id": "minecraft:compass"
+        },
+        "title": {
+            "translate": "advancements.pannotiacompanion.root.title"
+        },
+        "description": {
+            "translate": "advancements.pannotiacompanion.root.desc",
+            "color": "green"
+        },
+        "background": "minecraft:block/moss_block",
+        "show_toast": false,
+        "announce_to_chat": false,
+        "hidden": false
+    },
+    "criteria": {
+        "trigger": {
+            "trigger": "minecraft:tick"
+        }
+    }
+}

@@ -26,5 +26,7 @@
     "advancements.archtweaks.interdimensional_archaeology.title": "Interdimensional Archaeology",
     "advancements.archtweaks.interdimensional_archaeology.desc": "Brush a suspicious block in the Nether",
     "advancements.archtweaks.lucky_block.title": "Lucky Block",
-    "advancements.archtweaks.lucky_block.desc": "Get a second drop from a block with Gentle Touch"
+    "advancements.archtweaks.lucky_block.desc": "Get a second drop from a block with Gentle Touch",
+    "advancements.archtweaks.guide_book.title": "Field Notes",
+    "advancements.archtweaks.guide_book.desc": "Craft a book and a brush to get the Archaeology Tweaks Guide"
 }

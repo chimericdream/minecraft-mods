@@ -126,5 +126,9 @@
     "item.hopperxtreme.hopper_item_filter.tooltip.exclude_nbt": "Mode: Exclude (match NBT)",
     "item.hopperxtreme.hopper_item_filter.tooltip.include": "Mode: Include (ignore NBT)",
     "item.hopperxtreme.hopper_item_filter.tooltip.include_nbt": "Mode: Include (match NBT)",
-    "item.hopperxtreme.deprecated.tooltip": "Deprecated: will convert to its filter-capable equivalent when placed."
+    "item.hopperxtreme.deprecated.tooltip": "Deprecated: will convert to its filter-capable equivalent when placed.",
+    "advancements.hopperxtreme.root.title": "Hopper X-Treme",
+    "advancements.hopperxtreme.root.desc": "Move your items like you mean it",
+    "advancements.hopperxtreme.guide_book.title": "Hop to It",
+    "advancements.hopperxtreme.guide_book.desc": "Craft a book and a hopper to get the Hopper X-Treme Guide"
 }

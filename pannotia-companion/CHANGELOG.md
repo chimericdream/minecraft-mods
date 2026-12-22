@@ -1,5 +1,9 @@
 ### Unreleased changes
 
+#### New Features
+
+* **Guide advancement**: a new World of Pannotia advancement tab, with an advancement for getting the in-game guide.
+
 #### Bug Fixes
 
 * `/pc fixheads` now also repairs Brown, White, Black, Gold, and Salt and Pepper rabbit heads that use an old texture.

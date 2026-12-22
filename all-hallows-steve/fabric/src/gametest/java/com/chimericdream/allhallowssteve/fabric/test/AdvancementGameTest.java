@@ -1,5 +1,7 @@
 package com.chimericdream.allhallowssteve.fabric.test;
 
+import com.google.gson.JsonParser;
+import com.mojang.serialization.JsonOps;
 import com.chimericdream.allhallowssteve.ModInfo;
 import com.chimericdream.allhallowssteve.advancement.CiderEvent;
 import com.chimericdream.allhallowssteve.advancement.ModTriggers;
@@ -95,7 +97,8 @@ public class AdvancementGameTest {
             Map.entry("big_batch", "mulling_it_over"),
             Map.entry("ladle_it_on", "big_batch"),
             Map.entry("hot_cider_weather", "ladle_it_on"),
-            Map.entry("seasons_drinkings", "hot_cider_weather")
+            Map.entry("seasons_drinkings", "hot_cider_weather"),
+            Map.entry("guide_book", "root")
         );
 
         context.assertTrue(advancement(context, "root").value().parent().isEmpty(), Component.literal("root should have no parent"));
@@ -111,7 +114,7 @@ public class AdvancementGameTest {
     public void onlyTheThreeSecretOnesAreHiddenAndOnlyTheTwoChallengesPayExperience(GameTestHelper context) {
         for (String id : new String[]{"root", "gourd_workshop", "not_just_orange", "first_cut", "pumpkin_head", "lights_out", "better_side", "rare_cut", "face_for_every_occasion", "lit_different",
             "pressing_matters", "fresh_pressed", "berry_good", "three_flavors", "waste_not", "spice_up_your_life", "mulling_it_over",
-            "big_batch", "ladle_it_on", "hot_cider_weather", "seasons_drinkings"}) {
+            "big_batch", "ladle_it_on", "hot_cider_weather", "seasons_drinkings", "guide_book"}) {
             var advancement = advancement(context, id).value();
             var display = advancement.display().orElseThrow();
             boolean secret = id.equals("lights_out") || id.equals("face_for_every_occasion") || id.equals("seasons_drinkings");
@@ -316,6 +319,26 @@ public class AdvancementGameTest {
         drink(player, ModItems.MULLED_GLOW_BERRY_JUICE.get());
         assertDone(context, player, "seasons_drinkings", true);
         context.assertValueEqual(player.totalExperience - before, 100, "experience from Season's Drinkings");
+        context.succeed();
+    }
+
+    /** Opus is only on the runtime classpath, so we build its book from data instead of its classes. */
+    private static ItemStack guide(GameTestHelper context, String bookId) {
+        var ops = context.getLevel().registryAccess().createSerializationContext(JsonOps.INSTANCE);
+        String json = "{\"id\": \"opus:book\", \"components\": {\"opus:book_id\": {\"book_id\": \"" + bookId + "\"}}}";
+
+        return ItemStack.CODEC.parse(ops, JsonParser.parseString(json)).getOrThrow();
+    }
+
+    @GameTest
+    public void onlyThisModsGuideAwardsGuideBook(GameTestHelper context) {
+        ServerPlayer player = player(context);
+
+        pickUp(player, guide(context, "opus:guide"));
+        assertDone(context, player, "guide_book", false);
+
+        pickUp(player, guide(context, ModInfo.MOD_ID + ":guide"));
+        assertDone(context, player, "guide_book", true);
         context.succeed();
     }
 }

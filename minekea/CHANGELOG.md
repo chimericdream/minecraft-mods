@@ -23,6 +23,8 @@
   * Shutters
   * Votive candles
 * REI hides the open shutter halves. A player cannot get these items. The closed shutter places them.
+* **Guide advancement**: a new Minekea advancement tab, with an advancement for getting the in-game guide. (Requires
+  Opus)
 
 ### 26.2 - 10.4.0
 

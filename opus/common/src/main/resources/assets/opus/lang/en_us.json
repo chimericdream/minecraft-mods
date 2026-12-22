@@ -29,5 +29,7 @@
     "opus.tome.title": "Pick a guide",
     "opus.tome.prev": "<",
     "opus.tome.next": ">",
-    "opus.tome.unknown": "%s (not installed)"
+    "opus.tome.unknown": "%s (not installed)",
+    "advancements.opus.guide_book.title": "Read the Manual",
+    "advancements.opus.guide_book.description": "Run '/opus give' to get the Opus Guide. There's no crafting recipe for this one."
 }

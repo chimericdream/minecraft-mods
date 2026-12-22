@@ -1,5 +1,9 @@
 ### Unreleased changes
 
+#### New Features
+
+* **Guide advancement**: a new Houdini Block advancement tab, with an advancement for getting the in-game guide.
+  (Requires Opus)
 
 ### 26.2 - 3.1.1
 

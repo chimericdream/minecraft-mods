@@ -1,5 +1,9 @@
 ### Unreleased changes
 
+#### New Features
+
+* **Guide advancement**: a new advancement for getting the Opus Guide.
+
 ### 26.2 - 1.4.0
 
 #### New Features

@@ -17,5 +17,7 @@
     "advancements.sneakytweaks.crouch_bridge.title": "Who Needs Bridges?",
     "advancements.sneakytweaks.crouch_bridge.desc": "Cross a gap while sneaking without looking down",
     "advancements.sneakytweaks.looked_down.title": "Oh, Right, Gravity",
-    "advancements.sneakytweaks.looked_down.desc": "Fall because you looked down while crouch-bridging across a gap"
+    "advancements.sneakytweaks.looked_down.desc": "Fall because you looked down while crouch-bridging across a gap",
+    "advancements.sneakytweaks.guide_book.title": "Quiet Study",
+    "advancements.sneakytweaks.guide_book.desc": "Craft a book and a pair of leather boots to get the Sneaky Tweaks Guide"
 }

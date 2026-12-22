@@ -1,5 +1,8 @@
 ### Unreleased changes
 
+#### New Features
+
+* **Guide advancement**: a new advancement for getting the in-game guide. (Requires Opus)
 
 ### 26.2 - 4.4.1
 

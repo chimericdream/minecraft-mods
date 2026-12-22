@@ -17,5 +17,9 @@
     "shulkerstuff.message.drop_stacked": "Items can't be dropped from stacked shulker boxes",
     "shulkerstuff.message.refill_stacked": "Refill can't be used on stacked shulker boxes",
     "shulkerstuff.message.vacuum_stacked": "Vacuum can't be used on stacked shulker boxes",
-    "shulkerstuff.message.void_stacked": "Void can't be used on stacked shulker boxes"
+    "shulkerstuff.message.void_stacked": "Void can't be used on stacked shulker boxes",
+    "advancements.shulkerstuff.root.title": "Shulker Stuff",
+    "advancements.shulkerstuff.root.desc": "Think inside the box",
+    "advancements.shulkerstuff.guide_book.title": "Unboxing",
+    "advancements.shulkerstuff.guide_book.desc": "Craft a book and a shulker shell to get the Shulker Stuff Guide"
 }

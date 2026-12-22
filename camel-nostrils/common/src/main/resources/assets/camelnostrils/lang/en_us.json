@@ -47,5 +47,7 @@
     "item.camelnostrils.golden_egg": "Golden Egg",
     "item.camelnostrils.golden_wheat_seeds": "Golden Wheat Seeds",
     "stat.camelnostrils.interact_with_livna": "Interactions with Livna",
-    "stat.camelnostrils.interact_with_upside_down_crafting_table": "Interactions with Upside-Down Crafting Table"
+    "stat.camelnostrils.interact_with_upside_down_crafting_table": "Interactions with Upside-Down Crafting Table",
+    "advancements.camelnostrils.guide_book.title": "Who Nose?",
+    "advancements.camelnostrils.guide_book.desc": "Craft a book and a cactus to get the Camel Nostrils Guide"
 }

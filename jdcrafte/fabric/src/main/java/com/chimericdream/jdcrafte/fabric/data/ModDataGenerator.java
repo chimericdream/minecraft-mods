@@ -117,6 +117,11 @@ public class ModDataGenerator implements DataGeneratorEntrypoint {
             translationBuilder.add("text.config.jdcrafte.option.troughIntervalSeconds.description", "How often a trough tries to feed a pair of animals (at least 1).");
             translationBuilder.add("text.config.jdcrafte.option.troughAnimalCap", "Trough Crowding Limit");
             translationBuilder.add("text.config.jdcrafte.option.troughAnimalCap.description", "A trough does nothing when this many farm animals are in range (at least 2).");
+
+            translationBuilder.add("advancements.jdcrafte.root.title", "JD Crafte");
+            translationBuilder.add("advancements.jdcrafte.root.desc", "A few things for life on the farm");
+            translationBuilder.add("advancements.jdcrafte.guide_book.title", "Farmer's Almanac");
+            translationBuilder.add("advancements.jdcrafte.guide_book.desc", "Craft a book and a piece of wheat to get the JD Crafte Guide");
         }
     }
 

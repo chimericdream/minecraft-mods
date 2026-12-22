@@ -31,6 +31,7 @@ _Fixes for enchanting and enchanted books._
   exclusive, such as Fortune and Silk Touch, are still incompatible.
 * **In-game guide**: craft with a book and any enchanted book, or run `/opus give enchantingfixes:guide`.
   (Requires [Opus](https://www.curseforge.com/minecraft/mc-mods/opus) v1.2.0 or newer)
+* **Guide advancement**: an advancement for getting the in-game guide. (Requires Opus)
 * **`/enchfix fixbooks` command**: resets the current repair cost of any enchanted book in your inventory to 0. Only
   applies to books with a single enchantment.
 * **Scaling enchantments (optional data pack)**: modifies the calculation of some enchants which otherwise have a hard

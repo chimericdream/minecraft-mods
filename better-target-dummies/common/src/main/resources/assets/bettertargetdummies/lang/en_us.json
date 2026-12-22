@@ -13,5 +13,9 @@
     "bettertargetdummies.direction.north": "North",
     "bettertargetdummies.direction.east": "East",
     "bettertargetdummies.direction.south": "South",
-    "bettertargetdummies.direction.west": "West"
+    "bettertargetdummies.direction.west": "West",
+    "advancements.bettertargetdummies.root.title": "Better Target Dummies",
+    "advancements.bettertargetdummies.root.desc": "Go on, hit them. They can take it.",
+    "advancements.bettertargetdummies.guide_book.title": "Study Dummy",
+    "advancements.bettertargetdummies.guide_book.desc": "Craft a book and a target block to get the Better Target Dummies Guide"
 }

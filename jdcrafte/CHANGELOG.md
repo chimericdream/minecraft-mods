@@ -1,5 +1,10 @@
 ### Unreleased changes
 
+#### New Features
+
+* **Guide advancement**: a new JD Crafte advancement tab, with an advancement for getting the in-game guide. (Requires
+  Opus)
+
 ### 26.2 - 1.0.0
 
 #### New Features

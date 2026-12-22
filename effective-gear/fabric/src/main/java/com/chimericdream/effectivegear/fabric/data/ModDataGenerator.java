@@ -59,6 +59,9 @@ public class ModDataGenerator implements DataGeneratorEntrypoint {
             translationBuilder.add("advancements.effectivegear.root.desc", "Small quality-of-life tweaks and bonuses for your armor, weapons, and tools");
             translationBuilder.add("advancements.effectivegear.colors_that_pop.title", "Colors that Pop");
             translationBuilder.add("advancements.effectivegear.colors_that_pop.desc", "Break a leaf block with shears enchanted with Preserving");
+
+            translationBuilder.add("advancements.effectivegear.guide_book.title", "Read the Trim");
+            translationBuilder.add("advancements.effectivegear.guide_book.desc", "Craft a book and an iron helmet to get the Effective Gear Guide");
         }
     }
 }

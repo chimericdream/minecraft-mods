@@ -26,6 +26,8 @@ tweak to be enabled. All tweaks are disabled by default.
     * **Fence**: goat horn; trades ominous banners and bottles, goat horns, woodland mansion maps, and more.
 * **In-game guide**: craft with a book and a crossbow, or run `/opus give pillagertweaks:guide`. (Requires
   [Opus](https://www.curseforge.com/minecraft/mc-mods/opus) v1.2.0 or newer)
+* **Guide advancement**: a Pillager Tweaks advancement tab, with an advancement for getting the in-game guide.
+  (Requires Opus)
 
 ## Issues & Suggestions
 

@@ -168,6 +168,11 @@ public class ModDataGenerator implements DataGeneratorEntrypoint {
 
             ModRegistryDataGenerator.configureTranslations(registryLookup, translationBuilder);
 
+            translationBuilder.add("advancements.minekea.root.title", "Minekea");
+            translationBuilder.add("advancements.minekea.root.desc", "Flat-packed blocks and furniture");
+            translationBuilder.add("advancements.minekea.guide_book.title", "Some Assembly Required");
+            translationBuilder.add("advancements.minekea.guide_book.desc", "Craft a book and an iron ingot to get the Minekea Catalogue");
+
 //            MinekeaMod.ITEMS.configureTranslations(registryLookup, translationBuilder);
         }
     }

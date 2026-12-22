@@ -36,3 +36,4 @@
     * Level 10: mob spawners
     * Level 15: reinforced deepslate
     * Level 30: bedrock
+* **Guide advancement**: an advancement for getting the in-game guide. (Requires Opus)

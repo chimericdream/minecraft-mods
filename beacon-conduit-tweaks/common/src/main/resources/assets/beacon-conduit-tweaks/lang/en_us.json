@@ -13,5 +13,9 @@
     "text.config.bctweaks.option.conduitAddVanillaRange": "Conduit: Add Vanilla Range (deprecated)",
     "text.config.bctweaks.option.conduitAddVanillaRange.description": "Deprecated. Only used for the three conduit settings above that were never set in your config file: on gives vanilla's range per step (16), off gives none. Use Conduit Range / Step instead.",
     "text.config.bctweaks.option.conduitRangePerBlock": "Conduit Range / Block",
-    "text.config.bctweaks.option.conduitRangePerBlock.description": "Range for each frame block of this type around a conduit. One entry per line, written as block_id=range, for example minecraft:diamond_block=4. Lines that are not in that form, or that name a minecraft: block that doesn't exist, are dropped when you save. Blocks from other mods are kept, and ignored (with a warning in the log) while that block isn't in the game. Listed blocks also count as conduit frame blocks."
+    "text.config.bctweaks.option.conduitRangePerBlock.description": "Range for each frame block of this type around a conduit. One entry per line, written as block_id=range, for example minecraft:diamond_block=4. Lines that are not in that form, or that name a minecraft: block that doesn't exist, are dropped when you save. Blocks from other mods are kept, and ignored (with a warning in the log) while that block isn't in the game. Listed blocks also count as conduit frame blocks.",
+    "advancements.beaconconduittweaks.root.title": "Beacon & Conduit Tweaks",
+    "advancements.beaconconduittweaks.root.desc": "Reach a little further",
+    "advancements.beaconconduittweaks.guide_book.title": "Guiding Light",
+    "advancements.beaconconduittweaks.guide_book.desc": "Craft a book and a block of glass to get the Beacon & Conduit Tweaks Guide"
 }

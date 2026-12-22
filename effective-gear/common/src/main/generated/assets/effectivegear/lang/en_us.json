@@ -1,6 +1,8 @@
 {
   "advancements.effectivegear.colors_that_pop.desc": "Break a leaf block with shears enchanted with Preserving",
   "advancements.effectivegear.colors_that_pop.title": "Colors that Pop",
+  "advancements.effectivegear.guide_book.desc": "Craft a book and an iron helmet to get the Effective Gear Guide",
+  "advancements.effectivegear.guide_book.title": "Read the Trim",
   "advancements.effectivegear.root.desc": "Small quality-of-life tweaks and bonuses for your armor, weapons, and tools",
   "advancements.effectivegear.root.title": "Effective Gear",
   "enchantment.effectivegear.preserving": "Preserving",
