@@ -98,6 +98,11 @@ public class ModDataGenerator implements DataGeneratorEntrypoint {
             for (FabricBlockDataGenerator blockGenerator : BLOCK_GENERATORS) {
                 blockGenerator.configureTranslations(registryLookup, translationBuilder);
             }
+
+            translationBuilder.add("advancements.cobblicious.root.title", "Cobblicious");
+            translationBuilder.add("advancements.cobblicious.root.desc", "Mossy, crimson, and warped stone");
+            translationBuilder.add("advancements.cobblicious.guide_book.title", "Leave No Stone Unturned");
+            translationBuilder.add("advancements.cobblicious.guide_book.desc", "Craft a book and a vine to get the Cobblicious Guide");
         }
     }
 

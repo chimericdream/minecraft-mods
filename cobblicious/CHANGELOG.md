@@ -1,5 +1,11 @@
 ### Unreleased changes
 
+#### New Features
+
+* **In-game guide**: covers every block and recipe, and explains the move from Minekea. Craft it with a book and a
+  vine. (Requires Opus)
+* **Advancements**: a new Cobblicious tab, with an advancement for getting the guide. (Requires Opus)
+
 ### 26.2 - 1.0.0
 
 #### New Features
