@@ -78,13 +78,12 @@ NeoForge coverage).
     all convert correctly. Loading a pre-4.0 world save with filtered hoppers is the real-world
     case — keep one such save as a fixture if available.
 11. **Guide book** (Fabric and NeoForge) — craft a book and a hopper: you get the Hopper X-Treme Guide, and
-    `/opus give hopperxtreme:guide` gives the same book. A brand-new world hands one over on first join (the
-    `grant_book_on_first_join` advancement). Open it: every chapter lists its pages, recipes draw on crafting and
-    smithing panels, the filter screenshots show (click to enlarge), and the cross-page links work.
-    Without Opus installed, the game starts normally, the mod works, there is no guide recipe (nothing logs a recipe
-    parse error about `opus:book`), and joining a new world grants no book and logs no loot-table or advancement
-    error; with Opus installed, first join grants the guide. With Opus older than 1.2.0 installed, the game refuses
-    to start (the version range is still enforced).
+    `/opus give hopperxtreme:guide` gives the same book. Joining a brand-new world does **not** give you one. Open it:
+    every chapter lists its pages, recipes draw on crafting and smithing panels, the filter screenshots show (click to
+    enlarge), and the cross-page links work.
+    Without Opus installed, the game starts normally, the mod works, and there is no guide recipe (nothing logs a recipe
+    parse error about `opus:book`). With Opus older than 1.2.0 installed, the game refuses to start (the version range
+    is still enforced).
 
 12. **Hopper Wrench filter copy/paste** (Fabric and NeoForge) — hold the wrench and press M (Controls > Hopper X-Treme;
     check it also works from the off hand, does nothing with another item, and shows up once, with no conflicts, next to

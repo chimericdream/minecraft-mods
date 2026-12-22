@@ -9,6 +9,11 @@
 * **Guide advancement**: a new Hopper X-Treme advancement tab, with an advancement for getting the in-game guide.
   (Requires Opus)
 
+#### Changes
+
+* New players no longer get the Hopper X-Treme Guide for free when they first join a world. Craft one from a book and a
+  hopper.
+
 ### 26.2 - 4.2.2
 
 #### Bug Fixes

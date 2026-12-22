@@ -17,4 +17,4 @@ gives you a whole family of hoppers that move items faster, send them to several
 * [Old filtered hoppers](07-old-filtered-hoppers.md): what happened to the "Filtered" blocks.
 
 > [!TIP]
-> Lost your guide? Craft a new one from a book and a hopper. A new world also hands you one the first time you join.
+> Lost your guide? Craft a new one from a book and a hopper.

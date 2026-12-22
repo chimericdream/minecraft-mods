@@ -26,6 +26,11 @@
 * **Guide advancement**: a new Minekea advancement tab, with an advancement for getting the in-game guide. (Requires
   Opus)
 
+#### Changes
+
+* New players no longer get the Minekea Catalogue for free when they first join a world. Craft one from a book and an
+  iron ingot.
+
 ### 26.2 - 10.4.0
 
 #### New Features
